@@ -602,3 +602,9 @@ return {
     on_load = on_load,
     on_frontend_loaded = on_frontend_loaded,
 }
+
+function GetLbkStatus()
+    local ok, out = pcall(function() return run_lbk_query_py("--status") end)
+    if ok and type(out) == "table" then return json.encode(out) end
+    return json.encode({})
+end

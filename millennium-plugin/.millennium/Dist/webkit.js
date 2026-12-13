@@ -193,6 +193,20 @@ let PluginEntryPointMain = function () {
     const statusLine = document.createElement("div");
     statusLine.style.cssText = "font-size:12px;color:#f87171;display:none;";
 
+    const setupButton = document.createElement("button");
+    setupButton.type = "button";
+    setupButton.textContent = "LBK Launcher ↗";
+    setupButton.style.cssText = "display:none;padding:8px 12px;border-radius:6px;cursor:pointer;";
+    setupButton.onclick = () => window.open("https://lbklauncher.com/setup", "_blank", "noopener");
+    box.appendChild(setupButton);
+    callServer("GetLbkStatus", {}).then(result => {
+      if (result?.installed === false && overlay.isConnected) {
+        statusLine.textContent = t("lbkNotInstalled", uiLang);
+        statusLine.style.display = "block";
+        setupButton.style.display = "";
+      }
+    }).catch(() => {});
+
     for (const tr of translations) {
       const card = document.createElement("div");
       card.style.cssText = `padding:12px;border-radius:8px;display:flex;flex-direction:column;gap:8px;background:${tr.installed ? "rgba(16,185,129,0.15)" : "rgba(255,255,255,0.06)"};border:1px solid ${tr.installed ? "rgba(16,185,129,0.45)" : "rgba(255,255,255,0.12)"};`;
@@ -237,7 +251,7 @@ let PluginEntryPointMain = function () {
         btn.textContent = t("openInLbk", uiLang);
         statusLine.textContent = res?.error === "not_installed" ? t("lbkNotInstalled", uiLang) : t("lbkLaunchFail", uiLang);
         statusLine.style.display = "block";
-        if (res?.error === "not_installed") window.open("https://lbklauncher.com/setup", "_blank", "noopener");
+        if (res?.error === "not_installed") setupButton.style.display = "";
       };
       card.appendChild(btn);
       box.appendChild(card);
@@ -559,6 +573,11 @@ let PluginEntryPointMain = function () {
           if (url.hostname === "steamcommunity.com") return url.pathname.match(/^\/(?:app|stats)\/(\d+)(?:\/|$)/)?.[1];
         } catch {}
       }
+      if (location.pathname?.startsWith('/cart/')) {
+        const src = tile.querySelector?.('img')?.getAttribute?.('src') || '';
+        const match = src.match(/^https:\/\/(?:shared|cdn|store)\.[a-z0-9.-]*steam(?:static|powered)\.com\/(?:store_item_assets\/steam\/)?apps\/(\d+)\//i);
+        if (match) return match[1];
+      }
       const dsId = tile.getAttribute?.("data-ds-appid")?.trim();
       if (dsId && /^\d+$/.test(dsId)) return dsId;
       return null;
@@ -572,13 +591,94 @@ let PluginEntryPointMain = function () {
       attached.delete(tile);
     }
 
+  // A bundle gets a badge only when every included app is confirmed.
+  const bundleChecks = new Map();
+  const bundleCovers = new Map();
+  function bundleIdForImage(img) {
+    const pathId = location.pathname?.match(/^\/bundle\/(\d+)(?:\/|$)/)?.[1];
+    if (pathId && img.matches?.('img.package_header')) return pathId;
+    try {
+      const src = new URL(img.currentSrc || img.getAttribute('src'), location.href);
+      if (!/(^|\.)steamstatic\.com$/i.test(src.hostname)) return null;
+      return src.pathname.match(/\/bundles\/(\d+)\//)?.[1] || null;
+    } catch { return null; }
+  }
+  async function bundleHasLanguage(id) {
+    const response = await fetch(`/bundle/${id}/`, { credentials: 'same-origin' });
+    if (!response.ok) throw new Error('Bundle unavailable');
+    const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+    const raw = doc.querySelector('[data-ds-bundle-data]')?.getAttribute('data-ds-bundle-data');
+    const items = JSON.parse(raw || 'null')?.m_rgItems;
+    if (!Array.isArray(items) || !items.length || items.length > 100 || items.some(item => !Array.isArray(item.m_rgIncludedAppIDs) || !item.m_rgIncludedAppIDs.length)) throw new Error('Incomplete bundle');
+    const ids = [...new Set(items.flatMap(item => item.m_rgIncludedAppIDs.map(String)))];
+    if (!ids.length || ids.length > 100 || ids.some(app => !/^\d+$/.test(app))) throw new Error('Invalid bundle');
+    let community = false;
+    for (const app of ids) {
+      const steam = await fetchSteam(app, targetLang);
+      if (steam?.official === true) continue;
+      if (targetLang.ukCommunity && settings.enableLbk && lbkGames[app]?.translations?.length) { community = true; continue; }
+      if (steam?.name) {
+        const result = await fetchCommunity(app, steam.name, targetLang);
+        if (result?.status === 'OFFICIAL') continue;
+        if (result?.status === 'COMMUNITY') { community = true; continue; }
+      }
+      return null;
+    }
+    return community ? 'community' : 'official';
+  }
+  function scanBundles() {
+    if (!/^\/(?:cart|bundle)(?:\/|$)/.test(location.pathname || '')) return;
+    const images = document.querySelectorAll('img.package_header, img[src*="/bundles/"]');
+    for (const [img, entry] of bundleCovers) {
+      if (!img.isConnected || bundleIdForImage(img) !== entry.id || img.parentElement !== entry.target) {
+        entry.badge?.remove();
+        bundleCovers.delete(img);
+      }
+    }
+    images.forEach(img => {
+      const id = bundleIdForImage(img);
+      const target = img.parentElement;
+      if (!id || !target || bundleCovers.has(img)) return;
+      const entry = { id, target, badge: null };
+      bundleCovers.set(img, entry);
+      if (!bundleChecks.has(id)) {
+        const promise = bundleHasLanguage(id).catch(() => { bundleChecks.delete(id); return null; });
+        bundleChecks.set(id, promise);
+      }
+      bundleChecks.get(id).then(supported => {
+        if (!supported || !img.isConnected || bundleCovers.get(img) !== entry || bundleIdForImage(img) !== id) return;
+        if (getComputedStyle(target).position === "static") target.style.position = "relative";
+        const badge = document.createElement('span');
+        badge.className = TILE_BADGE_CLASS;
+        badge.style.cssText = `position:absolute;z-index:8;display:inline-flex;align-items:center;padding:4px 6px;border-radius:6px;background:${supported === "official" ? "#28a745" : "#ffc107"};pointer-events:none;`;
+        appendFlagImg(badge, targetLang.flagAsset, 20, 14);
+        const targetRect = target.getBoundingClientRect();
+        const imgRect = img.getBoundingClientRect();
+        if (targetRect.width && imgRect.width) {
+          if ((settings.coverPosition || "top-right").startsWith('bottom-')) badge.style.bottom = `${6 + Math.max(0, targetRect.bottom - imgRect.bottom)}px`;
+          else badge.style.top = `${6 + Math.max(0, imgRect.top - targetRect.top)}px`;
+          if ((settings.coverPosition || "top-right").endsWith('-left')) badge.style.left = `${6 + Math.max(0, imgRect.left - targetRect.left)}px`;
+          else badge.style.right = `${6 + Math.max(0, targetRect.right - imgRect.right)}px`;
+        }
+        badge.title = t(supported, targetLang.code);
+        badge.setAttribute('aria-label', badge.title);
+        target.appendChild(badge);
+        entry.badge = badge;
+      });
+    });
+  }
     function scan() {
+      scanBundles();
       document.querySelectorAll(".steam-localization-badge, .steam-localization-lbk-link, .steam-localization-lbk-select, .steam-localization-tile").forEach(el => el.remove());
       for (const [tile, id] of attached) {
         if (!tile.isConnected || extractAppId(tile) !== id) restore(tile);
         else if (visibleCards.has(tile) && !tile.querySelector?.(`.${TILE_BADGE_CLASS}`)) renderTile(tile, id);
       }
-      document.querySelectorAll('a[href*="/app/"], a[data-ds-appid], a[href*="/stats/"], .gameListRow[id^="game_"]').forEach(tile => {
+      const candidates = Array.from(document.querySelectorAll('a[href*="/app/"], a[data-ds-appid], a[href*="/stats/"], .gameListRow[id^="game_"], .bundle_package_item .tab_item[data-ds-appid]'));
+    if (location.pathname?.startsWith('/cart/')) {
+      document.querySelectorAll('img[src*="/apps/"]').forEach(img => { if (img.parentElement && !img.closest('a[href*="/app/"], a[data-ds-appid]')) candidates.push(img.parentElement); });
+    }
+    candidates.forEach(tile => {
         if (attached.has(tile)) return;
         if (!getCoverImage(tile) && !tile.querySelector("[data-background-image2x-url]")) return;
         if (tile.closest('.gameListRow[id^="game_"]') && !tile.matches(".gameListRow")) return;

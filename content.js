@@ -38,7 +38,7 @@
       typeof item?.slug === 'string' && item.slug && typeof item?.team === 'string' && item.team);
   }
 
-  function openLbkModal({ gameName, translations, kuliUrl }) {
+  function openLbkModal({ gameName, translations, kuliUrl, launcherInstalled }) {
     document.getElementById?.('slb-extension-modal')?.remove?.();
     const overlay = document.createElement('div');
     overlay.id = 'slb-extension-modal';
@@ -89,6 +89,16 @@
     feedback.className = 'slb-modal-feedback';
     feedback.setAttribute('role', 'status');
 
+    const setupLink = document.createElement('a');
+    setupLink.href = 'https://lbklauncher.com/setup';
+    setupLink.target = '_blank';
+    setupLink.rel = 'noopener noreferrer';
+    setupLink.className = 'slb-modal-secondary';
+    setupLink.textContent = 'LBK Launcher ↗';
+    setupLink.style.display = launcherInstalled === false ? '' : 'none';
+    if (launcherInstalled === false) feedback.textContent = slbText(languageCode, 'lbk_not_installed');
+    box.appendChild(setupLink);
+
     for (const tr of translations) {
       const card = document.createElement('div');
       card.className = 'slb-modal-card';
@@ -132,6 +142,7 @@
       btn.className = 'slb-modal-primary';
       const idleLabel = slbText(languageCode, tr.installed ? 'lbk_manage_in_lbk' : 'lbk_install_in_lbk');
       btn.textContent = idleLabel;
+      if (launcherInstalled === false) btn.disabled = true;
       btn.addEventListener?.('click', async () => {
         btn.disabled = true;
         btn.textContent = slbText(languageCode, 'lbk_launching');
@@ -142,11 +153,12 @@
             closeModal();
             return;
           }
-          feedback.textContent = opened?.error === 'host_unavailable' || opened?.error === 'translation_unavailable'
+          feedback.textContent = opened?.error === 'not_installed'
             ? slbText(languageCode, 'lbk_not_installed')
             : slbText(languageCode, 'lbk_launch_fail');
+          if (opened?.error === 'not_installed') setupLink.style.display = '';
         } catch {
-          feedback.textContent = slbText(languageCode, 'lbk_not_installed');
+          feedback.textContent = slbText(languageCode, 'lbk_launch_fail');
         }
         btn.disabled = false;
         btn.textContent = idleLabel;
@@ -255,6 +267,7 @@
           gameName: latestGameName || container.textContent,
           translations,
           kuliUrl: externalUrl || null,
+          launcherInstalled: latestLauncherInstalled,
         });
       };
       badge.addEventListener?.('click', handleOpenModal);
@@ -265,6 +278,7 @@
   }
 
   let latestGameName = '';
+  let latestLauncherInstalled = null;
   const lbkLookup = settings.showLbk && languageCode === 'uk'
     ? chrome.runtime.sendMessage({ type: 'lbk-lookup', id: appId }).catch(() => null)
     : Promise.resolve(null);
@@ -280,6 +294,7 @@
       ]).finally(() => clearTimeout(lbkTimer));
     }
 
+    latestLauncherInstalled = lbkResult?.installed ?? null;
     const translations = validLbkTranslations(lbkResult);
     const lbkInstalled = Boolean(lbkResult?.installed_any || translations.some(tr => tr.installed));
     latestGameName = typeof steam?.name === 'string' ? steam.name : '';

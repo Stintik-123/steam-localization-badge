@@ -369,6 +369,20 @@ let PluginEntryPointMain = function () {
     const statusLine = doc.createElement("div");
     statusLine.style.cssText = "font-size:12px;color:#f87171;display:none;";
 
+    const setupButton = doc.createElement("button");
+    setupButton.type = "button";
+    setupButton.textContent = "LBK Launcher ↗";
+    setupButton.style.cssText = "display:none;padding:8px 12px;border-radius:6px;cursor:pointer;";
+    setupButton.onclick = () => openUrl("https://lbklauncher.com/setup");
+    box.appendChild(setupButton);
+    callServer("GetLbkStatus", {}).then(result => {
+      if (result?.installed === false && overlay.isConnected) {
+        statusLine.textContent = t("lbkNotInstalled", uiLang);
+        statusLine.style.display = "block";
+        setupButton.style.display = "";
+      }
+    }).catch(() => {});
+
     for (const tr of translations) {
       const card = doc.createElement("div");
       card.style.cssText = `padding:12px;border-radius:8px;display:flex;flex-direction:column;gap:8px;background:${tr.installed ? "rgba(16,185,129,0.15)" : "rgba(255,255,255,0.06)"};border:1px solid ${tr.installed ? "rgba(16,185,129,0.45)" : "rgba(255,255,255,0.12)"};`;
@@ -412,9 +426,7 @@ let PluginEntryPointMain = function () {
         btn.textContent = t("openInLbk", uiLang);
         statusLine.textContent = res?.error === "not_installed" ? t("lbkNotInstalled", uiLang) : t("lbkLaunchFail", uiLang);
         statusLine.style.display = "block";
-        if (res?.error === "not_installed") {
-          openUrl("https://lbklauncher.com/setup");
-        }
+        if (res?.error === "not_installed") setupButton.style.display = "";
       };
       card.appendChild(btn);
       box.appendChild(card);
@@ -750,9 +762,11 @@ let PluginEntryPointMain = function () {
     const [flagsReady, setFlagsReady] = React.useState(flagsLoaded);
     const [statusMsg, setStatusMsg] = React.useState("");
     const [promoInput, setPromoInput] = React.useState("");
+    const [launcherInstalled, setLauncherInstalled] = React.useState(null);
     React.useEffect(() => {
       const fn = next => setCfg(next);
       listeners.add(fn);
+      void callServer("GetLbkStatus", {}).then(result => setLauncherInstalled(result?.installed ?? null)).catch(() => {});
       if (!flagsReady) {
         void loadFlagIcons().then(() => setFlagsReady(true));
       }
@@ -813,12 +827,18 @@ let PluginEntryPointMain = function () {
         toggle("showOnCovers", t("showCovers", lang)),
         activeTarget.ukCommunity && toggle("enableKuli", t("enableKuli", lang)),
         activeTarget.ukCommunity && toggle("enableLbk", t("enableLbk", lang)),
+        activeTarget.ukCommunity && launcherInstalled === false && h("div", { role: "status", style: { color: "#facc15", paddingTop: "10px" } },
+          h("div", null, t("lbkNotInstalled", lang)),
+          h("button", { type: "button", style: { ...btnStyle, marginTop: "8px" }, onClick: () => openUrl("https://lbklauncher.com/setup") }, "LBK Launcher ↗")
+        ),
         activeTarget.ukCommunity && h("div", { style: { display: "flex", gap: "12px", alignItems: "center", paddingTop: "12px" } },
           h("button", {
             type: "button",
             style: btnStyle,
             onClick: async () => {
               await loadLbkData(true);
+              const launcher = await callServer("GetLbkStatus", {});
+              setLauncherInstalled(launcher?.installed ?? null);
               rescanAllWindows();
               setStatusMsg(t("refreshed", lang));
             },

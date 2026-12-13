@@ -2,6 +2,7 @@
 import json
 import os
 import re
+import shutil
 import sqlite3
 import subprocess
 import sys
@@ -30,14 +31,26 @@ def find_lbk_db() -> Path | None:
     return None
 
 
-def _registered_lbk_handler() -> bool:
+def _registered_lbk_handler() -> bool | None:
+    if sys.platform == "darwin":
+        return any(path.is_dir() for path in (Path.home() / "Applications" / "LBK Launcher.app", Path("/Applications/LBK Launcher.app")))
+    if sys.platform.startswith("linux"):
+        if not shutil.which("xdg-mime"):
+            return None
+        try:
+            result = subprocess.run(["xdg-mime", "query", "default", "x-scheme-handler/lbk"], capture_output=True, text=True, timeout=3)
+            return bool(result.stdout.strip()) if result.returncode == 0 else None
+        except (OSError, subprocess.TimeoutExpired):
+            return None
     if sys.platform != "win32":
-        return True
+        return None
     try:
         import winreg
-        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Classes\lbk\shell\open\command") as key:
+        with winreg.OpenKey(winreg.HKEY_CLASSES_ROOT, r"lbk\shell\open\command") as key:
             value, _ = winreg.QueryValueEx(key, "")
-            return bool(str(value).strip())
+            command = os.path.expandvars(str(value))
+            match = re.match(r'^\s*"([^"]+\.exe)"', command, re.I) or re.match(r'^\s*(.+?\.exe)(?:\s|$)', command, re.I)
+            return bool(match and Path(match.group(1)).is_file())
     except OSError:
         return False
 
@@ -244,7 +257,7 @@ def query_catalog() -> dict:
 def launch_translation(app_id: str, translation_id: str) -> dict:
     if not str(app_id).isdigit() or not translation_id:
         return {"success": False, "error": "invalid_args"}
-    if not _registered_lbk_handler():
+    if _registered_lbk_handler() is False:
         return {"success": False, "error": "not_installed"}
 
     db_path = find_lbk_db()
@@ -267,7 +280,7 @@ def launch_translation(app_id: str, translation_id: str) -> dict:
         if sys.platform == "win32":
             os.startfile(deep_link)
         else:
-            subprocess.Popen(["xdg-open", deep_link], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            subprocess.Popen(["open" if sys.platform == "darwin" else "xdg-open", deep_link], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return {"success": True}
     except OSError as exc:
         return {"success": False, "error": "launch_failed", "detail": str(exc)}
@@ -280,6 +293,9 @@ def launch_translation(app_id: str, translation_id: str) -> dict:
 
 
 def main() -> None:
+    if len(sys.argv) >= 2 and sys.argv[1] == "--status":
+        print(json.dumps({"installed": _registered_lbk_handler()}))
+        return
     if len(sys.argv) >= 4 and sys.argv[1] == "--launch":
         print(json.dumps(launch_translation(sys.argv[2], sys.argv[3]), ensure_ascii=False))
         return

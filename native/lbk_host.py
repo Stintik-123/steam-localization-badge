@@ -274,8 +274,12 @@ def lookup(app_id, appdata, installed):
 def open_translation(app_id, slug, team, appdata, installed):
     if not isinstance(slug, str) or not isinstance(team, str) or not slug or not team:
         return {'error': 'invalid_translation'}
+    if installed is False:
+        return {'error': 'not_installed'}
+    if installed is not True:
+        return {'error': 'launcher_unknown'}
     result = lookup(app_id, appdata, installed)
-    if installed is not True or result['catalog'] != 'available' or not any(
+    if result['catalog'] != 'available' or not any(
         item.get('slug') == slug and item.get('team') == team for item in result['translations']
     ):
         return {'error': 'translation_unavailable'}

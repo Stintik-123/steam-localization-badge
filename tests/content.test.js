@@ -263,3 +263,14 @@ test('a stalled LBK lookup does not become a false negative', async () => {
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(badge.dataset.status, 'unavailable');
 });
+
+test('offers launcher setup when a saved catalog exists but the launcher is missing', async () => {
+  const lbk = { installed: false, catalog: 'available', translations: [{ id: '1', slug: 'the_precinct', team: 'Team', translation_progress: 100 }] };
+  const result = await run(data('English'), { result: null }, '/app/123/game/', {}, lbk);
+  await result.badge.trigger('click');
+  const setup = result.findAll(node => node.href === 'https://lbklauncher.com/setup')[0];
+  assert.ok(setup);
+  assert.notEqual(setup.style.display, 'none');
+  assert.ok(result.findAll(node => node.className === 'slb-modal-primary')[0].disabled);
+  assert.match(result.findAll(node => node.className === 'slb-modal-feedback')[0].textContent, /не встановлено/);
+});

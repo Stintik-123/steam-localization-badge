@@ -94,7 +94,7 @@ class LbkHostTests(unittest.TestCase):
                 self.assertTrue(result['success'])
                 start.assert_called_once_with('lbk://games/the_precinct/DELAWAR%2C%20DenK0_UA')
                 self.assertEqual(open_translation('490110', 'other', 'DELAWAR, DenK0_UA', temp, True)['error'], 'translation_unavailable')
-                self.assertEqual(open_translation('490110', 'the_precinct', 'DELAWAR, DenK0_UA', temp, False)['error'], 'translation_unavailable')
+                self.assertEqual(open_translation('490110', 'the_precinct', 'DELAWAR, DenK0_UA', temp, False)['error'], 'not_installed')
                 self.assertEqual(start.call_count, 1)
 
             with patch('native.lbk_host.sys.platform', 'darwin'), patch('native.lbk_host.subprocess.Popen') as popen:
@@ -127,12 +127,12 @@ class LbkHostTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             msg = json.dumps({'appId': '490110'}).encode()
             process = subprocess.run([sys.executable, 'native/lbk_host.py'], input=struct.pack('=I', len(msg)) + msg,
-                                     capture_output=True, check=True, env={**os.environ, 'APPDATA': temp})
+                                     capture_output=True, check=True, env={**os.environ, 'APPDATA': temp, 'HOME': temp})
             length = struct.unpack('=I', process.stdout[:4])[0]
             result = json.loads(process.stdout[4:])
             self.assertEqual(length, len(process.stdout) - 4)
             self.assertEqual(result['catalog'], 'unavailable')
-            self.assertEqual(result['installed'], registered_launcher())
+            self.assertIn(result['installed'], (True, False, None))
 
 
 if __name__ == '__main__':

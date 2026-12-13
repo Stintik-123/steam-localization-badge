@@ -68,7 +68,7 @@ If you use [Millennium](https://steambrew.app/), you do **not** need Extendium o
    - **Linux:** `~/.local/share/Steam/millennium/plugins/steam-localization-badge/plugin.json`
    - **macOS:** `~/Library/Application Support/Steam/millennium/plugins/steam-localization-badge/plugin.json`
 4. Restart Steam, enable **Steam Localization Badge** in **Millennium Settings -> Plugins**, and configure it under **Millennium Settings -> Localization Badge**.
-5. Optional: install Python 3 (`py`/`python` on Windows, `python3` on Linux/macOS) if you use LBK Launcher so the plugin can read `lbk.db` and `appworkshop_*.acf`.
+5. For LBK translations, install [LBK Launcher](https://lbklauncher.com/setup), open it once to sync the catalog, and install Python 3 (`py`/`python` on Windows, `python3` on Linux/macOS). The plugin reports a missing or unregistered launcher in its settings and translation dialog when it can detect its status.
 
 Full details: [Millennium Plugin README](millennium-plugin/README.md).
 
@@ -199,7 +199,7 @@ python3 dev/package.py
    - **Linux:** `~/.local/share/Steam/millennium/plugins/steam-localization-badge/plugin.json`
    - **macOS:** `~/Library/Application Support/Steam/millennium/plugins/steam-localization-badge/plugin.json`
 4. Перезапустіть Steam, увімкніть **Steam Localization Badge** у **Millennium Settings -> Plugins** та налаштуйте його у вкладці **Millennium Settings -> Localization Badge**.
-5. За бажанням для [LBK Launcher](https://lbklauncher.com/setup): встановіть Python 3 (`py`/`python` у Windows або `python3` у Linux/macOS), щоб читати локальну базу `lbk.db` і файли Steam Workshop.
+5. Для перекладів LBK встановіть [LBK Launcher](https://lbklauncher.com/setup), запустіть його для синхронізації каталогу та встановіть Python 3 (`py`/`python` у Windows або `python3` у Linux/macOS). Якщо стан лаунчера можна визначити, плагін попередить про відсутній або незареєстрований лаунчер у налаштуваннях і вікні перекладу.
 
 Детальніше: [документація плагіна Millennium](millennium-plugin/README.md).
 
