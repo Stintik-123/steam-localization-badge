@@ -685,7 +685,13 @@ let PluginEntryPointMain = function () {
       if (el.getAttribute(ACH_ATTR)) continue;
       const orig = el.textContent?.trim();
       if (orig && Object.prototype.hasOwnProperty.call(strings, orig) && typeof strings[orig] === "string") {
-        el.textContent = strings[orig];
+        const walker = doc.createTreeWalker(el, 4);
+        const textNodes = [];
+        while (walker.nextNode()) if (walker.currentNode.nodeValue.trim()) textNodes.push(walker.currentNode);
+        // shortcut: skip split text until translation can preserve its markup.
+        if (textNodes.length !== 1 || textNodes[0].nodeValue.trim() !== orig) continue;
+        // Keep React's text node attached so its reconciliation references remain valid.
+        textNodes[0].nodeValue = strings[orig];
         el.setAttribute(ACH_ATTR, "1");
       }
     }
