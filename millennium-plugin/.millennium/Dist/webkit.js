@@ -392,10 +392,10 @@ let PluginEntryPointMain = function () {
     let queueTimer = null;
 
     function isIgnoredImg(img) {
-      if (img.getAttribute?.("role") === "presentation") return true;
+      const src = img.getAttribute?.("src") || "";
+      if (img.getAttribute?.("role") === "presentation" && !/\/(?:apps|bundles)\/\d+\//i.test(src)) return true;
       if (img.classList?.contains("curator_capsule_avatar")) return true;
       if (img.closest?.(".avatar, .curator_capsule_link, .main_reason_topseller")) return true;
-      const src = img.getAttribute?.("src") || "";
       return /blank\.gif|rank_icon|\/avatars\//i.test(src);
     }
 
@@ -595,10 +595,15 @@ let PluginEntryPointMain = function () {
   const bundleChecks = new Map();
   const bundleCovers = new Map();
   function bundleIdForImage(img) {
+    const rawSrc = img.currentSrc || img.getAttribute?.("src") || "";
+    if (img.classList?.contains("gameColor") || img.classList?.contains("gameTexture") || img.closest?.(".game_page_background_ctn") || /\/page_bg_/i.test(rawSrc)) {
+      return null;
+    }
     const pathId = location.pathname?.match(/^\/bundle\/(\d+)(?:\/|$)/)?.[1];
     if (pathId && img.matches?.('img.package_header')) return pathId;
+    if (pathId) return null;
     try {
-      const src = new URL(img.currentSrc || img.getAttribute('src'), location.href);
+      const src = new URL(rawSrc, location.href);
       if (!/(^|\.)steamstatic\.com$/i.test(src.hostname)) return null;
       return src.pathname.match(/\/bundles\/(\d+)\//)?.[1] || null;
     } catch { return null; }
@@ -639,6 +644,8 @@ let PluginEntryPointMain = function () {
       const id = bundleIdForImage(img);
       const target = img.parentElement;
       if (!id || !target || bundleCovers.has(img)) return;
+      const initialRect = target.getBoundingClientRect?.();
+      if (initialRect && initialRect.width === 0 && initialRect.height === 0) return;
       const entry = { id, target, badge: null };
       bundleCovers.set(img, entry);
       if (!bundleChecks.has(id)) {
@@ -650,15 +657,26 @@ let PluginEntryPointMain = function () {
         if (getComputedStyle(target).position === "static") target.style.position = "relative";
         const badge = document.createElement('span');
         badge.className = TILE_BADGE_CLASS;
-        badge.style.cssText = `position:absolute;z-index:8;display:inline-flex;align-items:center;padding:4px 6px;border-radius:6px;background:${supported === "official" ? "#28a745" : "#ffc107"};pointer-events:none;`;
+        const pos = settings.coverPosition || "top-right";
+        badge.style.cssText = `position:absolute;${cornerCss(pos)}z-index:8;display:inline-flex;align-items:center;padding:4px 6px;border-radius:6px !important;background:${supported === "official" ? "#28a745" : "#ffc107"};pointer-events:none;`;
         appendFlagImg(badge, targetLang.flagAsset, 20, 14);
         const targetRect = target.getBoundingClientRect();
         const imgRect = img.getBoundingClientRect();
         if (targetRect.width && imgRect.width) {
-          if ((settings.coverPosition || "top-right").startsWith('bottom-')) badge.style.bottom = `${6 + Math.max(0, targetRect.bottom - imgRect.bottom)}px`;
-          else badge.style.top = `${6 + Math.max(0, imgRect.top - targetRect.top)}px`;
-          if ((settings.coverPosition || "top-right").endsWith('-left')) badge.style.left = `${6 + Math.max(0, imgRect.left - targetRect.left)}px`;
-          else badge.style.right = `${6 + Math.max(0, targetRect.right - imgRect.right)}px`;
+          if (pos.startsWith('bottom-')) {
+            badge.style.top = '';
+            badge.style.bottom = `${6 + Math.max(0, targetRect.bottom - imgRect.bottom)}px`;
+          } else {
+            badge.style.bottom = '';
+            badge.style.top = `${6 + Math.max(0, imgRect.top - targetRect.top)}px`;
+          }
+          if (pos.endsWith('-left')) {
+            badge.style.right = '';
+            badge.style.left = `${6 + Math.max(0, imgRect.left - targetRect.left)}px`;
+          } else {
+            badge.style.left = '';
+            badge.style.right = `${6 + Math.max(0, targetRect.right - imgRect.right)}px`;
+          }
         }
         badge.title = t(supported, targetLang.code);
         badge.setAttribute('aria-label', badge.title);
@@ -717,9 +735,9 @@ let PluginEntryPointMain = function () {
       document.documentElement?.setAttribute("data-slb-millennium", "1");
 
       const [remoteSettings, icons, lbk] = await Promise.all([
-        callServer("GetSettings", {}),
-        callServer("GetFlagIcons", {}),
-        callServer("GetLbkData", { force: false }),
+        callServer("GetSettings", {}).catch(() => null),
+        callServer("GetFlagIcons", {}).catch(() => null),
+        callServer("GetLbkData", { force: false }).catch(() => null),
       ]);
       if (remoteSettings && typeof remoteSettings === "object") {
         settings = { ...settings, ...remoteSettings };

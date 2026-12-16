@@ -47,6 +47,7 @@ const copyByLang = {
     display: 'Відображення', pagesHelp: 'Статус біля назви гри', tilesHelp: 'Бейджі на видимих обкладинках',
     sources: 'Джерела перекладів', kuliHelp: 'Переклади спільноти',
     lbkHelp: 'Опційний локальний міст для перевірки каталогу LBK і запуску в один клік',
+    lbkInstallInfo: 'Спочатку встановіть LBK Launcher на ПК і відкрийте його один раз для синхронізації, потім підключіть локальний міст.',
     checkAgain: 'Перевірити знову', openBridgeGuide: 'Налаштувати локальний міст або клієнт Steam',
     welcomeTitle: 'Варіанти роботи в Steam', welcomeBrowser: 'Відкрити Steam у браузері ↗',
     downloadLbk: 'Завантажити LBK Launcher ↗', steamSetupTitle: 'Клієнт Steam на ПК та Steam Deck',
@@ -78,6 +79,7 @@ const copyByLang = {
     display: 'Display', pagesHelp: 'Status next to game title', tilesHelp: 'Badges on visible covers',
     sources: 'Translation sources', kuliHelp: 'Community translations',
     lbkHelp: 'Optional local bridge for LBK catalog checks and 1-click launch',
+    lbkInstallInfo: 'Install LBK Launcher on your PC first and open it once to sync, then connect the local bridge.',
     checkAgain: 'Check again', openBridgeGuide: 'Configure local LBK bridge or Steam client',
     welcomeTitle: 'Steam Client Options', welcomeBrowser: 'Open Steam in browser ↗',
     downloadLbk: 'Download LBK Launcher ↗', steamSetupTitle: 'Desktop Steam & Steam Deck',
@@ -109,6 +111,7 @@ const copyByLang = {
     display: 'Отображение', pagesHelp: 'Статус рядом с названием игры', tilesHelp: 'Значки на видимых обложках',
     sources: 'Источники переводов', kuliHelp: 'Переводы сообщества',
     lbkHelp: 'Опциональный локальный мост для проверки каталога LBK и запуска в один клик',
+    lbkInstallInfo: 'Сначала установите LBK Launcher на ПК и откройте его один раз для синхронизации, затем подключите локальный мост.',
     checkAgain: 'Проверить снова', openBridgeGuide: 'Настроить локальный мост или клиент Steam',
     welcomeTitle: 'Варианты работы в Steam', welcomeBrowser: 'Открыть Steam в браузере ↗',
     downloadLbk: 'Скачать LBK Launcher ↗', steamSetupTitle: 'Клиент Steam на ПК и Steam Deck',
@@ -140,6 +143,7 @@ const copyByLang = {
     display: 'Wyświetlanie', pagesHelp: 'Status obok tytułu gry', tilesHelp: 'Odznaki na widocznych okładkach',
     sources: 'Źródła tłumaczeń', kuliHelp: 'Tłumaczenia społeczności',
     lbkHelp: 'Opcjonalny mostek lokalny do sprawdzania katalogu LBK i uruchamiania jednym kliknięciem',
+    lbkInstallInfo: 'Najpierw zainstaluj LBK Launcher na PC i uruchom go raz w celu synchronizacji, a następnie połącz lokalny mostek.',
     checkAgain: 'Sprawdź ponownie', openBridgeGuide: 'Skonfiguruj lokalny mostek lub klienta Steam',
     welcomeTitle: 'Opcje klienta Steam', welcomeBrowser: 'Otwórz Steam w przeglądarce ↗',
     downloadLbk: 'Pobierz LBK Launcher ↗', steamSetupTitle: 'Klient Steam na PC i Steam Deck',
@@ -171,6 +175,7 @@ const copyByLang = {
     display: 'Zobrazení', pagesHelp: 'Stav vedle názvu hry', tilesHelp: 'Odznaky na viditelných obalech',
     sources: 'Zdroje překladů', kuliHelp: 'Komunitní překlady',
     lbkHelp: 'Volitelný lokální můstek pro kontrolu katalogu LBK a spuštění jedním kliknutím',
+    lbkInstallInfo: 'Nejprve nainstalujte LBK Launcher do PC a jednou jej spusťte pro synchronizaci, poté připojte lokální můstek.',
     checkAgain: 'Zkontrolovat znovu', openBridgeGuide: 'Nastavit lokální můstek nebo klienta Steam',
     welcomeTitle: 'Možnosti klienta Steam', welcomeBrowser: 'Otevřít Steam v prohlížeči ↗',
     downloadLbk: 'Stáhnout LBK Launcher ↗', steamSetupTitle: 'Steam na PC a Steam Deck',
@@ -202,6 +207,7 @@ const copyByLang = {
     display: 'Görünüm', pagesHelp: 'Oyun adının yanındaki durum', tilesHelp: 'Görünür kapaklardaki rozetler',
     sources: 'Çeviri kaynakları', kuliHelp: 'Topluluk çevirileri',
     lbkHelp: 'LBK kataloğu kontrolü ve tek tıkla başlatma için isteğe bağlı yerel köprü',
+    lbkInstallInfo: 'Önce LBK Launcher\'ı PC\'nize kurun ve eşitlemek için bir kez açın, ardından yerel köprüyü bağlayın.',
     checkAgain: 'Tekrar kontrol et', openBridgeGuide: 'Yerel LBK köprüsünü veya Steam istemcisini yapılandır',
     welcomeTitle: 'Steam İstemci Seçenekleri', welcomeBrowser: 'Steam\'i tarayıcıda aç ↗',
     downloadLbk: 'LBK Launcher İndir ↗', steamSetupTitle: 'Masaüstü Steam ve Steam Deck',
@@ -233,6 +239,7 @@ const copyByLang = {
     display: 'Exibição', pagesHelp: 'Status ao lado do título do jogo', tilesHelp: 'Selos nas capas visíveis',
     sources: 'Fontes de tradução', kuliHelp: 'Traduções da comunidade',
     lbkHelp: 'Ponte local opcional para verificar o catálogo LBK e abrir com 1 clique',
+    lbkInstallInfo: 'Instale o LBK Launcher no PC primeiro e abra-o uma vez para sincronizar; depois conecte a ponte local.',
     checkAgain: 'Verificar novamente', openBridgeGuide: 'Configurar ponte LBK local ou cliente Steam',
     welcomeTitle: 'Opções do Cliente Steam', welcomeBrowser: 'Abrir Steam no navegador ↗',
     downloadLbk: 'Baixar LBK Launcher ↗', steamSetupTitle: 'Steam Desktop e Steam Deck',
@@ -264,6 +271,7 @@ const copyByLang = {
     display: 'Visualização', pagesHelp: 'Estado junto ao título do jogo', tilesHelp: 'Distintivos nas capas visíveis',
     sources: 'Fontes de tradução', kuliHelp: 'Traduções da comunidade',
     lbkHelp: 'Ponte local opcional para consultar o catálogo LBK e abrir num clique',
+    lbkInstallInfo: 'Instale primeiro o LBK Launcher no PC e abra-o uma vez para sincronizar; depois ligue a ponte local.',
     checkAgain: 'Verificar novamente', openBridgeGuide: 'Configurar ponte LBK local ou cliente Steam',
     welcomeTitle: 'Opções do Cliente Steam', welcomeBrowser: 'Abrir Steam no navegador ↗',
     downloadLbk: 'Transferir LBK Launcher ↗', steamSetupTitle: 'Steam Desktop e Steam Deck',
@@ -295,6 +303,7 @@ const copyByLang = {
     display: 'Visualización', pagesHelp: 'Estado junto al título del juego', tilesHelp: 'Insignias en carátulas visibles',
     sources: 'Fuentes de traducción', kuliHelp: 'Traducciones de la comunidad',
     lbkHelp: 'Puente local opcional para comprobar el catálogo LBK y abrir en 1 clic',
+    lbkInstallInfo: 'Instala LBK Launcher primero en tu PC y ábrelo una vez para sincronizar; luego conecta el puente local.',
     checkAgain: 'Comprobar de nuevo', openBridgeGuide: 'Configurar puente LBK local o cliente Steam',
     welcomeTitle: 'Opciones del cliente Steam', welcomeBrowser: 'Abrir Steam en el navegador ↗',
     downloadLbk: 'Descargar LBK Launcher ↗', steamSetupTitle: 'Steam de escritorio y Steam Deck',
@@ -326,6 +335,7 @@ const copyByLang = {
     display: 'Visualización', pagesHelp: 'Estado junto al título del juego', tilesHelp: 'Insignias en portadas visibles',
     sources: 'Fuentes de traducción', kuliHelp: 'Traducciones de la comunidad',
     lbkHelp: 'Puente local opcional para verificar el catálogo LBK y abrir en 1 clic',
+    lbkInstallInfo: 'Instala LBK Launcher primero en tu PC y ábrelo una vez para sincronizar; luego conecta el puente local.',
     checkAgain: 'Comprobar de nuevo', openBridgeGuide: 'Configurar puente LBK local o cliente Steam',
     welcomeTitle: 'Opciones del cliente Steam', welcomeBrowser: 'Abrir Steam en el navegador ↗',
     downloadLbk: 'Descargar LBK Launcher ↗', steamSetupTitle: 'Steam de escritorio y Steam Deck',
@@ -357,6 +367,7 @@ const copyByLang = {
     display: 'Anzeige', pagesHelp: 'Status neben dem Spieltitel', tilesHelp: 'Abzeichen auf sichtbaren Covern',
     sources: 'Übersetzungsquellen', kuliHelp: 'Community-Übersetzungen',
     lbkHelp: 'Optionale lokale Brücke für LBK-Katalogprüfung und 1-Klick-Start',
+    lbkInstallInfo: 'Installiere LBK Launcher zuerst auf deinem PC und öffne ihn einmal zur Synchronisierung, verbinde dann die lokale Bridge.',
     checkAgain: 'Erneut prüfen', openBridgeGuide: 'Lokale LBK-Brücke oder Steam-Client einrichten',
     welcomeTitle: 'Steam-Client-Optionen', welcomeBrowser: 'Steam im Browser öffnen ↗',
     downloadLbk: 'LBK Launcher herunterladen ↗', steamSetupTitle: 'Desktop-Steam & Steam Deck',
@@ -388,6 +399,7 @@ const copyByLang = {
     display: 'Affichage', pagesHelp: 'Statut à côté du titre du jeu', tilesHelp: 'Badges sur les jaquettes visibles',
     sources: 'Sources de traduction', kuliHelp: 'Traductions de la communauté',
     lbkHelp: 'Pont local optionnel pour vérifier le catalogue LBK et lancer en 1 clic',
+    lbkInstallInfo: 'Installez d\'abord LBK Launcher sur votre PC et ouvrez-le une fois pour synchroniser, puis connectez le pont local.',
     checkAgain: 'Vérifier à nouveau', openBridgeGuide: 'Configurer le pont LBK local ou le client Steam',
     welcomeTitle: 'Options du client Steam', welcomeBrowser: 'Ouvrir Steam dans le navigateur ↗',
     downloadLbk: 'Télécharger LBK Launcher ↗', steamSetupTitle: 'Steam sur PC et Steam Deck',
@@ -419,6 +431,7 @@ const copyByLang = {
     display: 'Visualizzazione', pagesHelp: 'Stato accanto al titolo del gioco', tilesHelp: 'Badge sulle copertine visibili',
     sources: 'Fonti di traduzione', kuliHelp: 'Traduzioni della community',
     lbkHelp: 'Ponte locale opzionale per verificare il catalogo LBK e avviare in 1 clic',
+    lbkInstallInfo: 'Installa prima LBK Launcher sul PC e aprilo una volta per sincronizzare, poi collega il bridge locale.',
     checkAgain: 'Ricontrolla', openBridgeGuide: 'Configura ponte LBK locale o client Steam',
     welcomeTitle: 'Opzioni del client Steam', welcomeBrowser: 'Apri Steam nel browser ↗',
     downloadLbk: 'Scarica LBK Launcher ↗', steamSetupTitle: 'Steam Desktop e Steam Deck',
@@ -450,6 +463,7 @@ const copyByLang = {
     display: '表示', pagesHelp: 'ゲームタイトルの横のステータス', tilesHelp: '表示されているカバー上のバッジ',
     sources: '翻訳ソース', kuliHelp: 'コミュニティ翻訳',
     lbkHelp: 'LBK カタログ確認とワンクリック起動用のオプションローカルブリッジ',
+    lbkInstallInfo: 'まず PC に LBK Launcher をインストールして一度開き同期してから、ローカルブリッジを接続してください。',
     checkAgain: '再確認', openBridgeGuide: 'ローカル LBK ブリッジまたは Steam クライアントを設定',
     welcomeTitle: 'Steam クライアントの選択肢', welcomeBrowser: 'ブラウザで Steam を開く ↗',
     downloadLbk: 'LBK Launcher をダウンロード ↗', steamSetupTitle: 'デスクトップ Steam と Steam Deck',
@@ -481,6 +495,7 @@ const copyByLang = {
     display: '표시', pagesHelp: '게임 제목 옆 상태 표시', tilesHelp: '보이는 표지 위의 배지',
     sources: '번역 출처', kuliHelp: '커뮤니티 번역',
     lbkHelp: 'LBK 카탈로그 확인 및 원클릭 실행용 선택적 로컬 브리지',
+    lbkInstallInfo: '먼저 PC에 LBK Launcher를 설치하고 한 번 열어 동기화한 뒤 로컬 브리지를 연결하세요.',
     checkAgain: '다시 확인', openBridgeGuide: '로컬 LBK 브리지 또는 Steam 클라이언트 설정',
     welcomeTitle: 'Steam 클라이언트 옵션', welcomeBrowser: '브라우저에서 Steam 열기 ↗',
     downloadLbk: 'LBK Launcher 다운로드 ↗', steamSetupTitle: '데스크톱 Steam 및 Steam Deck',
@@ -512,6 +527,7 @@ const copyByLang = {
     display: '显示', pagesHelp: '游戏标题旁边的状态', tilesHelp: '可见封面上的徽章',
     sources: '翻译来源', kuliHelp: '社区翻译',
     lbkHelp: '用于检查 LBK 目录并一键启动的可选本地桥接',
+    lbkInstallInfo: '请先在电脑上安装 LBK Launcher 并打开一次以完成同步，然后再连接本地桥接。',
     checkAgain: '重新检查', openBridgeGuide: '配置本地 LBK 桥接或 Steam 客户端',
     welcomeTitle: 'Steam 客户端选项', welcomeBrowser: '在浏览器中打开 Steam ↗',
     downloadLbk: '下载 LBK Launcher ↗', steamSetupTitle: '桌面 Steam 与 Steam Deck',
@@ -543,6 +559,7 @@ const copyByLang = {
     display: '顯示', pagesHelp: '遊戲標題旁的狀態', tilesHelp: '可見封面上的徽章',
     sources: '翻譯來源', kuliHelp: '社群翻譯',
     lbkHelp: '用於檢查 LBK 目錄並一鍵啟動的選用本機橋接',
+    lbkInstallInfo: '請先在電腦上安裝 LBK Launcher 並開啟一次以完成同步，然後再連接本機橋接。',
     checkAgain: '重新檢查', openBridgeGuide: '設定本機 LBK 橋接或 Steam 用戶端',
     welcomeTitle: 'Steam 用戶端選項', welcomeBrowser: '在瀏覽器中開啟 Steam ↗',
     downloadLbk: '下載 LBK Launcher ↗', steamSetupTitle: '桌面 Steam 與 Steam Deck',
@@ -574,6 +591,7 @@ const copyByLang = {
     display: 'Weergave', pagesHelp: 'Status naast de gametitel', tilesHelp: 'Badges op zichtbare hoezen',
     sources: 'Vertaalbronnen', kuliHelp: 'Communityvertalingen',
     lbkHelp: 'Optionele lokale bridge voor LBK-cataloguscontrole en starten met 1 klik',
+    lbkInstallInfo: 'Installeer LBK Launcher eerst op je pc en open hem eenmalig om te synchroniseren; verbind daarna de lokale bridge.',
     checkAgain: 'Opnieuw controleren', openBridgeGuide: 'Lokale LBK-bridge of Steam-client instellen',
     welcomeTitle: 'Steam-clientopties', welcomeBrowser: 'Steam openen in browser ↗',
     downloadLbk: 'LBK Launcher downloaden ↗', steamSetupTitle: 'Desktop-Steam & Steam Deck',
@@ -605,6 +623,7 @@ const copyByLang = {
     display: 'Visning', pagesHelp: 'Status bredvid speltiteln', tilesHelp: 'Märken på synliga omslag',
     sources: 'Översättningskällor', kuliHelp: 'Gemenskapsöversättningar',
     lbkHelp: 'Valfri lokal brygga för LBK-katalogkontroll och start med 1 klick',
+    lbkInstallInfo: 'Installera LBK Launcher på din dator först och öppna den en gång för att synkronisera, anslut sedan den lokala bryggan.',
     checkAgain: 'Kontrollera igen', openBridgeGuide: 'Konfigurera lokal LBK-brygga eller Steam-klient',
     welcomeTitle: 'Alternativ för Steam-klienten', welcomeBrowser: 'Öppna Steam i webbläsaren ↗',
     downloadLbk: 'Ladda ner LBK Launcher ↗', steamSetupTitle: 'Desktop Steam & Steam Deck',
@@ -636,6 +655,7 @@ const copyByLang = {
     display: 'Visning', pagesHelp: 'Status ved siden af spiltitlen', tilesHelp: 'Mærker på synlige covers',
     sources: 'Oversættelseskilder', kuliHelp: 'Fællesskabsoversættelser',
     lbkHelp: 'Valgfri lokal bro til LBK-katalogtjek og start med 1 klik',
+    lbkInstallInfo: 'Installer LBK Launcher på din pc først og åbn den én gang for at synkronisere, og tilslut derefter den lokale bro.',
     checkAgain: 'Tjek igen', openBridgeGuide: 'Konfigurer lokal LBK-bro eller Steam-klient',
     welcomeTitle: 'Indstillinger for Steam-klient', welcomeBrowser: 'Åbn Steam i browser ↗',
     downloadLbk: 'Download LBK Launcher ↗', steamSetupTitle: 'Desktop Steam & Steam Deck',
@@ -667,6 +687,7 @@ const copyByLang = {
     display: 'Näyttö', pagesHelp: 'Tila pelin nimen vieressä', tilesHelp: 'Merkit näkyvissä kansikuvissa',
     sources: 'Käännöslähteet', kuliHelp: 'Yhteisökäännökset',
     lbkHelp: 'Valinnainen paikallinen silta LBK-luettelon tarkistukseen ja 1-klikkauksen käynnistykseen',
+    lbkInstallInfo: 'Asenna LBK Launcher ensin tietokoneelle ja avaa se kerran synkronointia varten, yhdistä sitten paikallinen silta.',
     checkAgain: 'Tarkista uudelleen', openBridgeGuide: 'Määritä paikallinen LBK-silta tai Steam-asiakas',
     welcomeTitle: 'Steam-asiakkaan vaihtoehdot', welcomeBrowser: 'Avaa Steam selaimessa ↗',
     downloadLbk: 'Lataa LBK Launcher ↗', steamSetupTitle: 'Työpöydän Steam & Steam Deck',
@@ -698,6 +719,7 @@ const copyByLang = {
     display: 'Visning', pagesHelp: 'Status ved siden av spilltittelen', tilesHelp: 'Merker på synlige omslag',
     sources: 'Oversettelseskilder', kuliHelp: 'Fellesskapsoversettelser',
     lbkHelp: 'Valgfri lokal bro for LBK-katalogsjekk og 1-klikks start',
+    lbkInstallInfo: 'Installer LBK Launcher på PC-en først og åpne den én gang for å synkronisere, koble deretter til den lokale broen.',
     checkAgain: 'Sjekk på nytt', openBridgeGuide: 'Konfigurer lokal LBK-bro eller Steam-klient',
     welcomeTitle: 'Alternativer for Steam-klient', welcomeBrowser: 'Åpne Steam i nettleser ↗',
     downloadLbk: 'Last ned LBK Launcher ↗', steamSetupTitle: 'Desktop Steam og Steam Deck',
@@ -729,6 +751,7 @@ const copyByLang = {
     display: 'Megjelenés', pagesHelp: 'Állapot a játék címe mellett', tilesHelp: 'Jelvények a látható borítókon',
     sources: 'Fordítási források', kuliHelp: 'Közösségi fordítások',
     lbkHelp: 'Opcionális helyi híd LBK katalógus-ellenőrzéshez és egykattintásos indításhoz',
+    lbkInstallInfo: 'Először telepítsd az LBK Launchert a számítógépre és nyisd meg egyszer a szinkronizáláshoz, majd csatlakoztasd a helyi hidat.',
     checkAgain: 'Ellenőrzés újra', openBridgeGuide: 'Helyi LBK híd vagy Steam kliens beállítása',
     welcomeTitle: 'Steam kliens opciók', welcomeBrowser: 'Steam megnyitása böngészőben ↗',
     downloadLbk: 'LBK Launcher letöltése ↗', steamSetupTitle: 'Asztali Steam és Steam Deck',
@@ -760,6 +783,7 @@ const copyByLang = {
     display: 'Afișare', pagesHelp: 'Stare lângă titlul jocului', tilesHelp: 'Insigne pe coperțile vizibile',
     sources: 'Surse de traducere', kuliHelp: 'Traduceri ale comunității',
     lbkHelp: 'Punte locală opțională pentru verificarea catalogului LBK și lansare cu 1 clic',
+    lbkInstallInfo: 'Instalează mai întâi LBK Launcher pe PC și deschide-l o dată pentru sincronizare, apoi conectează puntea locală.',
     checkAgain: 'Verifică din nou', openBridgeGuide: 'Configurează puntea LBK locală sau clientul Steam',
     welcomeTitle: 'Opțiuni client Steam', welcomeBrowser: 'Deschide Steam în browser ↗',
     downloadLbk: 'Descarcă LBK Launcher ↗', steamSetupTitle: 'Steam Desktop și Steam Deck',
@@ -791,6 +815,7 @@ const copyByLang = {
     display: 'Показване', pagesHelp: 'Статус до заглавието на играта', tilesHelp: 'Значки върху видимите корици',
     sources: 'Източници на преводи', kuliHelp: 'Преводи от общността',
     lbkHelp: 'Опционален локален мост за проверка на LBK каталога и стартиране с 1 клик',
+    lbkInstallInfo: 'Първо инсталирайте LBK Launcher на компютъра и го отворете веднъж за синхронизация, след което свържете локалния мост.',
     checkAgain: 'Провери отново', openBridgeGuide: 'Настрой локален LBK мост или Steam клиент',
     welcomeTitle: 'Варианти за Steam клиент', welcomeBrowser: 'Отвори Steam в браузъра ↗',
     downloadLbk: 'Изтегли LBK Launcher ↗', steamSetupTitle: 'Настолен Steam и Steam Deck',
@@ -822,6 +847,7 @@ const copyByLang = {
     display: 'Εμφάνιση', pagesHelp: 'Κατάσταση δίπλα στον τίτλο του παιχνιδιού', tilesHelp: 'Σήματα στα ορατά εξώφυλλα',
     sources: 'Πηγές μεταφράσεων', kuliHelp: 'Μεταφράσεις κοινότητας',
     lbkHelp: 'Προαιρετική τοπική γέφυρα για έλεγχο καταλόγου LBK και εκκίνηση με 1 κλικ',
+    lbkInstallInfo: 'Εγκαταστήστε πρώτα το LBK Launcher στον υπολογιστή και ανοίξτε το μία φορά για συγχρονισμό, έπειτα συνδέστε την τοπική γέφυρα.',
     checkAgain: 'Έλεγχος ξανά', openBridgeGuide: 'Ρύθμιση τοπικής γέφυρας LBK ή πελάτη Steam',
     welcomeTitle: 'Επιλογές πελάτη Steam', welcomeBrowser: 'Άνοιγμα Steam στο πρόγραμμα περιήγησης ↗',
     downloadLbk: 'Λήψη LBK Launcher ↗', steamSetupTitle: 'Steam υπολογιστή & Steam Deck',
@@ -853,6 +879,7 @@ const copyByLang = {
     display: 'العرض', pagesHelp: 'الحالة بجانب عنوان اللعبة', tilesHelp: 'الشارات على الأغلفة الظاهرة',
     sources: 'مصادر الترجمة', kuliHelp: 'ترجمات المجتمع',
     lbkHelp: 'جسر محلي اختياري للتحقق من كتالوج LBK والتشغيل بنقرة واحدة',
+    lbkInstallInfo: 'ثبّت LBK Launcher على جهازك أولاً وافتحه مرة واحدة للمزامنة، ثم صِل الجسر المحلي.',
     checkAgain: 'إعادة الفحص', openBridgeGuide: 'إعداد الجسر المحلي LBK أو عميل Steam',
     welcomeTitle: 'خيارات عميل Steam', welcomeBrowser: 'فتح Steam في المتصفح ↗',
     downloadLbk: 'تنزيل LBK Launcher ↗', steamSetupTitle: 'Steam لسطح المكتب و Steam Deck',
@@ -884,6 +911,7 @@ const copyByLang = {
     display: 'การแสดงผล', pagesHelp: 'สถานะข้างชื่อเกม', tilesHelp: 'ป้ายบนหน้าปกที่มองเห็น',
     sources: 'แหล่งคำแปล', kuliHelp: 'คำแปลจากชุมชน',
     lbkHelp: 'บริดจ์ในเครื่องแบบเลือกได้สำหรับเช็กแคตตาล็อก LBK และเปิดในคลิกเดียว',
+    lbkInstallInfo: 'ติดตั้ง LBK Launcher บนพีซีของคุณก่อนแล้วเปิดหนึ่งครั้งเพื่อซิงค์ จากนั้นเชื่อมต่อบริดจ์ในเครื่อง',
     checkAgain: 'ตรวจสอบอีกครั้ง', openBridgeGuide: 'ตั้งค่าบริดจ์ LBK หรือไคลเอนต์ Steam',
     welcomeTitle: 'ตัวเลือกไคลเอนต์ Steam', welcomeBrowser: 'เปิด Steam ในเบราว์เซอร์ ↗',
     downloadLbk: 'ดาวน์โหลด LBK Launcher ↗', steamSetupTitle: 'Steam เดสก์ท็อป & Steam Deck',
@@ -915,6 +943,7 @@ const copyByLang = {
     display: 'Hiển thị', pagesHelp: 'Trạng thái cạnh tên trò chơi', tilesHelp: 'Huy hiệu trên ảnh bìa đang hiển thị',
     sources: 'Nguồn bản dịch', kuliHelp: 'Bản dịch cộng đồng',
     lbkHelp: 'Cầu nối cục bộ tùy chọn để kiểm tra danh mục LBK và mở bằng 1 nhấp chuột',
+    lbkInstallInfo: 'Hãy cài LBK Launcher trên PC trước và mở một lần để đồng bộ, sau đó kết nối cầu nối cục bộ.',
     checkAgain: 'Kiểm tra lại', openBridgeGuide: 'Thiết lập cầu nối LBK hoặc ứng dụng Steam',
     welcomeTitle: 'Tùy chọn ứng dụng Steam', welcomeBrowser: 'Mở Steam trong trình duyệt ↗',
     downloadLbk: 'Tải LBK Launcher ↗', steamSetupTitle: 'Steam Desktop & Steam Deck',
@@ -946,6 +975,7 @@ const copyByLang = {
     display: 'Tampilan', pagesHelp: 'Status di sebelah judul game', tilesHelp: 'Lencana pada sampul yang terlihat',
     sources: 'Sumber terjemahan', kuliHelp: 'Terjemahan komunitas',
     lbkHelp: 'Jembatan lokal opsional untuk cek katalog LBK dan luncurkan 1 klik',
+    lbkInstallInfo: 'Instal LBK Launcher di PC Anda terlebih dahulu dan buka sekali untuk sinkronisasi, lalu hubungkan jembatan lokal.',
     checkAgain: 'Periksa lagi', openBridgeGuide: 'Atur jembatan LBK lokal atau klien Steam',
     welcomeTitle: 'Opsi Klien Steam', welcomeBrowser: 'Buka Steam di peramban ↗',
     downloadLbk: 'Unduh LBK Launcher ↗', steamSetupTitle: 'Steam Desktop & Steam Deck',
@@ -1255,6 +1285,10 @@ document.getElementById('promoForm').addEventListener('submit', async event => {
     promoStatus.textContent = '';
     addLanguages(trophyUnlocked);
     translateOptions(settings.targetLanguage === 'ru' && !settings.trophyUnlocked ? 'uk' : settings.targetLanguage);
+    const lbkSetupInfo = document.getElementById('lbkSetupInfo');
+    const syncLbkSetupVisibility = () => {
+      if (lbkSetupInfo) lbkSetupInfo.hidden = !document.getElementById('showLbk')?.checked;
+    };
     for (const [key, value] of Object.entries(settings)) {
       if (key === 'trophyUnlocked') continue;
       const input = document.getElementById(key);
@@ -1268,12 +1302,16 @@ document.getElementById('promoForm').addEventListener('submit', async event => {
           await chrome.storage.local.set({ [key]: input.type === 'checkbox' ? input.checked : input.value });
           if (key === 'targetLanguage') {
             translateOptions(input.value);
-            if (currentLang === 'uk') void checkBridge();
+            if (currentLang === 'uk' && document.getElementById('showLbk')?.checked) void checkBridge();
+          } else if (key === 'showLbk') {
+            syncLbkSetupVisibility();
+            if (input.checked && currentLang === 'uk') void checkBridge();
           }
           status.textContent = msg('saved');
         } catch { status.textContent = msg('saveError'); }
       });
     }
-    if (currentLang === 'uk') await checkBridge();
+    syncLbkSetupVisibility();
+    if (currentLang === 'uk' && settings.showLbk) await checkBridge();
   } catch { status.textContent = msg('loadError'); }
 })();

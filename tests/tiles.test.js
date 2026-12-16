@@ -337,3 +337,62 @@ test('Store tiles align badges inside image wrappers with bottom gap offsets', a
   assert.equal(wrap.badge.dataset.position, 'bottom-right');
   assert.equal(wrap.badge.style.bottom, '12px');
 });
+
+test('Wishlist role=presentation app covers are badged and bundle page_bg backgrounds are skipped', async () => {
+  let observer;
+  const img = {
+    getAttribute: name => (name === 'role' ? 'presentation' : name === 'src' ? 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2835570/header.jpg' : null),
+    closest: () => null,
+    getBoundingClientRect: () => ({ width: 244, height: 140, top: 0, left: 0, right: 244, bottom: 140 }),
+  };
+  const wrap = {
+    style: { position: 'relative' },
+    dataset: {},
+    hasAttribute: () => false,
+    querySelector: () => null,
+    querySelectorAll: selector => (selector === 'img' ? [img] : []),
+    getBoundingClientRect: () => ({ width: 244, height: 140, top: 0, left: 0, right: 244, bottom: 140 }),
+    appendChild(badge) { this.badge = badge; },
+  };
+  img.parentElement = wrap;
+  const tile = {
+    href: 'https://store.steampowered.com/app/2835570/',
+    isConnected: true,
+    dataset: {},
+    style: { position: '' },
+    getAttribute: () => null,
+    closest: () => null,
+    matches: () => false,
+    contains: el => el === wrap,
+    querySelector: selector => (selector === '.match_img img, .search_capsule img, img.tab_row_capsule, img.sale_capsule_image' ? null : selector.startsWith('img') ? img : null),
+    querySelectorAll: selector => (selector === 'img' ? [img] : []),
+    getBoundingClientRect: () => ({ width: 244, height: 140, top: 0, left: 0, right: 244, bottom: 140 }),
+    appendChild() {},
+  };
+  const bgTarget = { style: {}, dataset: {}, appendChild() { throw new Error('Background image should not get a bundle badge'); } };
+  const bgImg = {
+    isConnected: true,
+    parentElement: bgTarget,
+    currentSrc: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/bundles/99682/hash/page_bg_raw.jpg',
+    classList: { contains: c => c === 'gameColor' },
+    closest: () => ({}),
+    matches: () => false,
+    getAttribute: () => null,
+  };
+  vm.runInNewContext(source, {
+    URL, AbortSignal, Date, location: { href: 'https://store.steampowered.com/bundle/99682/', pathname: '/bundle/99682/', hostname: 'store.steampowered.com' },
+    chrome: { storage: { local: { get: async defaults => defaults } }, runtime: { sendMessage: async message => {
+      if (message.type === 'steam-languages') return { official: true, name: 'Wishlist Game' };
+      if (message.type === 'lbk-lookup') return { error: 'host_unavailable' };
+      return { result: null };
+    } } },
+    getComputedStyle: () => ({ position: 'relative', display: 'block' }), setTimeout, clearTimeout,
+    document: { body: {}, querySelectorAll: s => (s.includes('img.package_header') ? [bgImg] : [tile]), createElement: () => ({ style: {}, dataset: {}, setAttribute() {}, remove() {} }) },
+    IntersectionObserver: class { constructor(fn) { observer = fn; } observe() {} unobserve() {} },
+    MutationObserver: class { observe() {} },
+  });
+  await new Promise(resolve => setImmediate(resolve));
+  observer([{ target: tile, isIntersecting: true }]);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(wrap.badge?.className, 'steam-localization-tile');
+});

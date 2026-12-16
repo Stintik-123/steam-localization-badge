@@ -77,3 +77,60 @@ test('user-facing docs and extension UI contain zero em-dashes', () => {
     assert.equal(fs.readFileSync(file, 'utf8').includes('\u2014'), false, `Em-dash found in ${file}`);
   }
 });
+
+test('Millennium webkit.js allows Wishlist role=presentation covers and skips bundle backgrounds', () => {
+  const webkitSrc = fs.readFileSync('millennium-plugin/.millennium/Dist/webkit.js', 'utf8');
+  const ignoreStart = webkitSrc.indexOf('    function isIgnoredImg(');
+  const ignoreEnd = webkitSrc.indexOf('    function getCoverImage(', ignoreStart);
+  const isIgnoredImg = vm.runInNewContext(`(${webkitSrc.slice(ignoreStart, ignoreEnd).trim()})`);
+
+  assert.equal(isIgnoredImg({
+    getAttribute: k => (k === 'role' ? 'presentation' : k === 'src' ? 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2835570/header.jpg' : null),
+    classList: { contains: () => false },
+    closest: () => null,
+  }), false);
+  assert.equal(isIgnoredImg({
+    getAttribute: k => (k === 'role' ? 'presentation' : k === 'src' ? 'https://store.akamai.steamstatic.com/public/images/blank.gif' : null),
+    classList: { contains: () => false },
+    closest: () => null,
+  }), true);
+
+  const bundleStart = webkitSrc.indexOf('  function bundleIdForImage(');
+  const bundleEnd = webkitSrc.indexOf('  async function bundleHasLanguage(', bundleStart);
+  const bundleFnSrc = webkitSrc.slice(bundleStart, bundleEnd);
+
+  const makeCtx = pathname => ({
+    location: { href: `https://store.steampowered.com${pathname}`, pathname },
+    URL,
+  });
+  const onBundlePage = vm.runInNewContext(`${bundleFnSrc}\nbundleIdForImage`, makeCtx('/bundle/99682/Test/'));
+  assert.equal(onBundlePage({
+    currentSrc: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/bundles/99682/hash/page_bg_raw.jpg',
+    classList: { contains: c => c === 'gameColor' },
+    closest: () => ({}),
+    matches: () => false,
+    getAttribute: () => null,
+  }), null);
+  assert.equal(onBundlePage({
+    currentSrc: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/bundles/99682/hash/header.jpg',
+    classList: { contains: () => false },
+    closest: () => null,
+    matches: sel => sel === 'img.package_header',
+    getAttribute: () => null,
+  }), '99682');
+
+  const onCartPage = vm.runInNewContext(`${bundleFnSrc}\nbundleIdForImage`, makeCtx('/cart/'));
+  assert.equal(onCartPage({
+    currentSrc: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/bundles/99682/hash/capsule_231x87.jpg',
+    classList: { contains: () => false },
+    closest: () => null,
+    matches: () => false,
+    getAttribute: () => null,
+  }), '99682');
+});
+
+test('Millennium index.js clears stale game badge when switching appId', () => {
+  const indexSrc = fs.readFileSync('millennium-plugin/.millennium/Dist/index.js', 'utf8');
+  assert.match(indexSrc, /existingBadge\.getAttribute\("data-slb-app-id"\)\s*!==\s*String\(appId\)/);
+  assert.match(indexSrc, /btn\.setAttribute\("data-slb-app-id",\s*String\(appId\)\)/);
+});

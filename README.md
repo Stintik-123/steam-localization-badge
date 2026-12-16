@@ -3,118 +3,10 @@
 ![Localization Badge promotional illustration](docs/media/preview.png)
 
 [![GitHub stars](https://img.shields.io/github/stars/yataktyni/steam-localization-badge?style=flat&logo=github)](https://github.com/yataktyni/steam-localization-badge/stargazers)
-[![GitHub release](https://img.shields.io/github/v/release/yataktyni/steam-localization-badge)](https://github.com/yataktyni/steam-localization-badge/releases/latest)
-[![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
+[![Latest Release](https://img.shields.io/github/v/release/yataktyni/steam-localization-badge?color=brightgreen&label=latest%20release)](https://github.com/yataktyni/steam-localization-badge/releases/latest)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
-**Steam Localization Badge** is a Chromium extension and companion Millennium plugin by [**Yataktyni**](https://x.com/yataktyni) that shows official and community localization badges across Steam. Built with shared concepts from [Decky Localization Badge](https://github.com/yataktyni/decky-lang-badge).
-
-[🇺🇦 Українська](#-українська) · [Installation](#-installation) · [Vanilla Steam](#vanilla-steam) · [Millennium Plugin](millennium-plugin/README.md) · [Optional LBK Bridge](#-optional-local-lbk-bridge-windows-macos-linux) · [Support](#-support--links)
-
-## Choose your setup
-
-| Where you use Steam | What to install | Library badges | Store & Community | LBK integration |
-|---|---|---|---|---|
-| **Browser** (Chrome, Vivaldi, Edge, Brave) | Chrome Web Store extension | No | Yes | Optional native bridge (`lbk-setup.zip`) |
-| **Vanilla Steam Desktop** (no Millennium) | Chrome extension via Steam `chrome://extensions/` | No | Yes | Optional native bridge (`lbk-setup.zip`) |
-| **Desktop Steam + Millennium** | [Millennium plugin](millennium-plugin/README.md) | Yes (+ achievements) | Yes | Built-in (`lbk.db` + Workshop ACF, no bridge) |
-| **Steam Deck (Decky Loader)** | [Decky plugin](https://github.com/yataktyni/decky-lang-badge) | Yes (+ achievements) | Yes | Built-in (`lbk.db` + Workshop ACF + AppImage) |
-
-## ✨ Features
-
-- **🌍 29 Steam languages + full localization**: choose a target language or automatically follow the browser/Steam locale. An optional trophy language can be unlocked with a free promo code. All badge labels and statuses are translated across all 30 supported languages.
-- **🎮 Game pages and cards**: displays official language support on Steam Store game pages, Store home/sale cards, search results and suggestions, wishlists, Steam Community game hubs, and profile game lists.
-- **🇺🇦 Community translations**: for Ukrainian, optionally checks [Kuli](https://kuli.com.ua/) and [LBK Launcher](https://lbklauncher.com/) (including Steam Workshop subscriptions tracked by LBK).
-- **🧩 Why the local LBK bridge is optional**: in standalone browsers or **vanilla Steam without Millennium**, browser sandboxes cannot read your local LBK database (`lbk.db`) or `appworkshop_*.acf` files. Installing the optional bridge lets the extension detect your locally available/installed LBK translations and launch `lbk://games/...` directly from Steam Store pages. If you only want Steam + Kuli badges or already use the Millennium plugin, you do not need the bridge.
-- **🎁 Trophy language**: request a free promo code from [@yataktyni on X](https://x.com/yataktyni); donations are voluntary and never required for a code.
-
-### What the badges mean
-
-- **Green**: official Steam support (or **Installed** when an LBK translation is installed locally or via Steam Workshop).
-- **Yellow**: community translation found (LBK Launcher or Kuli).
-- **Red**: official support not listed and no community match found.
-- **Grey**: lookup pending or temporarily unavailable.
-
-## 📥 Installation
-
-### 1. Browser extension (Chrome Web Store or unpacked release)
-
-**From Chrome Web Store:** install **Steam Localization Badge** once the listing is live, pin or open extension options to pick your language, and refresh open Steam tabs.
-
-**From GitHub Releases (unpacked):**
-1. Download `steam-localization-badge-<version>.zip` from [GitHub Releases](https://github.com/yataktyni/steam-localization-badge/releases/latest) and extract it to a permanent folder.
-2. Open `chrome://extensions` (or `vivaldi://extensions` / `edge://extensions`), enable **Developer mode**, and click **Load unpacked**.
-3. Select the extracted folder containing `manifest.json`.
-4. To update an unpacked install, replace the files in that folder, reload the extension in the manager, and refresh Steam pages.
-
-### <a id="vanilla-steam"></a>2. Vanilla Steam Desktop Client (without Millennium)
-
-Steam's desktop client (`steamwebhelper`) runs Chromium with built-in MV3 extension support for Store and Community web pages (`store.steampowered.com` and `steamcommunity.com`):
-
-1. Open Steam's internal browser (for example via Steam Overlay Shift+Tab browser or opening a web window inside Steam).
-2. Navigate to the **Chrome Web Store** extension page or `chrome://extensions/` inside that Steam browser window.
-3. Install **Steam Localization Badge** from the store (or enable Developer mode -> **Load unpacked** with the extracted ZIP folder).
-4. Open the extension's Options tab to set your language, and optionally set up the LBK bridge below if you also use LBK Launcher without Millennium.
-
-*Note: Vanilla Steam extensions only inject into Store and Community pages. For Steam Library covers, Library game pages, LBK modal, and achievement translations, use the Millennium plugin instead.*
-
-### 3. Desktop Steam with Millennium (Recommended All-in-One)
-
-If you use [Millennium](https://steambrew.app/), you do **not** need Extendium or the browser native bridge. One Millennium plugin covers **Steam Library (covers, game pages, LBK modal, LBK achievements, Workshop detection) AND Steam Store / Wishlist / Community**:
-
-1. Install [Millennium](https://steambrew.app/) for desktop Steam (Windows, Linux, or macOS).
-2. Download `steam-localization-badge-millennium-<version>.zip` from [GitHub Releases](https://github.com/yataktyni/steam-localization-badge/releases/latest) (or copy [`millennium-plugin`](millennium-plugin/)).
-3. Extract so `plugin.json` is located at:
-   - **Windows:** `C:\Program Files (x86)\Steam\millennium\plugins\steam-localization-badge\plugin.json`
-   - **Linux:** `~/.local/share/Steam/millennium/plugins/steam-localization-badge/plugin.json`
-   - **macOS:** `~/Library/Application Support/Steam/millennium/plugins/steam-localization-badge/plugin.json`
-4. Restart Steam, enable **Steam Localization Badge** in **Millennium Settings -> Plugins**, and configure it under **Millennium Settings -> Localization Badge**.
-5. For LBK translations, install [LBK Launcher](https://lbklauncher.com/setup), open it once to sync the catalog, and install Python 3 (`py`/`python` on Windows, `python3` on Linux/macOS). The plugin reports a missing or unregistered launcher in its settings and translation dialog when it can detect its status.
-
-Full details: [Millennium Plugin README](millennium-plugin/README.md).
-
-### 🧩 Optional local LBK bridge (Windows, macOS, Linux)
-
-**Who needs this:** only users running the Chrome extension in a standalone browser or vanilla Steam (without Millennium) who want local `lbk.db` / Workshop detection and 1-click LBK Launcher launch from Store/Community pages.
-
-1. Install Python 3 (with the Windows `py` launcher, or `python3` with `sqlite3` on macOS/Linux) and [LBK Launcher](https://lbklauncher.com/setup).
-2. Open extension Options -> **Steam Client & LBK** -> **Optional local LBK bridge**, or in the Display tab select Ukrainian and click **Configure local LBK bridge**.
-3. Download and extract `lbk-setup.zip`, then copy the displayed extension ID.
-   - **Windows:** double-click `Install-LBK-Bridge.cmd` and paste the extension ID.
-   - **macOS / Linux:** open a terminal inside the extracted folder, run `sh install.sh`, and paste the extension ID.
-4. Click **Check again** in Options and refresh Steam tabs.
-
-To uninstall the bridge:
-- **Windows:** remove `%LOCALAPPDATA%\SteamLocalizationBadge\native` and registry key `HKCU\Software\Google\Chrome\NativeMessagingHosts\com.steam_localization_badge.lbk`.
-- **macOS:** remove `~/Library/Application Support/SteamLocalizationBadge/native` and symlinks `com.steam_localization_badge.lbk.json` inside `~/Library/Application Support/*/NativeMessagingHosts`.
-- **Linux:** remove `~/.local/share/steam-localization-badge/native` and symlinks `com.steam_localization_badge.lbk.json` inside `~/.config/*/NativeMessagingHosts`.
-
-## 🔒 Data and privacy
-
-Read the full [Privacy Policy](PRIVACY.md).
-
-Steam AppIDs are sent to the Steam Store API. When enabled, Ukrainian community lookup may send game titles to Kuli; the optional trophy-language lookup may send titles to a third-party translation index. Promo activation sends the code and a random profile claim to the Cloudflare Worker service. The optional LBK bridge reads local `lbk.db` and Workshop ACF files on disk without uploading them.
-
-## 🛠️ Build and verification
-
-Requirements: Node.js 20+, Python 3.11+ (plus `py` launcher checks on Windows CI).
-
-```bash
-node --test tests/*.test.js
-python3 -m unittest discover -s tests -p 'test_*.py'
-python3 dev/package.py
-```
-
-`python3 dev/package.py` produces deterministic release archives in `dist/`:
-- `steam-localization-badge-<version>.zip` (Chrome Web Store / unpacked Chromium extension)
-- `steam-localization-badge-millennium-<version>.zip` (all-in-one Millennium desktop plugin)
-
-## ❤️ Support & links
-
-- [Support on Ko-fi](https://ko-fi.com/yataktyni/tip)
-- [Crypto donations via NOWPayments](https://nowpayments.io/donation/yataktyni)
-- [Contact Yataktyni on X](https://x.com/yataktyni)
-- [Decky Localization Badge for Steam Deck](https://github.com/yataktyni/decky-lang-badge)
-- [Kuli](https://kuli.com.ua/) · [LBK Launcher](https://lbklauncher.com/) · [LBK on GitHub](https://github.com/Vadko/lbk-launcher)
+[🇬🇧 English](#-english) • [🇺🇦 Українська](#-українська)
 
 ---
 
@@ -145,102 +37,293 @@ python3 dev/package.py
 
 </details>
 
-## 🇺🇦 Українська
+## 🇬🇧 English
 
-**Steam Localization Badge** від [**Yataktyni**](https://x.com/yataktyni) показує офіційну підтримку мов та переклади спільноти на сторінках і картках Steam. Проєкт створено разом із [Decky Localization Badge](https://github.com/yataktyni/decky-lang-badge) для Steam Deck.
+A Chromium extension and all-in-one [**Millennium**](https://steambrew.app/) plugin by [**Yataktyni**](https://x.com/yataktyni) that displays game localization badges across **Steam Store**, **Cart & Bundles**, **Wishlist**, **Steam Community**, and *(via Millennium)* **Steam Library covers, game detail pages, and achievements**. Supports **29 Steam languages** with full UI localization and deep Ukrainian community integration (**Kuli.com.ua** & **LBK Launcher**). Built with shared concepts from [Decky Localization Badge](https://github.com/yataktyni/decky-lang-badge).
 
-### Який варіант обрати
+### 🧭 Choose Your Setup
 
-| Де ви користуєтеся Steam | Що встановлювати | Бейджі в бібліотеці | Крамниця і Спільнота | Інтеграція з LBK |
+| Where you use Steam | What to install | Library badges & achievements | Store, Cart, Bundles & Community | LBK integration |
 |---|---|---|---|---|
-| **Браузер** (Chrome, Vivaldi, Edge, Brave) | Розширення Chrome | Ні | Так | Опційний міст (`lbk-setup.zip`) |
-| **Ванільний клієнт Steam** (без Millennium) | Розширення через `chrome://extensions/` у Steam | Ні | Так | Опційний міст (`lbk-setup.zip`) |
-| **Десктопний Steam + Millennium** | [Плагін Millennium](millennium-plugin/README.md) | Так (+ досягнення) | Так | Вбудована (`lbk.db` + Workshop ACF, без моста) |
-| **Steam Deck (Decky Loader)** | [Плагін Decky](https://github.com/yataktyni/decky-lang-badge) | Так (+ досягнення) | Так | Вбудована (`lbk.db` + Workshop ACF + AppImage) |
+| **Desktop Steam + Millennium** | [Millennium plugin](millennium-plugin/README.md) | Yes | Yes | Built-in (`lbk.db` via native SQLite + Workshop ACF, no bridge or Python required) |
+| **Browser** (Chrome, Vivaldi, Edge, Brave) | Chrome Web Store / ZIP extension | No | Yes | Optional native bridge (`lbk-setup.zip`) |
+| **Vanilla Steam Desktop** (no Millennium) | Chrome extension via Steam `chrome://extensions/` | No | Yes | Optional native bridge (`lbk-setup.zip`) |
+| **Steam Deck (Decky Loader)** | [Decky plugin](https://github.com/yataktyni/decky-lang-badge) | Yes | Yes | Built-in (`lbk.db` + Workshop ACF + 1-click AppImage) |
 
-### ✨ Можливості
+### ✨ Features
 
-- **🌍 29 мов Steam + повний переклад**: вибір мови вручну або автоматично за мовою браузера чи Steam; додаткова трофейна мова відкривається промокодом. Статуси, бейджі, модалки та елементи інтерфейсу перекладені для всіх 30 мов.
-- **🎮 Сторінки й картки ігор**: статус офіційної локалізації на сторінках ігор, обкладинках головної сторінки, у пошуку та його підказках, списку бажаного, центрах спільноти та списках ігор профілю.
-- **🇺🇦 Переклади спільноти**: для української перевіряється [Kuli](https://kuli.com.ua/) та каталог [LBK Launcher](https://lbklauncher.com/) (включно з перекладами зі Steam Workshop).
-- **🧩 Навіщо потрібен опційний міст LBK**: у звичайному браузері або у ванільному Steam без Millennium браузерне розширення ізольоване й не бачить локальний `lbk.db` та файли Workshop. Якщо ви хочете бачити вже встановлені переклади LBK і відкривати ігри в лаунчері прямо з крамниці Steam без Millennium, установіть опційний міст. Якщо достатньо перевірки Steam + Kuli або ви ставите плагін Millennium, міст не потрібен.
-- **🎁 Трофейна мова**: безкоштовний промокод можна попросити в [@yataktyni у X](https://x.com/yataktyni); підтримка донатами добровільна і не потрібна для отримання коду.
+- **🌐 29 Steam Languages + Full UI Translation**: automatically follows your browser or Steam locale (or lets you pick any of 29 languages manually) and translates all badge labels, modals, and settings UI.
+- **🇺🇦 Optional Trophy Language**: redeem a free promotional code in the **Info** tab to unlock an additional language and its community resources. Request a code from [@yataktyni on X](https://x.com/yataktyni); codes are issued manually and may be limited. Donations are voluntary and never required for a code.
+- **🖼️ Store, Wishlist, Cart & Bundle Cover Badges**: compact 6px-rounded badges on visible Steam Store capsules, search results and suggestions, Wishlist rows, Cart items, and Bundles. Bundle covers show **Official** only when every included game is confirmed officially supported, or **Community** when every included game has official or confirmed community coverage.
+- **🎮 Game Page & Community Badges**: displays clear localization status (**Official**, **Installed**, **Community**, **None**) next to titles on Steam Store pages, Steam Community game hubs, and profile game lists.
+- **🧩 All-in-One Millennium Desktop Support**: inside desktop Steam with Millennium, the plugin also badges Library grid/hero covers and Library game pages using local Steam `AppOverview` bitfields, displays LBK translation progress/updates (`✓`, `⬆`, `🎙`), and translates achievements when `lbk-bridge` is not active. Reads local `lbk.db` directly via native SQLite FFI (`winsqlite3.dll` on Windows, `libsqlite3` on Linux/macOS) with zero Python requirement.
+- **🧩 LBK Launcher Setup**: when LBK integration is enabled for Ukrainian, install [LBK Launcher](https://lbklauncher.com/setup) on your PC first and open it once to sync its catalog. In standalone browsers / vanilla Steam, connect the optional local bridge to unlock `lbk.db` / Workshop checks and 1-click `lbk://` launches. Settings warn clearly when LBK Launcher or the bridge is missing.
+- **🌍 Community Portals**: quick links in settings for community translation portals across supported languages.
 
-### 📥 Встановлення
+**Badge meanings:** Official means Steam lists official support for the selected language; Installed means an LBK translation or subscribed Steam Workshop localization is present locally (`✓` up to date, `⬆` update available); Community means a confirmed translation exists on LBK or Kuli; None means no official or community translation was found. The plugin reports availability and does not translate game files itself.
 
-#### 1. Розширення для браузера (Chrome Web Store або вручну)
+### 🌐 Supported Languages (29)
 
-**Із Chrome Web Store:** встановіть **Steam Localization Badge** зі сторінки магазину, відкрийте налаштування розширення для вибору мови й оновіть вкладки Steam.
+🇺🇦 Ukrainian • 🇵🇱 Polish • 🇨🇿 Czech • 🇹🇷 Turkish • 🇧🇷 Portuguese (Brazil) • 🇵🇹 Portuguese • 🇪🇸 Spanish • 🌎 Spanish (LatAm) • 🇩🇪 German • 🇫🇷 French • 🇮🇹 Italian • 🇯🇵 Japanese • 🇰🇷 Korean • 🇨🇳 Simplified Chinese • 🇹🇼 Traditional Chinese • 🇳🇱 Dutch • 🇸🇪 Swedish • 🇩🇰 Danish • 🇫🇮 Finnish • 🇳🇴 Norwegian • 🇭🇺 Hungarian • 🇷🇴 Romanian • 🇧🇬 Bulgarian • 🇬🇷 Greek • 🇸🇦 Arabic • 🇹🇭 Thai • 🇻🇳 Vietnamese • 🇮🇩 Indonesian • 🇬🇧 English
 
-**Вручну з GitHub Releases:**
-1. Завантажте `steam-localization-badge-<версія>.zip` зі [сторінки релізів GitHub](https://github.com/yataktyni/steam-localization-badge/releases/latest) і розпакуйте в постійну папку.
-2. Відкрийте `chrome://extensions` (або `vivaldi://extensions` / `edge://extensions`), увімкніть **Режим розробника** й натисніть **Завантажити розпаковане розширення**.
-3. Виберіть папку з файлом `manifest.json`. Для оновлення замініть файли в тій самій папці, оновіть розширення в менеджері та перезавантажте сторінки Steam.
+### 📥 Installation
 
-#### 2. Ванільний клієнт Steam (без Millennium)
+#### Method 1: Desktop Steam with Millennium (Recommended All-in-One)
 
-Сучасний `steamwebhelper` використовує Chromium із підтримкою розширень MV3 на вебсторінках Steam:
+Covers **Steam Library** (covers, game pages, LBK modal, achievement translations, Workshop sync) **and Store / Wishlist / Cart / Bundles / Community** without Extendium or the external browser bridge:
 
-1. Відкрийте внутрішній браузер Steam (наприклад, через оверлей Shift+Tab або вебвікно Steam).
-2. Перейдіть у тому вікні на сторінку **Chrome Web Store** або відкрийте `chrome://extensions/`.
-3. Встановіть **Steam Localization Badge** (або увімкніть режим розробника і завантажте розпакований архів).
-4. У налаштуваннях розширення оберіть мову та, за бажання, підключіть опційний міст LBK для перевірки локальної бази `lbk.db`.
-
-*Примітка: розширення на ванільному Steam працює лише на сторінках Крамниці та Спільноти. Для обкладинок і сторінок ігор у бібліотеці Steam (`steamloopback.host`), досягнень і вбудованої інтеграції LBK без моста використовуйте плагін Millennium.*
-
-#### 3. Десктопний Steam із Millennium (рекомендовано, усе в одному)
-
-Якщо у вас встановлено [Millennium](https://steambrew.app/), вам **не потрібні** ні Extendium, ні браузерний міст:
-
-1. Встановіть [Millennium](https://steambrew.app/) для Steam (Windows, Linux або macOS).
-2. Завантажте `steam-localization-badge-millennium-<версія>.zip` зі сторінки [релізів GitHub](https://github.com/yataktyni/steam-localization-badge/releases/latest).
-3. Розпакуйте файли плагіна так, щоб `plugin.json` лежав за шляхом:
+1. Install [Millennium](https://steambrew.app/) for desktop Steam (Windows, Linux, or macOS).
+2. Download `steam-localization-badge-millennium-<version>.zip` from the [latest release](https://github.com/yataktyni/steam-localization-badge/releases/latest).
+3. Extract the archive so `plugin.json` is at:
    - **Windows:** `C:\Program Files (x86)\Steam\millennium\plugins\steam-localization-badge\plugin.json`
    - **Linux:** `~/.local/share/Steam/millennium/plugins/steam-localization-badge/plugin.json`
    - **macOS:** `~/Library/Application Support/Steam/millennium/plugins/steam-localization-badge/plugin.json`
-4. Перезапустіть Steam, увімкніть **Steam Localization Badge** у **Millennium Settings -> Plugins** та налаштуйте його у вкладці **Millennium Settings -> Localization Badge**.
-5. Для перекладів LBK встановіть [LBK Launcher](https://lbklauncher.com/setup), запустіть його для синхронізації каталогу та встановіть Python 3 (`py`/`python` у Windows або `python3` у Linux/macOS). Якщо стан лаунчера можна визначити, плагін попередить про відсутній або незареєстрований лаунчер у налаштуваннях і вікні перекладу.
+4. Restart Steam, enable **Steam Localization Badge** in **Millennium Settings -> Plugins**, and configure it under **Millennium Settings -> Localization Badge**.
+5. For Ukrainian LBK integration, install [LBK Launcher](https://lbklauncher.com/setup) on your PC and open it once to sync its catalog (no Python needed on Windows with native `winsqlite3.dll`, or Linux/macOS with `libsqlite3`).
+
+Full details: [Millennium Plugin README](millennium-plugin/README.md).
+
+#### Method 2: Browser Extension (Chrome Web Store or Unpacked ZIP)
+
+**From Chrome Web Store:** install **Steam Localization Badge** once listed, open the extension Options page to choose your language and sources, and reload Steam tabs.
+
+**From GitHub Releases (unpacked):**
+1. Download `steam-localization-badge-<version>.zip` from [GitHub Releases](https://github.com/yataktyni/steam-localization-badge/releases/latest) and extract it to a permanent folder.
+2. Open `chrome://extensions` (`vivaldi://extensions` / `edge://extensions`), enable **Developer mode**, and click **Load unpacked**.
+3. Select the extracted folder containing `manifest.json`.
+4. To update an unpacked install, replace the files in that folder, click **Reload** on the extension card, and refresh open Steam pages.
+
+#### <a id="vanilla-steam"></a>Method 3: Vanilla Steam Desktop Client (without Millennium)
+
+Steam's built-in Chromium (`steamwebhelper`) supports MV3 extensions for Store and Community pages:
+
+1. Open Steam's internal web browser (via Steam Overlay `Shift+Tab` or a web window).
+2. Open the **Chrome Web Store** page or `chrome://extensions/` inside that window.
+3. Install **Steam Localization Badge** from the store, or enable Developer mode and **Load unpacked**.
+4. Open extension Options to choose your language and, if desired, configure the optional local LBK bridge below.
+
+*Note: Vanilla Steam extensions only run on Store and Community web pages (`store.steampowered.com` / `steamcommunity.com`). Steam Library covers and game pages require the Millennium plugin.*
+
+#### 🧩 Method 4: Optional Local LBK Bridge (Browser & Vanilla Steam only)
+
+**Who needs this:** only users running the Chrome extension outside Millennium who want local `lbk.db` / Workshop checks and 1-click `lbk://` launches from Store pages.
+
+1. Install [LBK Launcher](https://lbklauncher.com/setup) on your PC and open it once to sync its catalog.
+2. Install Python 3 (with the `py` launcher on Windows, or `python3` with `sqlite3` on macOS/Linux).
+3. Open extension Options -> **Display** (with Ukrainian active and LBK enabled) or **Steam Client & LBK** -> **Optional local LBK bridge**.
+4. Download and extract `lbk-setup.zip`, then copy the displayed extension ID:
+   - **Windows:** run `Install-LBK-Bridge.cmd` and paste the extension ID.
+   - **macOS / Linux:** run `sh install.sh` in terminal inside the extracted folder and paste the extension ID.
+5. Click **Check again** in Options and refresh open Steam tabs.
+
+<details>
+<summary>How to uninstall the local LBK bridge</summary>
+
+- **Windows:** delete `%LOCALAPPDATA%\SteamLocalizationBadge\native` and registry key `HKCU\Software\Google\Chrome\NativeMessagingHosts\com.steam_localization_badge.lbk`.
+- **macOS:** delete `~/Library/Application Support/SteamLocalizationBadge/native` and `com.steam_localization_badge.lbk.json` symlinks inside `~/Library/Application Support/*/NativeMessagingHosts`.
+- **Linux:** delete `~/.local/share/steam-localization-badge/native` and `com.steam_localization_badge.lbk.json` symlinks inside `~/.config/*/NativeMessagingHosts`.
+
+</details>
+
+### ⚙️ Settings Overview
+
+- **Browser Extension Options**: organized into **Display** (target language picker, game page badges, cover card badges, badge corner & style, Ukrainian Kuli & LBK Launcher sources + setup status), **Steam Client & LBK** (Millennium / Vanilla Steam / Decky comparison and optional native bridge installer), and **Info & Support** (community portals, optional promo code activation, GitHub source, voluntary Ko-fi & crypto links).
+- **Millennium Settings UI**: organized into **General** (language, badge type, Library/Store toggles, Kuli & LBK integration, LBK setup status & catalog refresh), **Layout** (Game page corner & Cover badge corner), and **Info** (promo code, Ko-fi, crypto, source, and portal links).
+
+### Installing Community Translations
+
+Community patches are created by independent authors, and installation steps vary per game. Always check game version compatibility and back up saves before applying third-party files.
+
+- For Ukrainian games in **LBK Launcher**, click any yellow or green **LBK** badge to open the translation dialog with progress, teams, voiceover availability, and 1-click **Open in LBK Launcher** launch.
+- For other languages or non-LBK patches, use the community links shown in the Info tab or directly from [Kuli](https://kuli.com.ua/) (Ukrainian), [Graj Po Polsku](https://grajpopolsku.pl/) (Polish), [Lokalizace.net](https://lokalizace.net/) & [PřekladyHer.eu](https://prekladyher.eu/) (Czech), [Sirius Çeviri](https://siriusceviri.com/) (Turkish), [TraduSquare](https://tradusquare.es/) (Spanish), [Tribo Gamer](https://tribogamer.com/) (Brazilian Portuguese), [schote.biz](https://www.schote.biz/) (German), [TraductionJeux.com](https://traductionjeux.com/) (French), [RPG Italia](https://www.rpgitalia.net/) (Italian), [Magyarítások Portál](https://magyaritasok.hu/) (Hungarian), and [Việt Hóa Game](https://viethoagame.com/) (Vietnamese).
+
+### 🔒 Data & Privacy
+
+Read the full [Privacy Policy](PRIVACY.md).
+
+Steam AppIDs are requested from the Steam Store API. When enabled, Ukrainian community lookup checks Kuli; the optional trophy-language lookup queries a third-party index; promo activation sends the code and a random profile claim to the Cloudflare Worker service. Both Millennium and the optional LBK bridge read local `lbk.db` and Steam Workshop ACF files in read-only mode on your PC without uploading them anywhere.
+
+### 🛠️ Building & Testing from Source
+
+**Requirements:** Node.js 20+, Python 3.11+, and optionally `luajit` for backend Lua FFI tests.
+
+```bash
+git clone https://github.com/yataktyni/steam-localization-badge.git
+cd steam-localization-badge
+
+# JavaScript tests & Python tests (including LuaJIT FFI + native bridge checks)
+node --test tests/*.test.js
+python3 -m unittest discover -s tests -p 'test_*.py'
+
+# Build deterministic Chrome extension & Millennium release ZIPs into dist/
+python3 dev/package.py
+```
+
+### 🔗 Support & Links
+
+- ❤️ [Support on Ko-fi](https://ko-fi.com/yataktyni/tip)
+- 💚 [Crypto Donation (NOWPayments)](https://nowpayments.io/donation/yataktyni)
+- 🐦 [X (Twitter)](https://x.com/yataktyni)
+- 📦 [GitHub Repository](https://github.com/yataktyni/steam-localization-badge)
+- 🎮 [Steam Deck Decky Plugin (`decky-lang-badge`)](https://github.com/yataktyni/decky-lang-badge)
+- 🎈 [Kuli.com.ua](https://kuli.com.ua/) • 🧩 [LBK Launcher](https://lbklauncher.com/) ([GitHub](https://github.com/Vadko/lbk-launcher))
+
+### ⚖️ Credits & Disclaimer
+
+- **[LBK Launcher](https://lbklauncher.com/)** is created by [Vadko](https://github.com/Vadko/lbk-launcher) and the Ukrainian localization community under **GNU GPL v3.0**. `Steam Localization Badge` is created by Yataktyni and is not affiliated with or endorsed by Valve, Steam, Kuli, or LBK Launcher.
+- Flag icons are from [flag-icons](https://github.com/lipis/flag-icons) under the [MIT license](flags/LICENSE). Third-party license: [Ultimate Steam Enhancer](LICENSE-ultimate-steam-enhancer). Shared concepts and achievement logic derive from [decky-lang-badge](https://github.com/yataktyni/decky-lang-badge) under GPL-3.0.
+
+---
+
+## 🇺🇦 Українська
+
+Розширення для Chromium і все-в-одному плагін для [**Millennium**](https://steambrew.app/) від [**Yataktyni**](https://x.com/yataktyni), який показує бейджі локалізації в **магазині Steam**, **кошику й бандлах**, **списку бажаного**, **спільноті Steam**, а через Millennium також на **обкладинках Бібліотеки, сторінках ігор і в досягненнях**. Підтримує **29 мов Steam** із повним перекладом інтерфейсу та глибокою інтеграцією з українською спільнотою локалізаторів (**Kuli.com.ua** і **LBK Launcher**). Створено разом із плагіном [Decky Localization Badge](https://github.com/yataktyni/decky-lang-badge) для Steam Deck.
+
+### 🧭 Який варіант обрати
+
+| Де ви користуєтеся Steam | Що встановлювати | Бейджі в бібліотеці та досягнення | Крамниця, кошик, бандли і спільнота | Інтеграція з LBK |
+|---|---|---|---|---|
+| **Десктопний Steam + Millennium** | [Плагін Millennium](millennium-plugin/README.md) | Так | Так | Вбудована (читає `lbk.db` через нативний SQLite + Workshop ACF, без моста й без Python) |
+| **Браузер** (Chrome, Vivaldi, Edge, Brave) | Розширення Chrome / ZIP | Ні | Так | Опційний локальний міст (`lbk-setup.zip`) |
+| **Ванільний клієнт Steam** (без Millennium) | Розширення через `chrome://extensions/` у Steam | Ні | Так | Опційний локальний міст (`lbk-setup.zip`) |
+| **Steam Deck (Decky Loader)** | [Плагін Decky](https://github.com/yataktyni/decky-lang-badge) | Так | Так | Вбудована (`lbk.db` + Workshop ACF + AppImage в 1 клік) |
+
+### ✨ Можливості
+
+- **🌐 29 мов Steam + повний переклад інтерфейсу**: автовизначення мови браузера або Steam чи ручний вибір у налаштуваннях; усі бейджі, модалки й інтерфейс миттєво перекладаються.
+- **🇺🇦 Опційна трофейна мова**: активуйте безкоштовний промокод у вкладці «Інфо», щоб розблокувати додаткову мову та ресурси спільноти. Запитати код можна в [@yataktyni у X](https://x.com/yataktyni); коди видаються вручну, підтримка донатами добровільна й не обов'язкова для отримання коду.
+- **🖼️ Картки Крамниці, Списку бажаного, Кошика та Бандлів**: компактні бейджі зі скругленням `6px` на картках магазину, у пошуку та підказках, списку бажаного, кошику та на обкладинках бандлів. Для бандлу показується **Офіційна**, лише якщо офіційно підтримується кожна гра комплекту, або **Спільнота** (жовтий бейдж), якщо для всіх ігор є офіційний або підтверджений переклад спільноти.
+- **🎮 Сторінки ігор і Спільнота**: чіткий індикатор локалізації (**Офіційна**, **Встановлено**, **Спільнота**, **Відсутня**) біля назви гри в Крамниці та центрах спільноти.
+- **🧩 Нативний плагін Millennium (усе в одному)**: у десктопному Steam додатково додає бейджі на обкладинки та сторінки ігор Бібліотеки через локальні бітові поля `AppOverview`, показує встановлені переклади та оновлення (`✓`, `⬆`, `🎙`) і перекладає досягнення, якщо не активний `lbk-bridge`. Читає `lbk.db` напряму через нативний SQLite FFI (`winsqlite3.dll` на Windows, `libsqlite3` на Linux/macOS), тому на Windows не вимагає встановленого Python.
+- **🧩 Підказки та налаштування LBK**: якщо для української увімкнено інтеграцію з LBK, спочатку встановіть [LBK Launcher](https://lbklauncher.com/setup) на ПК і відкрийте його один раз для синхронізації каталогу. У звичайному браузері чи ванільному Steam підключіть опційний локальний міст для перевірки `lbk.db` і запуску `lbk://` в 1 клік. Налаштування чітко попереджають, якщо лаунчер або міст ще не встановлені.
+- **🌍 Портали спільнот**: швидкі посилання в налаштуваннях на портали локалізацій для вибраної мови.
+
+**Значення бейджів:** «Офіційна» (зелений) означає підтверджену офіційну підтримку Steam; «Встановлено» (`✓` / `⬆`) показує локально встановлений українізатор LBK або підписку Steam Workshop; «Спільнота» (жовтий) означає підтверджений переклад у LBK або на Kuli; «Відсутня» (червоний) - переклад не знайдено. Плагін інформує про локалізацію й не перекладає ігри самостійно.
+
+### 🌐 Підтримувані мови (29)
+
+🇺🇦 Українська • 🇵🇱 Польська • 🇨🇿 Чеська • 🇹🇷 Турецька • 🇧🇷 Португальська (Бразилія) • 🇵🇹 Португальська • 🇪🇸 Іспанська • 🌎 Іспанська (ЛатАм) • 🇩🇪 Німецька • 🇫🇷 Французька • 🇮🇹 Італійська • 🇯🇵 Японська • 🇰🇷 Корейська • 🇨🇳 Китайська (спрощена) • 🇹🇼 Китайська (традиційна) • 🇳🇱 Нідерландська • 🇸🇪 Шведська • 🇩🇰 Данська • 🇫🇮 Фінська • 🇳🇴 Норвезька • 🇭🇺 Угорська • 🇷🇴 Румунська • 🇧🇬 Болгарська • 🇬🇷 Грецька • 🇸🇦 Арабська • 🇹🇭 Тайська • 🇻🇳 В'єтнамська • 🇮🇩 Індонезійська • 🇬🇧 Англійська
+
+### 📥 Встановлення
+
+#### Спосіб 1: Десктопний Steam із Millennium (рекомендовано, усе в одному)
+
+Покриває **Бібліотеку Steam** (обкладинки, сторінки ігор, модалку LBK, досягнення, виявлення Workshop) **та Крамницю / Список бажаного / Кошик / Бандли / Спільноту** без Extendium і без браузерного моста:
+
+1. Встановіть [Millennium](https://steambrew.app/) для десктопного Steam (Windows, Linux або macOS).
+2. Завантажте `steam-localization-badge-millennium-<версія>.zip` з [останнього релізу](https://github.com/yataktyni/steam-localization-badge/releases/latest).
+3. Розпакуйте архів так, щоб `plugin.json` лежав за шляхом:
+   - **Windows:** `C:\Program Files (x86)\Steam\millennium\plugins\steam-localization-badge\plugin.json`
+   - **Linux:** `~/.local/share/Steam/millennium/plugins/steam-localization-badge/plugin.json`
+   - **macOS:** `~/Library/Application Support/Steam/millennium/plugins/steam-localization-badge/plugin.json`
+4. Перезапустіть Steam, увімкніть **Steam Localization Badge** у **Millennium Settings -> Plugins** та відкрийте **Millennium Settings -> Localization Badge**.
+5. Для інтеграції з LBK встановіть [LBK Launcher](https://lbklauncher.com/setup) на ПК і відкрийте його один раз для синхронізації каталогу (на Windows і Linux/macOS читання `lbk.db` працює напряму через нативний SQLite FFI без Python).
 
 Детальніше: [документація плагіна Millennium](millennium-plugin/README.md).
 
-#### 🧩 Налаштування опційного моста LBK (Windows, macOS, Linux)
+#### Спосіб 2: Розширення для браузера (Chrome Web Store або ZIP вручну)
 
-**Кому це потрібно:** лише тим, хто користується розширенням у звичайному браузері або у ванільному Steam без Millennium і хоче бачити локальні переклади з `lbk.db`/Workshop та відкривати LBK Launcher в один клік.
+**Із Chrome Web Store:** встановіть **Steam Localization Badge**, відкрийте налаштування розширення, виберіть мову й оновіть вкладки Steam.
 
-1. Встановіть Python 3 (на Windows із компонентом `py`, на macOS/Linux пакет `python3` із `sqlite3`) та [LBK Launcher](https://lbklauncher.com/setup).
-2. У налаштуваннях розширення виберіть українську мову й відкрийте вкладку **Клієнт Steam і LBK** -> **Опційний локальний міст LBK**.
-3. Завантажте та розпакуйте `lbk-setup.zip`, скопіюйте показаний ID розширення.
-   - **Windows:** двічі натисніть `Install-LBK-Bridge.cmd` і вставте ID.
+**Із релізів GitHub (розпакованим архівом):**
+1. Завантажте `steam-localization-badge-<версія>.zip` зі сторінки [GitHub Releases](https://github.com/yataktyni/steam-localization-badge/releases/latest) та розпакуйте в постійну папку.
+2. Відкрийте `chrome://extensions` (`vivaldi://extensions` / `edge://extensions`), увімкніть **Режим розробника** і натисніть **Завантажити розпаковане**.
+3. Виберіть розпаковану папку з `manifest.json`. Для оновлення замініть файли, перезавантажте розширення та оновіть сторінки Steam.
+
+#### Спосіб 3: Ванільний клієнт Steam (без Millennium)
+
+Внутрішній Chromium клієнта Steam (`steamwebhelper`) підтримує розширення MV3 на вебсторінках Магазину та Спільноти:
+
+1. Відкрийте внутрішній браузер Steam (через оверлей `Shift+Tab` або вебвікно Steam).
+2. Перейдіть на сторінку **Chrome Web Store** або відкрийте `chrome://extensions/`.
+3. Встановіть **Steam Localization Badge** (або увімкніть режим розробника і завантажте розпакований архів).
+4. У налаштуваннях розширення оберіть мову й, за бажання, підключіть опційний міст LBK нижче.
+
+*Примітка: розширення у ванільному Steam не працює в Бібліотеці Steam (`steamloopback.host`). Для повної підтримки Бібліотеки використовуйте плагін Millennium.*
+
+#### 🧩 Спосіб 4: Опційний локальний міст LBK (лише для браузера й ванільного Steam)
+
+**Кому потрібно:** тим, хто користується розширенням без Millennium і хоче бачити локальні переклади з `lbk.db` / Workshop та відкривати LBK Launcher у 1 клік зі сторінок Крамниці.
+
+1. Встановіть [LBK Launcher](https://lbklauncher.com/setup) на ПК і відкрийте його один раз для синхронізації каталогу.
+2. Встановіть Python 3 (на Windows із компонентом `py`, на macOS/Linux пакет `python3` із `sqlite3`).
+3. Відкрийте налаштування розширення -> **Відображення** (з українською мовою та увімкненим LBK) або **Клієнт Steam і LBK** -> **Опційний локальний міст LBK**.
+4. Завантажте й розпакуйте `lbk-setup.zip`, скопіюйте ID розширення:
+   - **Windows:** запустіть `Install-LBK-Bridge.cmd` і вставте ID.
    - **macOS / Linux:** відкрийте термінал у розпакованій папці, виконайте `sh install.sh` і вставте ID.
-4. Натисніть **Перевірити знову** в налаштуваннях і оновіть вкладки Steam.
+5. Натисніть **Перевірити знову** та оновіть вкладки Steam.
 
-Щоб видалити міст:
+<details>
+<summary>Як видалити локальний міст LBK</summary>
+
 - **Windows:** видаліть `%LOCALAPPDATA%\SteamLocalizationBadge\native` та ключ реєстру `HKCU\Software\Google\Chrome\NativeMessagingHosts\com.steam_localization_badge.lbk`.
-- **macOS:** видаліть `~/Library/Application Support/SteamLocalizationBadge/native` і симлінки `com.steam_localization_badge.lbk.json` у `~/Library/Application Support/*/NativeMessagingHosts`.
-- **Linux:** видаліть `~/.local/share/steam-localization-badge/native` і симлінки `com.steam_localization_badge.lbk.json` у `~/.config/*/NativeMessagingHosts`.
+- **macOS:** видаліть `~/Library/Application Support/SteamLocalizationBadge/native` та симлінки `com.steam_localization_badge.lbk.json` у `~/Library/Application Support/*/NativeMessagingHosts`.
+- **Linux:** видаліть `~/.local/share/steam-localization-badge/native` та симлінки `com.steam_localization_badge.lbk.json` у `~/.config/*/NativeMessagingHosts`.
+
+</details>
+
+### ⚙️ Огляд налаштувань
+
+- **Параметри веброзширення**: **Відображення** (вибір мови, бейджі сторінок і обкладинок, кут і стиль бейджа, джерела Kuli та LBK Launcher з підказкою встановлення), **Клієнт Steam і LBK** (варіанти для клієнта та майстер локального моста), **Інфо та підтримка** (ресурси спільнот, промокод, код на GitHub, добровільні донати).
+- **Налаштування плагіна Millennium**: **Загальні** (мова, тип бейджа, перемикачі Бібліотеки/Крамниці, Kuli і LBK Launcher, статус встановлення та кнопка оновлення бази LBK), **Позиція** (кут на сторінці гри та на обкладинках), **Інфо** (промокод, Ko-fi, крипто, посилання на спільноти й GitHub).
+
+### Встановлення перекладів спільноти
+
+Переклади створюють незалежні автори, тому спосіб встановлення залежить від конкретної гри. Завжди перевіряйте сумісність із вашою версією гри й робіть резервні копії збережень.
+
+- Для українських ігор із каталогу **LBK Launcher** натисніть на жовтий або зелений бейдж **LBK**, щоб переглянути команди, прогрес перекладу, наявність озвучки й відкрити гру в **LBK Launcher** в 1 клік.
+- Для інших мов використовуйте портали у вкладці «Інфо» або на [Kuli.com.ua](https://kuli.com.ua/) (українська), [Graj Po Polsku](https://grajpopolsku.pl/) (польська), [Lokalizace.net](https://lokalizace.net/) і [PřekladyHer.eu](https://prekladyher.eu/) (чеська), [Sirius Çeviri](https://siriusceviri.com/) (турецька), [TraduSquare](https://tradusquare.es/) (іспанська), [Tribo Gamer](https://tribogamer.com/) (бразильська португальська), [schote.biz](https://www.schote.biz/) (німецька), [TraductionJeux.com](https://traductionjeux.com/) (французька), [RPG Italia](https://www.rpgitalia.net/) (італійська), [Magyarítások Portál](https://magyaritasok.hu/) (угорська) та [Việt Hóa Game](https://viethoagame.com/) (в'єтнамська).
 
 ### 🔒 Дані та приватність
 
 Повна [політика приватності](PRIVACY.md).
 
-AppID ігор надсилаються до Steam Store API. Залежно від налаштувань назви ігор можуть надсилатися до Kuli або стороннього каталогу трофейної мови. Для активації промокоду сервіс отримує код і випадково згенерований ідентифікатор профілю. Опційний міст LBK читає локальну базу `lbk.db` і файли Workshop лише локально без завантаження на сервер.
+До Steam Store API надсилаються лише AppID ігор. Якщо ввімкнено пошук спільноти, назви ігор можуть надсилатися до Kuli або до каталогу трофейної мови; активація промокоду надсилає код і випадковий ідентифікатор профілю до Cloudflare Worker. І плагін Millennium, і локальний міст LBK читають `lbk.db` та файли Workshop лише локально в режимі читання без жодного вивантаження на сервери.
 
-### ❤️ Підтримка та посилання
+### 🛠️ Збірка й тестування з вихідного коду
 
-- [Підтримати на Ko-fi](https://ko-fi.com/yataktyni/tip)
-- [Підтримати криптовалютою через NOWPayments](https://nowpayments.io/donation/yataktyni)
-- [Зв'язатися з Yataktyni у X](https://x.com/yataktyni)
-- [Decky Localization Badge для Steam Deck](https://github.com/yataktyni/decky-lang-badge)
-- [Kuli](https://kuli.com.ua/) · [LBK Launcher](https://lbklauncher.com/) · [LBK на GitHub](https://github.com/Vadko/lbk-launcher)
+**Вимоги:** Node.js 20+, Python 3.11+ та за бажанням `luajit` для перевірки нативного SQLite FFI у Lua.
+
+```bash
+git clone https://github.com/yataktyni/steam-localization-badge.git
+cd steam-localization-badge
+
+# Тести JS і Python (включно з перевіркою LuaJIT FFI та нативного моста)
+node --test tests/*.test.js
+python3 -m unittest discover -s tests -p 'test_*.py'
+
+# Збірка детермінованих релізних архівів у папку dist/
+python3 dev/package.py
+```
+
+### 🔗 Підтримка та посилання
+
+- ❤️ [Підтримати на Ko-fi](https://ko-fi.com/yataktyni/tip)
+- 💚 [Підтримати криптовалютою через NOWPayments](https://nowpayments.io/donation/yataktyni)
+- 🐦 [X (Twitter)](https://x.com/yataktyni)
+- 📦 [Репозиторій на GitHub](https://github.com/yataktyni/steam-localization-badge)
+- 🎮 [Плагін Decky для Steam Deck (`decky-lang-badge`)](https://github.com/yataktyni/decky-lang-badge)
+- 🎈 [Kuli.com.ua](https://kuli.com.ua/) • 🧩 [LBK Launcher](https://lbklauncher.com/) ([GitHub](https://github.com/Vadko/lbk-launcher))
+
+### ⚖️ Подяки та відмова від відповідальності
+
+- **[LBK Launcher](https://lbklauncher.com/)** створений [Vadko](https://github.com/Vadko/lbk-launcher) та українською спільнотою локалізаторів за ліцензією **GNU GPL v3.0**. `Steam Localization Badge` створений Yataktyni та не афілійований із Valve, Steam, Kuli або LBK Launcher.
+- Іконки прапорів узято з [flag-icons](https://github.com/lipis/flag-icons) за [ліцензією MIT](flags/LICENSE). Стороння ліцензія: [Ultimate Steam Enhancer](LICENSE-ultimate-steam-enhancer). Спільна логіка бейджів і перекладу досягнень походить із [decky-lang-badge](https://github.com/yataktyni/decky-lang-badge) за ліцензією GPL-3.0.
+
+---
 
 ## 📊 Project statistics / Статистика проєкту
 
 [![Release downloads / Завантаження релізів](https://img.shields.io/github/downloads/yataktyni/steam-localization-badge/total)](https://github.com/yataktyni/steam-localization-badge/releases)
 
+[![Release download history / Історія завантажень](https://release-monitor.com/chart/yataktyni/steam-localization-badge.svg?range=month&theme=dark)](https://release-monitor.com/#/yataktyni/steam-localization-badge)
+
 [![Star history / Історія зірок](https://repostars.dev/api/embed?repo=yataktyni/steam-localization-badge&theme=dark)](https://repostars.dev/?repos=yataktyni/steam-localization-badge&theme=dark)
 
-## ⚖️ Credits & license / Подяки та ліцензія
+---
 
-Copyright © 2025-2026 Yataktyni. Licensed under [GNU GPL v3.0](LICENSE). Steam, [Kuli](https://kuli.com.ua/) and [LBK Launcher](https://lbklauncher.com/) belong to their respective owners. This project is not affiliated with or endorsed by them.
+## 📄 License
 
-Flag icons are from [flag-icons](https://github.com/lipis/flag-icons) under the [MIT license](flags/LICENSE). Adapted Decky logic identifies its source revision in the relevant files. Third-party license: [Ultimate Steam Enhancer](LICENSE-ultimate-steam-enhancer).
+Copyright © 2025-2026 Yataktyni.
+
+This project is licensed under the [GNU General Public License v3.0 (GPL-3.0)](LICENSE). Any forks or derivative works must preserve copyright notices and remain open source under GPL-3.0.

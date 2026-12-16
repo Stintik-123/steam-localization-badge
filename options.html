@@ -62,11 +62,17 @@
           <h2 id="sources-heading" data-copy="sources">Джерела перекладів</h2>
           <label class="toggle"><span><strong>Kuli.com.ua</strong><small data-copy="kuliHelp">Переклади спільноти</small></span><input type="checkbox" id="enableKuli"></label>
           <label class="toggle"><span><strong>LBK Launcher</strong><small data-copy="lbkHelp">Опційний локальний міст для перевірки каталогу LBK і запуску в один клік</small></span><input type="checkbox" id="showLbk"></label>
-          <div class="connection">
-            <span id="bridgeStatus" role="status">Перевіряємо локальний міст...</span>
-            <button type="button" id="checkBridge" class="text-button" data-copy="checkAgain">Перевірити знову</button>
+          <div id="lbkSetupInfo" hidden>
+            <p class="muted" data-copy="lbkInstallInfo">Спочатку встановіть LBK Launcher на ПК і відкрийте його один раз для синхронізації, потім підключіть локальний міст.</p>
+            <div class="connection">
+              <span id="bridgeStatus" role="status">Перевіряємо локальний міст...</span>
+              <button type="button" id="checkBridge" class="text-button" data-copy="checkAgain">Перевірити знову</button>
+            </div>
+            <div class="setup-links">
+              <a class="inline-link" href="https://lbklauncher.com/setup" target="_blank" rel="noopener noreferrer" data-copy="downloadLbk">Завантажити LBK Launcher ↗</a>
+              <a class="inline-link" id="openSteamSetup" href="#steam-setup" data-copy="openBridgeGuide">Налаштувати локальний міст або клієнт Steam</a>
+            </div>
           </div>
-          <a class="inline-link" id="openSteamSetup" href="#steam-setup" data-copy="openBridgeGuide">Налаштувати локальний міст або клієнт Steam</a>
         </section>
       </div>
     </section>

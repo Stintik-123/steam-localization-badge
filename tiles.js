@@ -21,10 +21,10 @@
   }
 
   function isIgnoredImg(img) {
-    if (img.getAttribute?.('role') === 'presentation') return true;
+    const src = img.getAttribute?.('src') || '';
+    if (img.getAttribute?.('role') === 'presentation' && !/\/(?:apps|bundles)\/\d+\//i.test(src)) return true;
     if (img.classList?.contains('curator_capsule_avatar')) return true;
     if (img.closest?.('.avatar, .curator_capsule_link, .main_reason_topseller')) return true;
-    const src = img.getAttribute?.('src') || '';
     return /blank\.gif|rank_icon|\/avatars\//i.test(src);
   }
   function getCoverImage(root) {
@@ -259,10 +259,15 @@
   const bundleChecks = new Map();
   const bundleCovers = new Map();
   function bundleIdForImage(img) {
+    const rawSrc = img.currentSrc || img.getAttribute?.('src') || '';
+    if (img.classList?.contains('gameColor') || img.classList?.contains('gameTexture') || img.closest?.('.game_page_background_ctn') || /\/page_bg_/i.test(rawSrc)) {
+      return null;
+    }
     const pathId = location.pathname?.match(/^\/bundle\/(\d+)(?:\/|$)/)?.[1];
     if (pathId && img.matches?.('img.package_header')) return pathId;
+    if (pathId) return null;
     try {
-      const src = new URL(img.currentSrc || img.getAttribute('src'), location.href);
+      const src = new URL(rawSrc, location.href);
       if (!/(^|\.)steamstatic\.com$/i.test(src.hostname)) return null;
       return src.pathname.match(/\/bundles\/(\d+)\//)?.[1] || null;
     } catch { return null; }
@@ -306,6 +311,7 @@
       const id = bundleIdForImage(img);
       const target = img.parentElement;
       if (!id || !target || bundleCovers.has(img)) return;
+      if (typeof getComputedStyle === 'function' && (getComputedStyle(target).display === 'none' || getComputedStyle(img).display === 'none')) return;
       const entry = { id, target, badge: null };
       bundleCovers.set(img, entry);
       if (!bundleChecks.has(id)) {
