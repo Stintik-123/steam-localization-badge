@@ -8,7 +8,7 @@ test('loads settings and saves the changed field', async () => {
     type: id.startsWith('show') || id === 'enableKuli' ? 'checkbox' : 'select-one',
     addEventListener(_, fn) { this.change = fn; }, appendChild() {},
   }]));
-  for (const id of ['status','version','extensionId','promoStatus','bridgeStatus','checkBridge','copySetup','copyStatus','promoForm','promoCode','promoSubmit','promoLocked','promoActivated','ukrainianSources','communityResources','communityLinks','openSteamSetup','steam-setup','bridge-setup','panelDisplay','panelSteam','panelInfo']) controls[id] = { addEventListener(_, fn) { this.change = fn; }, appendChild() {} };
+  for (const id of ['status','version','extensionId','bridgeStatus','checkBridge','copySetup','copyStatus','ukrainianSources','communityResources','communityLinks','openSteamSetup','steam-setup','bridge-setup','panelDisplay','panelSteam','panelInfo']) controls[id] = { addEventListener(_, fn) { this.change = fn; }, appendChild() {} };
   let saved, copied;
   vm.runInNewContext(fs.readFileSync('languages.js', 'utf8') + '\n' + fs.readFileSync('translations.js', 'utf8') + '\n' + fs.readFileSync('options.js', 'utf8'), {
     document: { getElementById: id => controls[id], createElement: () => ({}), querySelectorAll: () => [], documentElement: {} }, navigator: { language: 'uk', clipboard: { writeText: async value => { copied = value; } } },
@@ -23,40 +23,12 @@ test('loads settings and saves the changed field', async () => {
   assert.equal(controls.extensionId.textContent, 'a'.repeat(32));
   await controls.copySetup.change();
   assert.equal(copied, 'a'.repeat(32));
-  assert.equal(controls.promoLocked.hidden, false);
   assert.equal(controls.showTiles.checked, false);
   assert.equal(controls.tilePosition.value, 'top-right');
   controls.showTiles.checked = true;
   await controls.showTiles.change();
   assert.equal(saved.showTiles, true);
   assert.match(controls.status.textContent, /Збережено/);
-});
-
-test('promo activation falls back when extension host does not answer', async () => {
-  const controls = Object.fromEntries(['showPages','showTiles','enableKuli','showLbk','tilePosition','badgeType','targetLanguage'].map(id => [id, {
-    type: id.startsWith('show') || id === 'enableKuli' ? 'checkbox' : 'select-one', addEventListener(_, fn) { this.change = fn; }, appendChild() {},
-  }]));
-  for (const id of ['status','version','extensionId','promoStatus','bridgeStatus','checkBridge','copySetup','copyStatus','promoForm','promoCode','promoSubmit','promoLocked','promoActivated','ukrainianSources','communityResources','communityLinks']) controls[id] = { addEventListener(_, fn) { this.change = fn; }, appendChild() {} };
-  controls.promoCode.value = 'a'.repeat(32);
-  const saved = [];
-  let count = 0;
-  let fetchCalls = 0;
-  const context = {
-    document: { getElementById: id => controls[id], createElement: () => ({}), querySelectorAll: () => [], documentElement: {} }, navigator: { language: 'uk' },
-    chrome: { runtime: { getManifest: () => ({ version: '0.2.5' }), sendMessage: message => message.type === 'redeem-trophy' ? new Promise(() => {}) : Promise.resolve({ error: true }) }, storage: { local: { get: async defaults => defaults, set: async value => saved.push(value) } } },
-    crypto: { getRandomValues: bytes => bytes }, btoa: value => Buffer.from(value, 'binary').toString('base64'),
-    setTimeout: (callback, delay) => { if (++count === 3) { queueMicrotask(callback); return 0; } return setTimeout(callback, delay); }, clearTimeout,
-    fetch: async (_url, options) => { fetchCalls++; assert.equal(JSON.parse(options.body).code, 'a'.repeat(32)); return { ok: true, json: async () => ({ activated: true }) }; },
-  };
-  vm.runInNewContext(fs.readFileSync('languages.js', 'utf8') + '\n' + fs.readFileSync('translations.js', 'utf8') + '\n' + fs.readFileSync('options.js', 'utf8'), context);
-  await new Promise(resolve => setImmediate(resolve));
-  await controls.promoForm.change({ preventDefault() {} });
-  assert.equal(fetchCalls, 1);
-  assert.equal(saved.some(value => value.trophyUnlocked === true), true);
-  assert.equal(controls.promoLocked.hidden, true);
-  assert.equal(controls.promoActivated.hidden, false);
-  assert.equal(controls.promoStatus.textContent, '');
-  assert.equal(controls.promoSubmit.disabled, false);
 });
 
 test('every settings copy and message key is translated across all 30 languages', () => {
@@ -90,37 +62,15 @@ test('every settings copy and message key is translated across all 30 languages'
   }
 });
 
-test('promo activation stops waiting when both message and direct request hang', async () => {
+test('Russian settings use Russian copy instead of English', async () => {
   const controls = Object.fromEntries(['showPages','showTiles','enableKuli','showLbk','tilePosition','badgeType','targetLanguage'].map(id => [id, {
     type: id.startsWith('show') || id === 'enableKuli' ? 'checkbox' : 'select-one', addEventListener(_, fn) { this.change = fn; }, appendChild() {},
   }]));
-  for (const id of ['status','version','extensionId','promoStatus','bridgeStatus','checkBridge','copySetup','copyStatus','promoForm','promoCode','promoSubmit','promoLocked','promoActivated','ukrainianSources','communityResources','communityLinks']) controls[id] = { addEventListener(_, fn) { this.change = fn; }, appendChild() {} };
-  controls.promoCode.value = 'a'.repeat(32);
-  let count = 0;
-  let fetchCalls = 0;
-  const context = {
-    document: { getElementById: id => controls[id], createElement: () => ({}), querySelectorAll: () => [], documentElement: {} }, navigator: { language: 'uk' },
-    chrome: { runtime: { getManifest: () => ({ version: '0.2.5' }), sendMessage: message => message.type === 'redeem-trophy' ? new Promise(() => {}) : Promise.resolve({ error: true }) }, storage: { local: { get: async defaults => defaults, set: async () => {} } } },
-    crypto: { getRandomValues: bytes => bytes }, btoa: value => Buffer.from(value, 'binary').toString('base64'),
-    setTimeout: (callback, delay) => { if (++count === 3 || count === 4) { queueMicrotask(callback); return 0; } return setTimeout(callback, delay); }, clearTimeout, fetch: () => { fetchCalls++; return new Promise(() => {}); },
-  };
-  vm.runInNewContext(fs.readFileSync('languages.js', 'utf8') + '\n' + fs.readFileSync('translations.js', 'utf8') + '\n' + fs.readFileSync('options.js', 'utf8'), context);
-  await new Promise(resolve => setImmediate(resolve));
-  await controls.promoForm.change({ preventDefault() {} });
-  assert.equal(fetchCalls, 1);
-  assert.equal(controls.promoSubmit.disabled, false);
-  assert.match(controls.promoStatus.textContent, /Не вдалося/);
-});
-
-test('trophy settings use trophy-language copy instead of English', async () => {
-  const controls = Object.fromEntries(['showPages','showTiles','enableKuli','showLbk','tilePosition','badgeType','targetLanguage'].map(id => [id, {
-    type: id.startsWith('show') || id === 'enableKuli' ? 'checkbox' : 'select-one', addEventListener(_, fn) { this.change = fn; }, appendChild() {},
-  }]));
-  for (const id of ['status','version','extensionId','promoStatus','bridgeStatus','checkBridge','copySetup','copyStatus','promoForm','promoCode','promoSubmit','promoLocked','promoActivated','ukrainianSources','communityResources','communityLinks']) controls[id] = { addEventListener(_, fn) { this.change = fn; }, appendChild() {} };
+  for (const id of ['status','version','extensionId','bridgeStatus','checkBridge','copySetup','copyStatus','ukrainianSources','communityResources','communityLinks']) controls[id] = { addEventListener(_, fn) { this.change = fn; }, appendChild() {} };
   const copy = [{ dataset: { copy: 'tabDisplay' }, textContent: 'Відображення' }, { dataset: { copy: 'setupPython' }, textContent: 'Встановіть Python' }];
   const context = {
     document: { getElementById: id => controls[id], createElement: () => ({}), querySelectorAll: selector => selector === '[data-copy]' ? copy : [], documentElement: {} }, navigator: { language: 'uk' },
-    chrome: { runtime: { getManifest: () => ({ version: '0.2.5' }), sendMessage: async () => ({ error: true }) }, storage: { local: { get: async defaults => ({ ...defaults, targetLanguage: 'ru', trophyUnlocked: true }), set: async () => {} } } },
+    chrome: { runtime: { getManifest: () => ({ version: '0.2.5' }), sendMessage: async () => ({ error: true }) }, storage: { local: { get: async defaults => ({ ...defaults, targetLanguage: 'ru' }), set: async () => {} } } },
   };
   vm.runInNewContext(fs.readFileSync('languages.js', 'utf8') + '\n' + fs.readFileSync('translations.js', 'utf8') + '\n' + fs.readFileSync('options.js', 'utf8'), context);
   await new Promise(resolve => setImmediate(resolve));
@@ -142,28 +92,12 @@ test('translations.js defines all keys across all 30 languages without em-dashes
   }
 });
 
-test('reopening settings keeps the promo form hidden and displays unlocked status', async () => {
-  const controls = Object.fromEntries(['showPages','showTiles','enableKuli','showLbk','tilePosition','badgeType','targetLanguage'].map(id => [id, {
-    type: id.startsWith('show') || id === 'enableKuli' ? 'checkbox' : 'select-one', addEventListener(_, fn) { this.change = fn; }, appendChild() {},
-  }]));
-  for (const id of ['status','version','extensionId','promoStatus','bridgeStatus','checkBridge','copySetup','copyStatus','promoForm','promoCode','promoSubmit','promoLocked','promoActivated','ukrainianSources','communityResources','communityLinks']) controls[id] = { addEventListener(_, fn) { this.change = fn; }, appendChild() {} };
-  const context = {
-    document: { getElementById: id => controls[id], createElement: () => ({}), querySelectorAll: () => [], documentElement: {} }, navigator: { language: 'uk' },
-    chrome: { runtime: { getManifest: () => ({ version: '0.2.6' }), sendMessage: async () => ({ error: true }) }, storage: { local: { get: async defaults => ({ ...defaults, targetLanguage: 'ru', trophyUnlocked: true }), set: async () => {} } } },
-  };
-  vm.runInNewContext(fs.readFileSync('languages.js', 'utf8') + '\n' + fs.readFileSync('translations.js', 'utf8') + '\n' + fs.readFileSync('options.js', 'utf8'), context);
-  await new Promise(resolve => setImmediate(resolve));
-  assert.equal(controls.promoLocked.hidden, true);
-  assert.equal(controls.promoActivated.hidden, false);
-  assert.equal(controls.promoStatus.textContent, '');
-});
-
 test('Ukrainian source settings follow selected or detected language without losing preferences', async () => {
   async function setup(locale, target) {
     const controls = Object.fromEntries(['showPages','showTiles','enableKuli','showLbk','tilePosition','badgeType','targetLanguage'].map(id => [id, {
       type: id.startsWith('show') || id === 'enableKuli' ? 'checkbox' : 'select-one', addEventListener(_, fn) { this.change = fn; }, appendChild() {},
     }]));
-    for (const id of ['status','version','extensionId','promoStatus','bridgeStatus','checkBridge','copySetup','copyStatus','promoForm','promoCode','promoSubmit','promoLocked','promoActivated','ukrainianSources','communityResources','communityLinks']) controls[id] = { addEventListener(_, fn) { this.change = fn; }, appendChild() {} };
+    for (const id of ['status','version','extensionId','bridgeStatus','checkBridge','copySetup','copyStatus','ukrainianSources','communityResources','communityLinks']) controls[id] = { addEventListener(_, fn) { this.change = fn; }, appendChild() {} };
     const saved = { targetLanguage: target, trophyUnlocked: true, enableKuli: false, showLbk: true };
     const calls = [];
     const context = {
@@ -198,7 +132,7 @@ test('language-specific community links follow the selected language', async () 
   const controls = Object.fromEntries(['showPages','showTiles','enableKuli','showLbk','tilePosition','badgeType','targetLanguage'].map(id => [id, {
     type: id.startsWith('show') || id === 'enableKuli' ? 'checkbox' : 'select-one', addEventListener(_, fn) { this.change = fn; }, appendChild() {},
   }]));
-  for (const id of ['status','version','extensionId','promoStatus','bridgeStatus','checkBridge','copySetup','copyStatus','promoForm','promoCode','promoSubmit','promoLocked','promoActivated','ukrainianSources','communityResources','communityLinks']) controls[id] = { addEventListener(_, fn) { this.change = fn; }, appendChild() {} };
+  for (const id of ['status','version','extensionId','bridgeStatus','checkBridge','copySetup','copyStatus','ukrainianSources','communityResources','communityLinks']) controls[id] = { addEventListener(_, fn) { this.change = fn; }, appendChild() {} };
   const links = [];
   controls.communityLinks.appendChild = link => links.push(link);
   const context = {
@@ -223,7 +157,7 @@ test('options tabs hide inactive grid/stack panels via CSS and toggle aria-selec
   const controls = Object.fromEntries(['showPages','showTiles','enableKuli','showLbk','tilePosition','badgeType','targetLanguage'].map(id => [id, {
     type: id.startsWith('show') || id === 'enableKuli' ? 'checkbox' : 'select-one', addEventListener(_, fn) { this.change = fn; }, appendChild() {},
   }]));
-  for (const id of ['status','version','extensionId','promoStatus','bridgeStatus','checkBridge','copySetup','copyStatus','promoForm','promoCode','promoSubmit','promoLocked','promoActivated','ukrainianSources','communityResources','communityLinks','openSteamSetup','steam-setup','bridge-setup','panelDisplay','panelSteam','panelInfo']) {
+  for (const id of ['status','version','extensionId','bridgeStatus','checkBridge','copySetup','copyStatus','ukrainianSources','communityResources','communityLinks','openSteamSetup','steam-setup','bridge-setup','panelDisplay','panelSteam','panelInfo']) {
     controls[id] = { hidden: id !== 'panelDisplay', addEventListener(_, fn) { this.change = fn; }, appendChild() {} };
   }
   const tabs = ['display', 'steam', 'info'].map((tab, idx) => ({
@@ -268,7 +202,7 @@ test('switching language updates header copy, tabs, hero flag, and custom langua
   const controls = Object.fromEntries(['showPages','showTiles','enableKuli','showLbk','tilePosition','badgeType','targetLanguage'].map(id => [id, {
     type: id.startsWith('show') || id === 'enableKuli' ? 'checkbox' : 'select-one', addEventListener(_, fn) { this.change = fn; }, appendChild() {},
   }]));
-  for (const id of ['status','version','extensionId','promoStatus','bridgeStatus','checkBridge','copySetup','copyStatus','promoForm','promoCode','promoSubmit','promoLocked','promoActivated','ukrainianSources','communityResources','communityLinks','heroFlag','langPicker','langPickerBtn','langPickerIcon','langPickerText','langPickerMenu']) {
+  for (const id of ['status','version','extensionId','bridgeStatus','checkBridge','copySetup','copyStatus','ukrainianSources','communityResources','communityLinks','heroFlag','langPicker','langPickerBtn','langPickerIcon','langPickerText','langPickerMenu']) {
     controls[id] = {
       hidden: id === 'langPickerMenu',
       children: [],

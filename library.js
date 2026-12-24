@@ -1,9 +1,9 @@
 // Experimental Steam library cover matching, adapted from decky-lang-badge ThumbnailPatch.ts at 5ea78967df527934c1d2381bdcda55f47ce32ffe.
 (async () => {
   if (typeof window !== 'undefined' && (window.PLUGIN_LIST?.['steam-localization-badge'] || (typeof document !== 'undefined' && document.documentElement?.dataset?.slbMillennium))) return;
-  const settings = await chrome.storage.local.get({ showTiles: true, showLbk: true, enableKuli: true, tilePosition: 'top-right', targetLanguage: 'uk', trophyUnlocked: false });
+  const settings = await chrome.storage.local.get({ showTiles: true, showLbk: true, enableKuli: true, tilePosition: 'top-right', targetLanguage: 'uk' });
   if (!settings.showTiles) return;
-  const languageCode = resolveLanguage(settings.targetLanguage === 'ru' && !settings.trophyUnlocked ? 'uk' : settings.targetLanguage, typeof navigator === 'undefined' ? '' : navigator.language);
+  const languageCode = resolveLanguage(settings.targetLanguage, typeof navigator === 'undefined' ? '' : navigator.language);
   const language = SLB_LANGUAGES[languageCode];
   const attached = new Map();
   const results = new Map();

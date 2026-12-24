@@ -54,8 +54,5 @@ a { color: #8ad4ff; }
 details { border-top: 1px solid #30475b; padding-top: 12px; margin-top: 12px; }
 summary { cursor: pointer; font-weight: 600; }
 li { margin: 8px 0; }
-.promo-activated { color: #b4e9bd; font-weight: 600; }
-#promoForm label { display: block; margin-bottom: 6px; }
-#promoForm button { margin-top: 10px; }
 :focus-visible { outline: 2px solid #8ad4ff; outline-offset: 2px; }
 @media (max-width: 720px) { .layout { padding: 24px 16px 40px; } .columns { grid-template-columns: 1fr; } .hero { align-items: flex-start; flex-direction: column; } }

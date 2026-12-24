@@ -135,25 +135,6 @@ test('Steam results are cached and regional languages match exactly', async () =
   assert.equal((await query('es-419')).official, true);
 });
 
-test('promo redemption is limited to the extension settings page', async () => {
-  const listeners = [];
-  const calls = [];
-  const context = { AbortSignal, chrome: { action: { onClicked: { addListener() {} } }, runtime: {
-    id: 'testid', getURL: path => `chrome-extension://testid/${path}`,
-    onMessage: { addListener: fn => listeners.push(fn) },
-  } }, fetch: async (url, options) => { calls.push({ url, options }); return { ok: true, json: async () => ({ activated: true }) }; } };
-  vm.runInNewContext(script, context);
-  const listener = listeners[4];
-  const message = { type: 'redeem-trophy', code: 'a'.repeat(32), claim: 'b'.repeat(32) };
-  const sender = { id: 'testid', url: 'chrome-extension://testid/options.html' };
-  const result = await new Promise(resolve => listener(message, sender, resolve));
-  assert.equal(result.activated, true);
-  assert.equal(calls.length, 1);
-  assert.equal(listener(message, { id: 'other', url: sender.url }, () => {}), undefined);
-  assert.equal(listener({ ...message, code: 'bad' }, sender, () => {}), undefined);
-  assert.equal(calls.length, 1);
-});
-
 test('trophy lookup searches the source index and verifies a translation', async () => {
   const listeners = [];
   const urls = [];
@@ -199,16 +180,6 @@ test('Steam language detection distinguishes text support from full audio', asyn
   assert.equal(ru.official, true);
   assert.equal(ru.fullAudio, false);
   assert.equal((await query('uk')).fullAudio, true);
-});
-
-test('promo service malformed JSON returns failure to the options page', async () => {
-  const listeners = [];
-  const context = { AbortSignal, chrome: { action: { onClicked: { addListener() {} } }, runtime: { id: 'testid', getURL: path => `chrome-extension://testid/${path}`, onMessage: { addListener: fn => listeners.push(fn) } } },
-    fetch: async () => ({ ok: true, json: async () => { throw new Error('bad JSON'); } }) };
-  vm.runInNewContext(script, context);
-  const message = { type: 'redeem-trophy', code: 'a'.repeat(32), claim: 'b'.repeat(32) };
-  const result = await new Promise(resolve => listeners[4](message, { id: 'testid', url: 'chrome-extension://testid/options.html' }, resolve));
-  assert.equal(result.activated, false);
 });
 
 test('Kuli verifies the direct page title before attributing a translation', async () => {

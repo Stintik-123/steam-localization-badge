@@ -177,14 +177,3 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   findTrophyTranslation(message.name).then(url => sendResponse({ url }), () => sendResponse({ error: true }));
   return true;
 });
-
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (message?.type !== 'redeem-trophy' || sender.id !== chrome.runtime.id || sender.url !== chrome.runtime.getURL('options.html') ||
-      !/^[A-Za-z0-9_-]{32}$/.test(message.code) || !/^[A-Za-z0-9_-]{32}$/.test(message.claim)) return;
-  fetch('https://decky-promo.hungryrabbitjam.workers.dev/redeem', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ code: message.code, claim: message.claim }), signal: AbortSignal.timeout(10000),
-  }).then(async response => ({ activated: response.ok && (await response.json()).activated === true }))
-    .then(sendResponse, () => sendResponse({ activated: false }));
-  return true;
-});

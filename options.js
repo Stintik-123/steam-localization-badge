@@ -1,12 +1,9 @@
-const defaults = { showPages: true, showTiles: true, enableKuli: true, showLbk: true, tilePosition: 'top-right', badgeType: 'full', targetLanguage: 'uk', trophyUnlocked: false };
+const defaults = { showPages: true, showTiles: true, enableKuli: true, showLbk: true, tilePosition: 'top-right', badgeType: 'full', targetLanguage: 'uk' };
 const status = document.getElementById('status');
 const languageSelect = document.getElementById('targetLanguage');
 const ukrainianSources = document.getElementById('ukrainianSources');
 const communityResources = document.getElementById('communityResources');
 const communityLinks = document.getElementById('communityLinks');
-const promoStatus = document.getElementById('promoStatus');
-const promoLocked = document.getElementById('promoLocked');
-const promoActivated = document.getElementById('promoActivated');
 const tabButtons = [...(document.querySelectorAll('[role="tab"]') || [])];
 const tabPanels = {
   display: document.getElementById('panelDisplay'),
@@ -39,7 +36,6 @@ document.getElementById('openSteamSetup')?.addEventListener('click', event => {
   if (setupEl) setupEl.open = true;
   if (bridgeEl) bridgeEl.open = true;
 });
-let trophyUnlocked = false;
 const copyByLang = {
   uk: {
     heroTitle: 'Steam Localization Badge', heroIntro: 'Бейджі локалізації для Steam Store та Steam Community.',
@@ -70,8 +66,6 @@ const copyByLang = {
     cryptoSupport: 'Підтримати криптовалютою ↗', about: 'Про проєкт',
     aboutHelp: 'Автор: Yataktyni (GPL-3.0). Не афілійовано зі Steam, Kuli або LBK Launcher.',
     extensionSource: 'Код розширення ↗', deckySource: 'Версія для Steam Deck ↗',
-    trophyHelp: 'Безкоштовний промокод відкриває додаткову трофейну мову для цього профілю розширення.',
-    promoContact: 'Запитати промокод у X',
   },
   en: {
     heroTitle: 'Steam Localization Badge', heroIntro: 'Localization badges for Steam Store and Steam Community.',
@@ -102,8 +96,6 @@ const copyByLang = {
     cryptoSupport: 'Support with cryptocurrency ↗', about: 'About',
     aboutHelp: 'Author: Yataktyni (GPL-3.0). Not affiliated with Steam, Kuli or LBK Launcher.',
     extensionSource: 'Extension source ↗', deckySource: 'Steam Deck version ↗',
-    trophyHelp: 'Free promo code unlocks an additional trophy language for this browser profile.',
-    promoContact: 'Request a promo code on X',
   },
   ru: {
     heroTitle: 'Steam Localization Badge', heroIntro: 'Значки локализации для Steam Store и Steam Community.',
@@ -134,8 +126,6 @@ const copyByLang = {
     cryptoSupport: 'Поддержать криптовалютой ↗', about: 'О проекте',
     aboutHelp: 'Автор: Yataktyni (GPL-3.0). Не связано со Steam, Kuli или LBK Launcher.',
     extensionSource: 'Код расширения ↗', deckySource: 'Версия для Steam Deck ↗',
-    trophyHelp: 'Бесплатный промокод открывает дополнительный трофейный язык для этого профиля расширения.',
-    promoContact: 'Запросить промокод в X',
   },
   pl: {
     heroTitle: 'Steam Localization Badge', heroIntro: 'Odznaki lokalizacji dla Steam Store i Steam Community.',
@@ -166,8 +156,6 @@ const copyByLang = {
     cryptoSupport: 'Wesprzyj kryptowalutą ↗', about: 'O projekcie',
     aboutHelp: 'Autor: Yataktyni (GPL-3.0). Brak powiązań ze Steam, Kuli lub LBK Launcher.',
     extensionSource: 'Kod rozszerzenia ↗', deckySource: 'Wersja dla Steam Decka ↗',
-    trophyHelp: 'Darmowy kod promocyjny odblokowuje dodatkowy język trofealny w tym profilu przeglądarki.',
-    promoContact: 'Poproś o kod na X',
   },
   cs: {
     heroTitle: 'Steam Localization Badge', heroIntro: 'Odznaky lokalizace pro Steam Store a Steam Community.',
@@ -198,8 +186,6 @@ const copyByLang = {
     cryptoSupport: 'Podpořit kryptoměnou ↗', about: 'O projektu',
     aboutHelp: 'Autor: Yataktyni (GPL-3.0). Není spojeno se Steam, Kuli ani LBK Launcher.',
     extensionSource: 'Zdrojový kód ↗', deckySource: 'Verze pro Steam Deck ↗',
-    trophyHelp: 'Bezplatný promo kód odemkne další trofejní jazyk pro tento profil prohlížeče.',
-    promoContact: 'Požádat o promo kód na X',
   },
   tr: {
     heroTitle: 'Steam Localization Badge', heroIntro: 'Steam Mağaza ve Steam Topluluğu için yerelleştirme rozetleri.',
@@ -230,8 +216,6 @@ const copyByLang = {
     cryptoSupport: 'Kripto ile destekle ↗', about: 'Hakkında',
     aboutHelp: 'Yazar: Yataktyni (GPL-3.0). Steam, Kuli veya LBK Launcher ile bağlantılı değildir.',
     extensionSource: 'Eklenti kodu ↗', deckySource: 'Steam Deck sürümü ↗',
-    trophyHelp: 'Ücretsiz promosyon kodu bu tarayıcı profili için ek bir kupa dilini açar.',
-    promoContact: 'X üzerinden promosyon kodu iste',
   },
   'pt-BR': {
     heroTitle: 'Steam Localization Badge', heroIntro: 'Selos de localização para a Loja Steam e Comunidade Steam.',
@@ -262,8 +246,6 @@ const copyByLang = {
     cryptoSupport: 'Apoiar com criptomoeda ↗', about: 'Sobre',
     aboutHelp: 'Autor: Yataktyni (GPL-3.0). Sem afiliação com Steam, Kuli ou LBK Launcher.',
     extensionSource: 'Código da extensão ↗', deckySource: 'Versão Steam Deck ↗',
-    trophyHelp: 'Um código promocional gratuito desbloqueia um idioma de troféu adicional neste perfil.',
-    promoContact: 'Pedir código promocional no X',
   },
   pt: {
     heroTitle: 'Steam Localization Badge', heroIntro: 'Distintivos de localização para a Loja Steam e Comunidade Steam.',
@@ -294,8 +276,6 @@ const copyByLang = {
     cryptoSupport: 'Apoiar com criptomoeda ↗', about: 'Sobre',
     aboutHelp: 'Autor: Yataktyni (GPL-3.0). Sem afiliação ao Steam, Kuli ou LBK Launcher.',
     extensionSource: 'Código da extensão ↗', deckySource: 'Versão Steam Deck ↗',
-    trophyHelp: 'Um código promocional gratuito desbloqueia um idioma de troféu adicional neste perfil.',
-    promoContact: 'Pedir código no X',
   },
   es: {
     heroTitle: 'Steam Localization Badge', heroIntro: 'Insignias de localización para Steam Store y Steam Community.',
@@ -326,8 +306,6 @@ const copyByLang = {
     cryptoSupport: 'Apoyar con criptomonedas ↗', about: 'Acerca de',
     aboutHelp: 'Autor: Yataktyni (GPL-3.0). No afiliado con Steam, Kuli ni LBK Launcher.',
     extensionSource: 'Código de la extensión ↗', deckySource: 'Versión para Steam Deck ↗',
-    trophyHelp: 'Un código promocional gratuito desbloquea un idioma de trofeo adicional para este perfil.',
-    promoContact: 'Solicitar código promocional en X',
   },
   'es-419': {
     heroTitle: 'Steam Localization Badge', heroIntro: 'Insignias de localización para Steam Store y Steam Community.',
@@ -358,8 +336,6 @@ const copyByLang = {
     cryptoSupport: 'Apoyar con criptomonedas ↗', about: 'Acerca de',
     aboutHelp: 'Autor: Yataktyni (GPL-3.0). Sin afiliación con Steam, Kuli ni LBK Launcher.',
     extensionSource: 'Código de la extensión ↗', deckySource: 'Versión para Steam Deck ↗',
-    trophyHelp: 'Un código promocional gratuito desbloquea un idioma de trofeo adicional para este perfil.',
-    promoContact: 'Pedir código promocional en X',
   },
   de: {
     heroTitle: 'Steam Localization Badge', heroIntro: 'Lokalisierungsabzeichen für Steam Store und Steam Community.',
@@ -390,8 +366,6 @@ const copyByLang = {
     cryptoSupport: 'Mit Kryptowährung unterstützen ↗', about: 'Über das Projekt',
     aboutHelp: 'Autor: Yataktyni (GPL-3.0). Nicht mit Steam, Kuli oder LBK Launcher verbunden.',
     extensionSource: 'Quellcode der Erweiterung ↗', deckySource: 'Steam-Deck-Version ↗',
-    trophyHelp: 'Ein kostenloser Promo-Code schaltet eine zusätzliche Trophäensprache für dieses Browserprofil frei.',
-    promoContact: 'Promo-Code auf X anfragen',
   },
   fr: {
     heroTitle: 'Steam Localization Badge', heroIntro: 'Badges de localisation pour Steam Store et Steam Community.',
@@ -422,8 +396,6 @@ const copyByLang = {
     cryptoSupport: 'Soutenir en cryptomonnaie ↗', about: 'À propos',
     aboutHelp: 'Auteur : Yataktyni (GPL-3.0). Non affilié à Steam, Kuli ni LBK Launcher.',
     extensionSource: 'Code de l\'extension ↗', deckySource: 'Version Steam Deck ↗',
-    trophyHelp: 'Un code promo gratuit débloque une langue trophée supplémentaire pour ce profil.',
-    promoContact: 'Demander un code promo sur X',
   },
   it: {
     heroTitle: 'Steam Localization Badge', heroIntro: 'Badge di localizzazione per Steam Store e Steam Community.',
@@ -454,8 +426,6 @@ const copyByLang = {
     cryptoSupport: 'Sostieni con criptovalute ↗', about: 'Informazioni',
     aboutHelp: 'Autore: Yataktyni (GPL-3.0). Non affiliato a Steam, Kuli o LBK Launcher.',
     extensionSource: 'Codice estensione ↗', deckySource: 'Versione Steam Deck ↗',
-    trophyHelp: 'Un codice promozionale gratuito sblocca una lingua trofeo aggiuntiva per questo profilo.',
-    promoContact: 'Richiedi codice promo su X',
   },
   ja: {
     heroTitle: 'Steam Localization Badge', heroIntro: 'Steam ストアと Steam コミュニティ向けのローカライズバッジ。',
@@ -486,8 +456,6 @@ const copyByLang = {
     cryptoSupport: '暗号資産で支援 ↗', about: 'この拡張機能について',
     aboutHelp: '作者: Yataktyni (GPL-3.0)。Steam、Kuli、LBK Launcher とは関係ありません。',
     extensionSource: '拡張機能ソース ↗', deckySource: 'Steam Deck 版 ↗',
-    trophyHelp: '無料のプロモコードでこのブラウザプロファイルの追加トロフィー言語を解除できます。',
-    promoContact: 'X でプロモコードをリクエスト',
   },
   ko: {
     heroTitle: 'Steam Localization Badge', heroIntro: 'Steam 상점 및 Steam 커뮤니티용 현지화 배지.',
@@ -518,8 +486,6 @@ const copyByLang = {
     cryptoSupport: '암호화폐로 후원 ↗', about: '정보',
     aboutHelp: '작성자: Yataktyni (GPL-3.0). Steam, Kuli 또는 LBK Launcher와 무관합니다.',
     extensionSource: '확장 프로그램 소스 ↗', deckySource: 'Steam Deck 버전 ↗',
-    trophyHelp: '무료 프로모션 코드로 이 브라우저 프로필의 추가 트로피 언어를 잠금 해제할 수 있습니다.',
-    promoContact: 'X에서 프로모션 코드 요청',
   },
   'zh-CN': {
     heroTitle: 'Steam Localization Badge', heroIntro: '适用于 Steam 商店和 Steam 社区的本地化徽章。',
@@ -550,8 +516,6 @@ const copyByLang = {
     cryptoSupport: '使用加密货币支持 ↗', about: '关于',
     aboutHelp: '作者：Yataktyni (GPL-3.0)。与 Steam、Kuli 或 LBK Launcher 无关。',
     extensionSource: '扩展源码 ↗', deckySource: 'Steam Deck 版本 ↗',
-    trophyHelp: '免费兑换码可为此浏览器配置解锁额外的奖杯语言。',
-    promoContact: '在 X 上申请兑换码',
   },
   'zh-TW': {
     heroTitle: 'Steam Localization Badge', heroIntro: '適用於 Steam 商店與 Steam 社群的在地化徽章。',
@@ -582,8 +546,6 @@ const copyByLang = {
     cryptoSupport: '以加密貨幣贊助 ↗', about: '關於',
     aboutHelp: '作者：Yataktyni (GPL-3.0)。與 Steam、Kuli 或 LBK Launcher 無關。',
     extensionSource: '擴充原始碼 ↗', deckySource: 'Steam Deck 版本 ↗',
-    trophyHelp: '免費兌換碼可為此瀏覽器設定檔解鎖額外的獎盃語言。',
-    promoContact: '在 X 上索取兌換碼',
   },
   nl: {
     heroTitle: 'Steam Localization Badge', heroIntro: 'Lokalisatiebadges voor Steam Store en Steam Community.',
@@ -614,8 +576,6 @@ const copyByLang = {
     cryptoSupport: 'Steunen met crypto ↗', about: 'Over',
     aboutHelp: 'Auteur: Yataktyni (GPL-3.0). Niet gelieerd aan Steam, Kuli of LBK Launcher.',
     extensionSource: 'Broncode extensie ↗', deckySource: 'Steam Deck-versie ↗',
-    trophyHelp: 'Een gratis promocode ontgrendelt een extra trofeetaal voor dit browserprofiel.',
-    promoContact: 'Promocode aanvragen op X',
   },
   sv: {
     heroTitle: 'Steam Localization Badge', heroIntro: 'Lokaliseringsmärken för Steam Store och Steam Community.',
@@ -646,8 +606,6 @@ const copyByLang = {
     cryptoSupport: 'Stöd med kryptovaluta ↗', about: 'Om',
     aboutHelp: 'Upphovsperson: Yataktyni (GPL-3.0). Ej kopplat till Steam, Kuli eller LBK Launcher.',
     extensionSource: 'Tilläggets källkod ↗', deckySource: 'Steam Deck-version ↗',
-    trophyHelp: 'En gratis kampanjkod låser upp ett extra troféspråk för denna webbläsarprofil.',
-    promoContact: 'Be om kampanjkod på X',
   },
   da: {
     heroTitle: 'Steam Localization Badge', heroIntro: 'Lokaliseringsmærker til Steam Store og Steam Community.',
@@ -678,8 +636,6 @@ const copyByLang = {
     cryptoSupport: 'Støt med kryptovaluta ↗', about: 'Om',
     aboutHelp: 'Forfatter: Yataktyni (GPL-3.0). Ikke tilknyttet Steam, Kuli eller LBK Launcher.',
     extensionSource: 'Udvidelsens kildekode ↗', deckySource: 'Steam Deck-version ↗',
-    trophyHelp: 'En gratis kampagnekode låser op for et ekstra trofæsprog i denne browserprofil.',
-    promoContact: 'Anmod om kampagnekode på X',
   },
   fi: {
     heroTitle: 'Steam Localization Badge', heroIntro: 'Lokalisointimerkit Steam-kauppaan ja Steam-yhteisöön.',
@@ -710,8 +666,6 @@ const copyByLang = {
     cryptoSupport: 'Tue kryptovaluutalla ↗', about: 'Tietoja',
     aboutHelp: 'Tekijä: Yataktyni (GPL-3.0). Ei sidoksissa Steamiin, Kuliin tai LBK Launcheriin.',
     extensionSource: 'Laajennuksen lähdekoodi ↗', deckySource: 'Steam Deck -versio ↗',
-    trophyHelp: 'Ilmainen kampanjakoodi avaa ylimääräisen palkintokielen tähän selainprofiiliin.',
-    promoContact: 'Pyydä kampanjakoodia X:ssä',
   },
   no: {
     heroTitle: 'Steam Localization Badge', heroIntro: 'Lokaliseringsmerker for Steam Store og Steam Community.',
@@ -742,8 +696,6 @@ const copyByLang = {
     cryptoSupport: 'Støtt med kryptovaluta ↗', about: 'Om',
     aboutHelp: 'Forfatter: Yataktyni (GPL-3.0). Ikke tilknyttet Steam, Kuli eller LBK Launcher.',
     extensionSource: 'Kildekode for utvidelse ↗', deckySource: 'Steam Deck-versjon ↗',
-    trophyHelp: 'En gratis kampanjekode låser opp et ekstra troféspråk for denne nettleserprofilen.',
-    promoContact: 'Be om kampanjekode på X',
   },
   hu: {
     heroTitle: 'Steam Localization Badge', heroIntro: 'Honosítási jelvények a Steam Áruházhoz és a Steam Közösséghez.',
@@ -774,8 +726,6 @@ const copyByLang = {
     cryptoSupport: 'Támogatás kriptovalutával ↗', about: 'Névjegy',
     aboutHelp: 'Szerző: Yataktyni (GPL-3.0). Nem áll kapcsolatban a Steammel, a Kulival vagy az LBK Launcherrel.',
     extensionSource: 'Bővítmény forráskódja ↗', deckySource: 'Steam Deck verzió ↗',
-    trophyHelp: 'Ingyenes promóciós kód felold egy további trófeanyelvet ehhez a böngészőprofilhoz.',
-    promoContact: 'Promóciós kód kérése X-en',
   },
   ro: {
     heroTitle: 'Steam Localization Badge', heroIntro: 'Insigne de localizare pentru Steam Store și Steam Community.',
@@ -806,8 +756,6 @@ const copyByLang = {
     cryptoSupport: 'Susține cu criptomonede ↗', about: 'Despre',
     aboutHelp: 'Autor: Yataktyni (GPL-3.0). Neafiliat cu Steam, Kuli sau LBK Launcher.',
     extensionSource: 'Cod sursă extensie ↗', deckySource: 'Versiune Steam Deck ↗',
-    trophyHelp: 'Un cod promoțional gratuit deblochează o limbă trofeu suplimentară pentru acest profil.',
-    promoContact: 'Solicită cod promoțional pe X',
   },
   bg: {
     heroTitle: 'Steam Localization Badge', heroIntro: 'Значки за локализация за Steam Store и Steam Community.',
@@ -838,8 +786,6 @@ const copyByLang = {
     cryptoSupport: 'Подкрепете с криптовалута ↗', about: 'За проекта',
     aboutHelp: 'Автор: Yataktyni (GPL-3.0). Не е свързано със Steam, Kuli или LBK Launcher.',
     extensionSource: 'Код на разширението ↗', deckySource: 'Версия за Steam Deck ↗',
-    trophyHelp: 'Безплатен промо код отключва допълнителен трофеен език за този профил.',
-    promoContact: 'Поискайте промо код в X',
   },
   el: {
     heroTitle: 'Steam Localization Badge', heroIntro: 'Σήματα τοπικοποίησης για το Steam Store και το Steam Community.',
@@ -870,8 +816,6 @@ const copyByLang = {
     cryptoSupport: 'Υποστήριξη με κρυπτονομίσματα ↗', about: 'Σχετικά',
     aboutHelp: 'Δημιουργός: Yataktyni (GPL-3.0). Δεν συνδέεται με Steam, Kuli ή LBK Launcher.',
     extensionSource: 'Πηγαίος κώδικας ↗', deckySource: 'Έκδοση Steam Deck ↗',
-    trophyHelp: 'Ένας δωρεάν κωδικός προσφοράς ξεκλειδώνει μια επιπλέον γλώσσα τροπαίου για αυτό το προφίλ.',
-    promoContact: 'Ζητήστε κωδικό προσφοράς στο X',
   },
   ar: {
     heroTitle: 'Steam Localization Badge', heroIntro: 'شارات التعريب والترجمة لمتجر ومجتمع Steam.',
@@ -902,8 +846,6 @@ const copyByLang = {
     cryptoSupport: 'الدعم بالعملات الرقمية ↗', about: 'حول',
     aboutHelp: 'المؤلف: Yataktyni (GPL-3.0). غير تابع لـ Steam أو Kuli أو LBK Launcher.',
     extensionSource: 'كود الإضافة ↗', deckySource: 'إصدار Steam Deck ↗',
-    trophyHelp: 'يفتح رمز الترويج المجاني لغة كأس إضافية لملف المتصفح هذا.',
-    promoContact: 'اطلب رمز الترويج على X',
   },
   th: {
     heroTitle: 'Steam Localization Badge', heroIntro: 'ป้ายแสดงภาษาสำหรับร้านค้า Steam และชุมชน Steam',
@@ -934,8 +876,6 @@ const copyByLang = {
     cryptoSupport: 'สนับสนุนด้วยคริปโต ↗', about: 'เกี่ยวกับ',
     aboutHelp: 'ผู้พัฒนา: Yataktyni (GPL-3.0) ไม่มีส่วนเกี่ยวข้องกับ Steam, Kuli หรือ LBK Launcher',
     extensionSource: 'ซอร์สโค้ดส่วนขยาย ↗', deckySource: 'เวอร์ชัน Steam Deck ↗',
-    trophyHelp: 'โค้ดโปรโมชันฟรีจะปลดล็อกภาษาถ้วยรางวัลเพิ่มเติมสำหรับโปรไฟล์เบราว์เซอร์นี้',
-    promoContact: 'ขอโค้ดโปรโมชันบน X',
   },
   vi: {
     heroTitle: 'Steam Localization Badge', heroIntro: 'Huy hiệu ngôn ngữ cho Steam Store và Steam Community.',
@@ -966,8 +906,6 @@ const copyByLang = {
     cryptoSupport: 'Ủng hộ bằng tiền mã hóa ↗', about: 'Giới thiệu',
     aboutHelp: 'Tác giả: Yataktyni (GPL-3.0). Không liên kết với Steam, Kuli hoặc LBK Launcher.',
     extensionSource: 'Mã nguồn tiện ích ↗', deckySource: 'Phiên bản Steam Deck ↗',
-    trophyHelp: 'Mã khuyến mãi miễn phí mở khóa thêm ngôn ngữ danh hiệu cho hồ sơ trình duyệt này.',
-    promoContact: 'Yêu cầu mã trên X',
   },
   id: {
     heroTitle: 'Steam Localization Badge', heroIntro: 'Lencana lokalisasi untuk Steam Store dan Steam Community.',
@@ -998,41 +936,39 @@ const copyByLang = {
     cryptoSupport: 'Dukung dengan kripto ↗', about: 'Tentang',
     aboutHelp: 'Penulis: Yataktyni (GPL-3.0). Tidak berafiliasi dengan Steam, Kuli, atau LBK Launcher.',
     extensionSource: 'Kode sumber ekstensi ↗', deckySource: 'Versi Steam Deck ↗',
-    trophyHelp: 'Kode promo gratis membuka bahasa piala tambahan untuk profil peramban ini.',
-    promoContact: 'Minta kode promo di X',
   },
 };
 const messages = {
-  uk: { checking: 'Перевіряємо...', invalid: 'Невірний формат промокоду.', success: 'Трофейну мову розблоковано.', failure: 'Не вдалося перевірити промокод. Спробуйте ще раз.', saved: 'Збережено. Оновіть сторінку Steam, щоб застосувати зміни.', saveError: 'Не вдалося зберегти налаштування.', loadError: 'Не вдалося завантажити налаштування.', copied: ' Скопійовано.', manual: ' Скопіюйте вручну:', bridgeChecking: 'Перевіряємо локальний міст...', bridgeMissing: 'Міст не підключений.', bridgeNoApp: 'Міст підключений. Протокол LBK не зареєстрований: перевірте встановлення лаунчера.', bridgeOk: 'Міст і локальний каталог LBK доступні.', bridgeUnknown: 'Міст підключений, але стан лаунчера визначити не вдалося.', bridgeNoCatalog: 'Міст підключений, але каталог LBK недоступний.' },
-  en: { checking: 'Checking...', invalid: 'Invalid promo code format.', success: 'Trophy language unlocked.', failure: 'Could not verify the promo code. Try again.', saved: 'Saved. Refresh the Steam page to apply changes.', saveError: 'Could not save settings.', loadError: 'Could not load settings.', copied: ' Copied.', manual: ' Copy manually:', bridgeChecking: 'Checking the local bridge...', bridgeMissing: 'Bridge is not connected.', bridgeNoApp: 'Bridge connected. The LBK protocol is not registered; check the launcher installation.', bridgeOk: 'Bridge and local LBK catalog are available.', bridgeUnknown: 'Bridge connected, but launcher status is unknown.', bridgeNoCatalog: 'Bridge connected, but the LBK catalog is unavailable.' },
-  ru: { checking: 'Проверяем...', invalid: 'Неверный формат промокода.', success: 'Трофейный язык разблокирован.', failure: 'Не удалось проверить промокод. Попробуйте еще раз.', saved: 'Сохранено. Обновите страницу Steam, чтобы применить изменения.', saveError: 'Не удалось сохранить настройки.', loadError: 'Не удалось загрузить настройки.', copied: ' Скопировано.', manual: ' Скопируйте вручную:', bridgeChecking: 'Проверяем локальный мост...', bridgeMissing: 'Мост не подключен.', bridgeNoApp: 'Мост подключен. Протокол LBK не зарегистрирован: проверьте установку лаунчера.', bridgeOk: 'Мост и локальный каталог LBK доступны.', bridgeUnknown: 'Мост подключен, но состояние лаунчера определить не удалось.', bridgeNoCatalog: 'Мост подключен, но каталог LBK недоступен.' },
-  pl: { checking: 'Sprawdzanie...', invalid: 'Nieprawidłowy format kodu promocyjnego.', success: 'Odblokowano język trofealny.', failure: 'Nie udało się zweryfikować kodu promocyjnego. Spróbuj ponownie.', saved: 'Zapisano. Odśwież stronę Steam, aby zastosować zmiany.', saveError: 'Nie udało się zapisać ustawień.', loadError: 'Nie udało się wczytać ustawień.', copied: ' Skopiowano.', manual: ' Skopiuj ręcznie:', bridgeChecking: 'Sprawdzanie mostka...', bridgeMissing: 'Mostek nie jest połączony.', bridgeNoApp: 'Mostek połączony. Brak protokołu LBK.', bridgeOk: 'Mostek i lokalny katalog LBK są dostępne.', bridgeUnknown: 'Mostek połączony, status nieznany.', bridgeNoCatalog: 'Mostek połączony, katalog LBK niedostępny.' },
-  cs: { checking: 'Kontrola...', invalid: 'Neplatný formát promo kódu.', success: 'Trofejní jazyk odemčen.', failure: 'Promo kód se nepodařilo ověřit. Zkuste to znovu.', saved: 'Uloženo. Obnovte stránku Steam pro použití změn.', saveError: 'Nastavení se nepodařilo uložit.', loadError: 'Nastavení se nepodařilo načíst.', copied: ' Zkopírováno.', manual: ' Zkopírujte ručně:', bridgeChecking: 'Kontrola můstku...', bridgeMissing: 'Můstek není připojen.', bridgeNoApp: 'Můstek připojen. Protokol LBK není registrován.', bridgeOk: 'Můstek a katalog LBK jsou dostupné.', bridgeUnknown: 'Můstek připojen, stav neznámý.', bridgeNoCatalog: 'Můstek připojen, katalog LBK nedostupný.' },
-  tr: { checking: 'Kontrol ediliyor...', invalid: 'Geçersiz promosyon kodu biçimi.', success: 'Kupa dili açıldı.', failure: 'Promosyon kodu doğrulanamadı. Tekrar deneyin.', saved: 'Kaydedildi. Değişiklikler için Steam sayfasını yenileyin.', saveError: 'Ayarlar kaydedilemedi.', loadError: 'Ayarlar yüklenemedi.', copied: ' Kopyalandı.', manual: ' Elle kopyalayın:', bridgeChecking: 'Köprü kontrol ediliyor...', bridgeMissing: 'Köprü bağlı değil.', bridgeNoApp: 'Köprü bağlı. LBK protokolü kayıtlı değil.', bridgeOk: 'Köprü ve yerel LBK kataloğu hazır.', bridgeUnknown: 'Köprü bağlı, durum bilinmiyor.', bridgeNoCatalog: 'Köprü bağlı, LBK kataloğu kullanılamıyor.' },
-  'pt-BR': { checking: 'Verificando...', invalid: 'Formato de código inválido.', success: 'Idioma de troféu desbloqueado.', failure: 'Não foi possível verificar o código. Tente novamente.', saved: 'Salvo. Atualize a página do Steam para aplicar.', saveError: 'Não foi possível salvar.', loadError: 'Não foi possível carregar.', copied: ' Copiado.', manual: ' Copie manualmente:', bridgeChecking: 'Verificando ponte...', bridgeMissing: 'Ponte desconectada.', bridgeNoApp: 'Ponte conectada. Protocolo LBK ausente.', bridgeOk: 'Ponte e catálogo LBK disponíveis.', bridgeUnknown: 'Ponte conectada, estado desconhecido.', bridgeNoCatalog: 'Ponte conectada, catálogo LBK indisponível.' },
-  pt: { checking: 'A verificar...', invalid: 'Formato de código inválido.', success: 'Idioma de troféu desbloqueado.', failure: 'Não foi possível verificar o código. Tente novamente.', saved: 'Guardado. Atualize a página Steam para aplicar.', saveError: 'Não foi possível guardar.', loadError: 'Não foi possível carregar.', copied: ' Copiado.', manual: ' Copie manualmente:', bridgeChecking: 'A verificar ponte...', bridgeMissing: 'Ponte desligada.', bridgeNoApp: 'Ponte ligada. Protocolo LBK em falta.', bridgeOk: 'Ponte e catálogo LBK disponíveis.', bridgeUnknown: 'Ponte ligada, estado desconhecido.', bridgeNoCatalog: 'Ponte ligada, catálogo LBK indisponível.' },
-  es: { checking: 'Comprobando...', invalid: 'Formato de código no válido.', success: 'Idioma de trofeo desbloqueado.', failure: 'No se pudo verificar el código. Inténtalo de nuevo.', saved: 'Guardado. Actualiza la página de Steam para aplicar.', saveError: 'No se pudo guardar.', loadError: 'No se pudo cargar.', copied: ' Copiado.', manual: ' Copia manualmente:', bridgeChecking: 'Comprobando puente...', bridgeMissing: 'Puente desconectado.', bridgeNoApp: 'Puente conectado. Falta el protocolo LBK.', bridgeOk: 'Puente y catálogo LBK disponibles.', bridgeUnknown: 'Puente conectado, estado desconocido.', bridgeNoCatalog: 'Puente conectado, catálogo LBK no disponible.' },
-  'es-419': { checking: 'Comprobando...', invalid: 'Formato de código inválido.', success: 'Idioma de trofeo desbloqueado.', failure: 'No se pudo verificar el código. Intenta de nuevo.', saved: 'Guardado. Recarga la página de Steam para aplicar.', saveError: 'No se pudo guardar.', loadError: 'No se pudo cargar.', copied: ' Copiado.', manual: ' Copia manualmente:', bridgeChecking: 'Comprobando puente...', bridgeMissing: 'Puente no conectado.', bridgeNoApp: 'Puente conectado. Falta el protocolo LBK.', bridgeOk: 'Puente y catálogo LBK disponibles.', bridgeUnknown: 'Puente conectado, estado desconocido.', bridgeNoCatalog: 'Puente conectado, catálogo LBK no disponible.' },
-  de: { checking: 'Wird geprüft...', invalid: 'Ungültiges Code-Format.', success: 'Trophäensprache freigeschaltet.', failure: 'Code konnte nicht geprüft werden. Erneut versuchen.', saved: 'Gespeichert. Steam-Seite zum Übernehmen neu laden.', saveError: 'Speichern fehlgeschlagen.', loadError: 'Laden fehlgeschlagen.', copied: ' Kopiert.', manual: ' Manuell kopieren:', bridgeChecking: 'Brücke wird geprüft...', bridgeMissing: 'Brücke nicht verbunden.', bridgeNoApp: 'Brücke verbunden. LBK-Protokoll fehlt.', bridgeOk: 'Brücke und LBK-Katalog verfügbar.', bridgeUnknown: 'Brücke verbunden, Status unbekannt.', bridgeNoCatalog: 'Brücke verbunden, LBK-Katalog nicht verfügbar.' },
-  fr: { checking: 'Vérification...', invalid: 'Format de code invalide.', success: 'Langue trophée débloquée.', failure: 'Impossible de vérifier le code. Réessayez.', saved: 'Enregistré. Actualisez la page Steam pour appliquer.', saveError: 'Impossible d\'enregistrer.', loadError: 'Impossible de charger.', copied: ' Copié.', manual: ' Copier manuellement :', bridgeChecking: 'Vérification du pont...', bridgeMissing: 'Pont non connecté.', bridgeNoApp: 'Pont connecté. Protocole LBK absent.', bridgeOk: 'Pont et catalogue LBK disponibles.', bridgeUnknown: 'Pont connecté, statut inconnu.', bridgeNoCatalog: 'Pont connecté, catalogue LBK indisponible.' },
-  it: { checking: 'Verifica...', invalid: 'Formato codice non valido.', success: 'Lingua trofeo sbloccata.', failure: 'Impossibile verificare il codice. Riprova.', saved: 'Salvato. Ricarica la pagina Steam per applicare.', saveError: 'Impossibile salvare.', loadError: 'Impossibile caricare.', copied: ' Copiato.', manual: ' Copia manualmente:', bridgeChecking: 'Verifica ponte...', bridgeMissing: 'Ponte non connesso.', bridgeNoApp: 'Ponte connesso. Protocollo LBK assente.', bridgeOk: 'Ponte e catalogo LBK disponibili.', bridgeUnknown: 'Ponte connesso, stato sconosciuto.', bridgeNoCatalog: 'Ponte connesso, catalogo LBK non disponibile.' },
-  ja: { checking: '確認中...', invalid: 'コードの形式が無効です。', success: 'トロフィー言語を解除しました。', failure: 'コードを確認できませんでした。再試行してください。', saved: '保存しました。反映するには Steam ページを更新してください。', saveError: '保存できませんでした。', loadError: '読み込めませんでした。', copied: ' コピーしました。', manual: ' 手動でコピー:', bridgeChecking: 'ブリッジを確認中...', bridgeMissing: 'ブリッジ未接続。', bridgeNoApp: 'ブリッジ接続済み。LBK プロトコル未登録。', bridgeOk: 'ブリッジと LBK カタログが利用可能です。', bridgeUnknown: 'ブリッジ接続済み（状態不明）。', bridgeNoCatalog: 'ブリッジ接続済み（LBK カタログ利用不可）。' },
-  ko: { checking: '확인 중...', invalid: '잘못된 프로모션 코드 형식입니다.', success: '트로피 언어가 잠금 해제되었습니다.', failure: '코드를 확인하지 못했습니다. 다시 시도하세요.', saved: '저장되었습니다. 적용하려면 Steam 페이지를 새로 고치세요.', saveError: '설정을 저장하지 못했습니다.', loadError: '설정을 불러오지 못했습니다.', copied: ' 복사되었습니다.', manual: ' 수동 복사:', bridgeChecking: '브리지 확인 중...', bridgeMissing: '브리지가 연결되지 않았습니다.', bridgeNoApp: '브리지 연결됨. LBK 프로토콜이 등록되지 않음.', bridgeOk: '브리지 및 로컬 LBK 카탈로그 사용 가능.', bridgeUnknown: '브리지 연결됨, 상태 알 수 없음.', bridgeNoCatalog: '브리지 연결됨, LBK 카탈로그 없음.' },
-  'zh-CN': { checking: '验证中...', invalid: '兑换码格式无效。', success: '已解锁奖杯语言。', failure: '无法验证兑换码，请重试。', saved: '已保存。请刷新 Steam 页面以应用更改。', saveError: '无法保存设置。', loadError: '无法加载设置。', copied: ' 已复制。', manual: ' 请手动复制:', bridgeChecking: '正在检查桥接...', bridgeMissing: '桥接未连接。', bridgeNoApp: '桥接已连接，但未注册 LBK 协议。', bridgeOk: '桥接与本地 LBK 目录可用。', bridgeUnknown: '桥接已连接，状态未知。', bridgeNoCatalog: '桥接已连接，但 LBK 目录不可用。' },
-  'zh-TW': { checking: '驗證中...', invalid: '兌換碼格式無效。', success: '已解鎖獎盃語言。', failure: '無法驗證兌換碼，請重試。', saved: '已儲存。請重新整理 Steam 頁面以套用變更。', saveError: '無法儲存設定。', loadError: '無法載入設定。', copied: ' 已複製。', manual: ' 請手動複製:', bridgeChecking: '正在檢查橋接...', bridgeMissing: '橋接未連線。', bridgeNoApp: '橋接已連線，但未註冊 LBK 協定。', bridgeOk: '橋接與本機 LBK 目錄可用。', bridgeUnknown: '橋接已連線，狀態未知。', bridgeNoCatalog: '橋接已連線，但 LBK 目錄無法使用。' },
-  nl: { checking: 'Controleren...', invalid: 'Ongeldige promocode.', success: 'Trofeetaal ontgrendeld.', failure: 'Kan promocode niet verifiëren. Probeer opnieuw.', saved: 'Opgeslagen. Vernieuw de Steam-pagina om toe te passen.', saveError: 'Opslaan mislukt.', loadError: 'Laden mislukt.', copied: ' Gekopieerd.', manual: ' Handmatig kopiëren:', bridgeChecking: 'Bridge controleren...', bridgeMissing: 'Bridge niet verbonden.', bridgeNoApp: 'Bridge verbonden. LBK-protocol ontbreekt.', bridgeOk: 'Bridge en LBK-catalogus beschikbaar.', bridgeUnknown: 'Bridge verbonden, status onbekend.', bridgeNoCatalog: 'Bridge verbonden, LBK-catalogus niet beschikbaar.' },
-  sv: { checking: 'Kontrollerar...', invalid: 'Ogiltigt kodformat.', success: 'Troféspråk upplåst.', failure: 'Kunde inte verifiera koden. Försök igen.', saved: 'Sparat. Ladda om Steam-sidan för att tillämpa.', saveError: 'Kunde inte spara.', loadError: 'Kunde inte läsa in.', copied: ' Kopierat.', manual: ' Kopiera manuellt:', bridgeChecking: 'Kontrollerar brygga...', bridgeMissing: 'Brygga inte ansluten.', bridgeNoApp: 'Brygga ansluten. LBK-protokoll saknas.', bridgeOk: 'Brygga och LBK-katalog tillgängliga.', bridgeUnknown: 'Brygga ansluten, okänd status.', bridgeNoCatalog: 'Brygga ansluten, LBK-katalog ej tillgänglig.' },
-  da: { checking: 'Kontrollerer...', invalid: 'Ugyldigt kodeformat.', success: 'Trofæsprog låst op.', failure: 'Kunne ikke bekræfte koden. Prøv igen.', saved: 'Gemt. Genindlæs Steam-siden for at anvende.', saveError: 'Kunne ikke gemme.', loadError: 'Kunne ikke indlæse.', copied: ' Kopieret.', manual: ' Kopier manuelt:', bridgeChecking: 'Tjekker bro...', bridgeMissing: 'Bro ikke forbundet.', bridgeNoApp: 'Bro forbundet. LBK-protokol mangler.', bridgeOk: 'Bro og LBK-katalog tilgængelige.', bridgeUnknown: 'Bro forbundet, ukendt status.', bridgeNoCatalog: 'Bro forbundet, LBK-katalog ikke tilgængeligt.' },
-  fi: { checking: 'Tarkistetaan...', invalid: 'Virheellinen koodimuoto.', success: 'Palkintokieli avattu.', failure: 'Koodia ei voitu tarkistaa. Yritä uudelleen.', saved: 'Tallennettu. Päivitä Steam-sivu ottaaksesi käyttöön.', saveError: 'Tallennus epäonnistui.', loadError: 'Lataus epäonnistui.', copied: ' Kopioitu.', manual: ' Kopioi käsin:', bridgeChecking: 'Tarkistetaan siltaa...', bridgeMissing: 'Siltaa ei ole yhdistetty.', bridgeNoApp: 'Silta yhdistetty. LBK-protokolla puuttuu.', bridgeOk: 'Silta ja LBK-luettelo käytettävissä.', bridgeUnknown: 'Silta yhdistetty, tila tuntematon.', bridgeNoCatalog: 'Silta yhdistetty, LBK-luettelo ei saatavilla.' },
-  no: { checking: 'Sjekker...', invalid: 'Ugyldig kodeformat.', success: 'Troféspråk låst opp.', failure: 'Kunne ikke bekrefte koden. Prøv igjen.', saved: 'Lagret. Last inn Steam-siden på nytt for å bruke.', saveError: 'Kunne ikke lagre.', loadError: 'Kunne ikke laste inn.', copied: ' Kopiert.', manual: ' Kopier manuelt:', bridgeChecking: 'Sjekker bro...', bridgeMissing: 'Bro ikke tilkoblet.', bridgeNoApp: 'Bro tilkoblet. LBK-protokoll mangler.', bridgeOk: 'Bro og LBK-katalog tilgjengelig.', bridgeUnknown: 'Bro tilkoblet, ukjent status.', bridgeNoCatalog: 'Bro tilkoblet, LBK-katalog utilgjengelig.' },
-  hu: { checking: 'Ellenőrzés...', invalid: 'Érvénytelen kódformátum.', success: 'Trófeanyelv feloldva.', failure: 'Nem sikerült ellenőrizni a kódot. Próbáld újra.', saved: 'Mentve. Frissítsd a Steam oldalt az alkalmazáshoz.', saveError: 'Mentés sikertelen.', loadError: 'Betöltés sikertelen.', copied: ' Másolva.', manual: ' Másold kézzel:', bridgeChecking: 'Híd ellenőrzése...', bridgeMissing: 'Híd nincs csatlakoztatva.', bridgeNoApp: 'Híd csatlakoztatva. LBK protokoll hiányzik.', bridgeOk: 'Híd és LBK katalógus elérhető.', bridgeUnknown: 'Híd csatlakoztatva, állapot ismeretlen.', bridgeNoCatalog: 'Híd csatlakoztatva, LBK katalógus nem elérhető.' },
-  ro: { checking: 'Se verifică...', invalid: 'Format cod invalid.', success: 'Limba trofeu deblocată.', failure: 'Codul nu a putut fi verificat. Încearcă din nou.', saved: 'Salvat. Reîncarcă pagina Steam pentru aplicare.', saveError: 'Nu s-a putut salva.', loadError: 'Nu s-a putut încărca.', copied: ' Copiat.', manual: ' Copiază manual:', bridgeChecking: 'Se verifică puntea...', bridgeMissing: 'Puntea nu este conectată.', bridgeNoApp: 'Punte conectată. Lipsește protocolul LBK.', bridgeOk: 'Puntea și catalogul LBK sunt disponibile.', bridgeUnknown: 'Punte conectată, stare necunoscută.', bridgeNoCatalog: 'Punte conectată, catalog LBK indisponibil.' },
-  bg: { checking: 'Проверка...', invalid: 'Невалиден формат на кода.', success: 'Трофейният език е отключен.', failure: 'Кодът не можа да бъде проверен. Опитайте отново.', saved: 'Запазено. Презаредете страницата в Steam.', saveError: 'Неуспешен запис.', loadError: 'Неуспешно зареждане.', copied: ' Копирано.', manual: ' Копирайте ръчно:', bridgeChecking: 'Проверка на моста...', bridgeMissing: 'Мостът не е свързан.', bridgeNoApp: 'Мостът е свързан. Липсва LBK протокол.', bridgeOk: 'Мостът и LBK каталогът са налични.', bridgeUnknown: 'Мостът е свързан, статусът е неизвестен.', bridgeNoCatalog: 'Мостът е свързан, LBK каталогът не е наличен.' },
-  el: { checking: 'Έλεγχος...', invalid: 'Μη έγκυρη μορφή κωδικού.', success: 'Η γλώσσα τροπαίου ξεκλειδώθηκε.', failure: 'Αδυναμία επαλήθευσης κωδικού. Δοκιμάστε ξανά.', saved: 'Αποθηκεύτηκε. Ανανεώστε τη σελίδα Steam.', saveError: 'Αποτυχία αποθήκευσης.', loadError: 'Αποτυχία φόρτωσης.', copied: ' Αντιγράφηκε.', manual: ' Αντιγράψτε χειροκίνητα:', bridgeChecking: 'Έλεγχος γέφυρας...', bridgeMissing: 'Η γέφυρα δεν είναι συνδεδεμένη.', bridgeNoApp: 'Γέφυρα συνδεδεμένη. Λείπει το πρωτόκολλο LBK.', bridgeOk: 'Γέφυρα και κατάλογος LBK διαθέσιμα.', bridgeUnknown: 'Γέφυρα συνδεδεμένη, άγνωστη κατάσταση.', bridgeNoCatalog: 'Γέφυρα συνδεδεμένη, κατάλογος LBK μη διαθέσιμος.' },
-  ar: { checking: 'جارٍ التحقق...', invalid: 'تنسيق الرمز غير صالح.', success: 'تم فتح لغة الكأس.', failure: 'تعذّر التحقق من الرمز. حاول مرة أخرى.', saved: 'تم الحفظ. حدّث صفحة Steam لتطبيق التغييرات.', saveError: 'تعذّر الحفظ.', loadError: 'تعذّر التحميل.', copied: ' تم النسخ.', manual: ' انسخ يدوياً:', bridgeChecking: 'جارٍ فحص الجسر...', bridgeMissing: 'الجسر غير متصل.', bridgeNoApp: 'الجسر متصل، وبروتوكول LBK غير مسجل.', bridgeOk: 'الجسر وكتالوج LBK متاحان.', bridgeUnknown: 'الجسر متصل والحالة غير معروفة.', bridgeNoCatalog: 'الجسر متصل وكتالوج LBK غير متاح.' },
-  th: { checking: 'กำลังตรวจสอบ...', invalid: 'รูปแบบโค้ดไม่ถูกต้อง', success: 'ปลดล็อกภาษาถ้วยรางวัลแล้ว', failure: 'ไม่สามารถตรวจสอบโค้ดได้ กรุณาลองใหม่', saved: 'บันทึกแล้ว รีเฟรชหน้า Steam เพื่อใช้งาน', saveError: 'ไม่สามารถบันทึกการตั้งค่า', loadError: 'ไม่สามารถโหลดการตั้งค่า', copied: ' คัดลอกแล้ว', manual: ' คัดลอกด้วยตนเอง:', bridgeChecking: 'กำลังตรวจสอบบริดจ์...', bridgeMissing: 'ไม่ได้เชื่อมต่อบริดจ์', bridgeNoApp: 'เชื่อมต่อบริดจ์แล้ว ไม่พบโปรโตคอล LBK', bridgeOk: 'บริดจ์และแคตตาล็อก LBK พร้อมใช้งาน', bridgeUnknown: 'เชื่อมต่อบริดจ์แล้ว ไม่ทราบสถานะ', bridgeNoCatalog: 'เชื่อมต่อบริดจ์แล้ว ไม่พบแคตตาล็อก LBK' },
-  vi: { checking: 'Đang kiểm tra...', invalid: 'Định dạng mã không hợp lệ.', success: 'Đã mở khóa ngôn ngữ danh hiệu.', failure: 'Không thể xác minh mã. Vui lòng thử lại.', saved: 'Đã lưu. Tải lại trang Steam để áp dụng.', saveError: 'Không thể lưu cài đặt.', loadError: 'Không thể tải cài đặt.', copied: ' Đã sao chép.', manual: ' Sao chép thủ công:', bridgeChecking: 'Đang kiểm tra cầu nối...', bridgeMissing: 'Cầu nối chưa kết nối.', bridgeNoApp: 'Đã kết nối cầu nối. Thiếu giao thức LBK.', bridgeOk: 'Cầu nối và danh mục LBK khả dụng.', bridgeUnknown: 'Đã kết nối cầu nối, không rõ trạng thái.', bridgeNoCatalog: 'Đã kết nối cầu nối, danh mục LBK không khả dụng.' },
-  id: { checking: 'Memeriksa...', invalid: 'Format kode tidak valid.', success: 'Bahasa piala terbuka.', failure: 'Gagal memverifikasi kode. Coba lagi.', saved: 'Tersimpan. Segarkan halaman Steam untuk menerapkan.', saveError: 'Gagal menyimpan.', loadError: 'Gagal memuat.', copied: ' Disalin.', manual: ' Salin manual:', bridgeChecking: 'Memeriksa jembatan...', bridgeMissing: 'Jembatan tidak terhubung.', bridgeNoApp: 'Jembatan terhubung. Protokol LBK belum terdaftar.', bridgeOk: 'Jembatan dan katalog LBK tersedia.', bridgeUnknown: 'Jembatan terhubung, status tidak diketahui.', bridgeNoCatalog: 'Jembatan terhubung, katalog LBK tidak tersedia.' },
+  uk: { saved: 'Збережено. Оновіть сторінку Steam, щоб застосувати зміни.', saveError: 'Не вдалося зберегти налаштування.', loadError: 'Не вдалося завантажити налаштування.', copied: ' Скопійовано.', manual: ' Скопіюйте вручну:', bridgeChecking: 'Перевіряємо локальний міст...', bridgeMissing: 'Міст не підключений.', bridgeNoApp: 'Міст підключений. Протокол LBK не зареєстрований: перевірте встановлення лаунчера.', bridgeOk: 'Міст і локальний каталог LBK доступні.', bridgeUnknown: 'Міст підключений, але стан лаунчера визначити не вдалося.', bridgeNoCatalog: 'Міст підключений, але каталог LBK недоступний.' },
+  en: { saved: 'Saved. Refresh the Steam page to apply changes.', saveError: 'Could not save settings.', loadError: 'Could not load settings.', copied: ' Copied.', manual: ' Copy manually:', bridgeChecking: 'Checking the local bridge...', bridgeMissing: 'Bridge is not connected.', bridgeNoApp: 'Bridge connected. The LBK protocol is not registered; check the launcher installation.', bridgeOk: 'Bridge and local LBK catalog are available.', bridgeUnknown: 'Bridge connected, but launcher status is unknown.', bridgeNoCatalog: 'Bridge connected, but the LBK catalog is unavailable.' },
+  ru: { saved: 'Сохранено. Обновите страницу Steam, чтобы применить изменения.', saveError: 'Не удалось сохранить настройки.', loadError: 'Не удалось загрузить настройки.', copied: ' Скопировано.', manual: ' Скопируйте вручную:', bridgeChecking: 'Проверяем локальный мост...', bridgeMissing: 'Мост не подключен.', bridgeNoApp: 'Мост подключен. Протокол LBK не зарегистрирован: проверьте установку лаунчера.', bridgeOk: 'Мост и локальный каталог LBK доступны.', bridgeUnknown: 'Мост подключен, но состояние лаунчера определить не удалось.', bridgeNoCatalog: 'Мост подключен, но каталог LBK недоступен.' },
+  pl: { saved: 'Zapisano. Odśwież stronę Steam, aby zastosować zmiany.', saveError: 'Nie udało się zapisać ustawień.', loadError: 'Nie udało się wczytać ustawień.', copied: ' Skopiowano.', manual: ' Skopiuj ręcznie:', bridgeChecking: 'Sprawdzanie mostka...', bridgeMissing: 'Mostek nie jest połączony.', bridgeNoApp: 'Mostek połączony. Brak protokołu LBK.', bridgeOk: 'Mostek i lokalny katalog LBK są dostępne.', bridgeUnknown: 'Mostek połączony, status nieznany.', bridgeNoCatalog: 'Mostek połączony, katalog LBK niedostępny.' },
+  cs: { saved: 'Uloženo. Obnovte stránku Steam pro použití změn.', saveError: 'Nastavení se nepodařilo uložit.', loadError: 'Nastavení se nepodařilo načíst.', copied: ' Zkopírováno.', manual: ' Zkopírujte ručně:', bridgeChecking: 'Kontrola můstku...', bridgeMissing: 'Můstek není připojen.', bridgeNoApp: 'Můstek připojen. Protokol LBK není registrován.', bridgeOk: 'Můstek a katalog LBK jsou dostupné.', bridgeUnknown: 'Můstek připojen, stav neznámý.', bridgeNoCatalog: 'Můstek připojen, katalog LBK nedostupný.' },
+  tr: { saved: 'Kaydedildi. Değişiklikler için Steam sayfasını yenileyin.', saveError: 'Ayarlar kaydedilemedi.', loadError: 'Ayarlar yüklenemedi.', copied: ' Kopyalandı.', manual: ' Elle kopyalayın:', bridgeChecking: 'Köprü kontrol ediliyor...', bridgeMissing: 'Köprü bağlı değil.', bridgeNoApp: 'Köprü bağlı. LBK protokolü kayıtlı değil.', bridgeOk: 'Köprü ve yerel LBK kataloğu hazır.', bridgeUnknown: 'Köprü bağlı, durum bilinmiyor.', bridgeNoCatalog: 'Köprü bağlı, LBK kataloğu kullanılamıyor.' },
+  'pt-BR': { saved: 'Salvo. Atualize a página do Steam para aplicar.', saveError: 'Não foi possível salvar.', loadError: 'Não foi possível carregar.', copied: ' Copiado.', manual: ' Copie manualmente:', bridgeChecking: 'Verificando ponte...', bridgeMissing: 'Ponte desconectada.', bridgeNoApp: 'Ponte conectada. Protocolo LBK ausente.', bridgeOk: 'Ponte e catálogo LBK disponíveis.', bridgeUnknown: 'Ponte conectada, estado desconhecido.', bridgeNoCatalog: 'Ponte conectada, catálogo LBK indisponível.' },
+  pt: { saved: 'Guardado. Atualize a página Steam para aplicar.', saveError: 'Não foi possível guardar.', loadError: 'Não foi possível carregar.', copied: ' Copiado.', manual: ' Copie manualmente:', bridgeChecking: 'A verificar ponte...', bridgeMissing: 'Ponte desligada.', bridgeNoApp: 'Ponte ligada. Protocolo LBK em falta.', bridgeOk: 'Ponte e catálogo LBK disponíveis.', bridgeUnknown: 'Ponte ligada, estado desconhecido.', bridgeNoCatalog: 'Ponte ligada, catálogo LBK indisponível.' },
+  es: { saved: 'Guardado. Actualiza la página de Steam para aplicar.', saveError: 'No se pudo guardar.', loadError: 'No se pudo cargar.', copied: ' Copiado.', manual: ' Copia manualmente:', bridgeChecking: 'Comprobando puente...', bridgeMissing: 'Puente desconectado.', bridgeNoApp: 'Puente conectado. Falta el protocolo LBK.', bridgeOk: 'Puente y catálogo LBK disponibles.', bridgeUnknown: 'Puente conectado, estado desconocido.', bridgeNoCatalog: 'Puente conectado, catálogo LBK no disponible.' },
+  'es-419': { saved: 'Guardado. Recarga la página de Steam para aplicar.', saveError: 'No se pudo guardar.', loadError: 'No se pudo cargar.', copied: ' Copiado.', manual: ' Copia manualmente:', bridgeChecking: 'Comprobando puente...', bridgeMissing: 'Puente no conectado.', bridgeNoApp: 'Puente conectado. Falta el protocolo LBK.', bridgeOk: 'Puente y catálogo LBK disponibles.', bridgeUnknown: 'Puente conectado, estado desconocido.', bridgeNoCatalog: 'Puente conectado, catálogo LBK no disponible.' },
+  de: { saved: 'Gespeichert. Steam-Seite zum Übernehmen neu laden.', saveError: 'Speichern fehlgeschlagen.', loadError: 'Laden fehlgeschlagen.', copied: ' Kopiert.', manual: ' Manuell kopieren:', bridgeChecking: 'Brücke wird geprüft...', bridgeMissing: 'Brücke nicht verbunden.', bridgeNoApp: 'Brücke verbunden. LBK-Protokoll fehlt.', bridgeOk: 'Brücke und LBK-Katalog verfügbar.', bridgeUnknown: 'Brücke verbunden, Status unbekannt.', bridgeNoCatalog: 'Brücke verbunden, LBK-Katalog nicht verfügbar.' },
+  fr: { saved: 'Enregistré. Actualisez la page Steam pour appliquer.', saveError: 'Impossible d\'enregistrer.', loadError: 'Impossible de charger.', copied: ' Copié.', manual: ' Copier manuellement :', bridgeChecking: 'Vérification du pont...', bridgeMissing: 'Pont non connecté.', bridgeNoApp: 'Pont connecté. Protocole LBK absent.', bridgeOk: 'Pont et catalogue LBK disponibles.', bridgeUnknown: 'Pont connecté, statut inconnu.', bridgeNoCatalog: 'Pont connecté, catalogue LBK indisponible.' },
+  it: { saved: 'Salvato. Ricarica la pagina Steam per applicare.', saveError: 'Impossibile salvare.', loadError: 'Impossibile caricare.', copied: ' Copiato.', manual: ' Copia manualmente:', bridgeChecking: 'Verifica ponte...', bridgeMissing: 'Ponte non connesso.', bridgeNoApp: 'Ponte connesso. Protocollo LBK assente.', bridgeOk: 'Ponte e catalogo LBK disponibili.', bridgeUnknown: 'Ponte connesso, stato sconosciuto.', bridgeNoCatalog: 'Ponte connesso, catalogo LBK non disponibile.' },
+  ja: { saved: '保存しました。反映するには Steam ページを更新してください。', saveError: '保存できませんでした。', loadError: '読み込めませんでした。', copied: ' コピーしました。', manual: ' 手動でコピー:', bridgeChecking: 'ブリッジを確認中...', bridgeMissing: 'ブリッジ未接続。', bridgeNoApp: 'ブリッジ接続済み。LBK プロトコル未登録。', bridgeOk: 'ブリッジと LBK カタログが利用可能です。', bridgeUnknown: 'ブリッジ接続済み（状態不明）。', bridgeNoCatalog: 'ブリッジ接続済み（LBK カタログ利用不可）。' },
+  ko: { saved: '저장되었습니다. 적용하려면 Steam 페이지를 새로 고치세요.', saveError: '설정을 저장하지 못했습니다.', loadError: '설정을 불러오지 못했습니다.', copied: ' 복사되었습니다.', manual: ' 수동 복사:', bridgeChecking: '브리지 확인 중...', bridgeMissing: '브리지가 연결되지 않았습니다.', bridgeNoApp: '브리지 연결됨. LBK 프로토콜이 등록되지 않음.', bridgeOk: '브리지 및 로컬 LBK 카탈로그 사용 가능.', bridgeUnknown: '브리지 연결됨, 상태 알 수 없음.', bridgeNoCatalog: '브리지 연결됨, LBK 카탈로그 없음.' },
+  'zh-CN': { saved: '已保存。请刷新 Steam 页面以应用更改。', saveError: '无法保存设置。', loadError: '无法加载设置。', copied: ' 已复制。', manual: ' 请手动复制:', bridgeChecking: '正在检查桥接...', bridgeMissing: '桥接未连接。', bridgeNoApp: '桥接已连接，但未注册 LBK 协议。', bridgeOk: '桥接与本地 LBK 目录可用。', bridgeUnknown: '桥接已连接，状态未知。', bridgeNoCatalog: '桥接已连接，但 LBK 目录不可用。' },
+  'zh-TW': { saved: '已儲存。請重新整理 Steam 頁面以套用變更。', saveError: '無法儲存設定。', loadError: '無法載入設定。', copied: ' 已複製。', manual: ' 請手動複製:', bridgeChecking: '正在檢查橋接...', bridgeMissing: '橋接未連線。', bridgeNoApp: '橋接已連線，但未註冊 LBK 協定。', bridgeOk: '橋接與本機 LBK 目錄可用。', bridgeUnknown: '橋接已連線，狀態未知。', bridgeNoCatalog: '橋接已連線，但 LBK 目錄無法使用。' },
+  nl: { saved: 'Opgeslagen. Vernieuw de Steam-pagina om toe te passen.', saveError: 'Opslaan mislukt.', loadError: 'Laden mislukt.', copied: ' Gekopieerd.', manual: ' Handmatig kopiëren:', bridgeChecking: 'Bridge controleren...', bridgeMissing: 'Bridge niet verbonden.', bridgeNoApp: 'Bridge verbonden. LBK-protocol ontbreekt.', bridgeOk: 'Bridge en LBK-catalogus beschikbaar.', bridgeUnknown: 'Bridge verbonden, status onbekend.', bridgeNoCatalog: 'Bridge verbonden, LBK-catalogus niet beschikbaar.' },
+  sv: { saved: 'Sparat. Ladda om Steam-sidan för att tillämpa.', saveError: 'Kunde inte spara.', loadError: 'Kunde inte läsa in.', copied: ' Kopierat.', manual: ' Kopiera manuellt:', bridgeChecking: 'Kontrollerar brygga...', bridgeMissing: 'Brygga inte ansluten.', bridgeNoApp: 'Brygga ansluten. LBK-protokoll saknas.', bridgeOk: 'Brygga och LBK-katalog tillgängliga.', bridgeUnknown: 'Brygga ansluten, okänd status.', bridgeNoCatalog: 'Brygga ansluten, LBK-katalog ej tillgänglig.' },
+  da: { saved: 'Gemt. Genindlæs Steam-siden for at anvende.', saveError: 'Kunne ikke gemme.', loadError: 'Kunne ikke indlæse.', copied: ' Kopieret.', manual: ' Kopier manuelt:', bridgeChecking: 'Tjekker bro...', bridgeMissing: 'Bro ikke forbundet.', bridgeNoApp: 'Bro forbundet. LBK-protokol mangler.', bridgeOk: 'Bro og LBK-katalog tilgængelige.', bridgeUnknown: 'Bro forbundet, ukendt status.', bridgeNoCatalog: 'Bro forbundet, LBK-katalog ikke tilgængeligt.' },
+  fi: { saved: 'Tallennettu. Päivitä Steam-sivu ottaaksesi käyttöön.', saveError: 'Tallennus epäonnistui.', loadError: 'Lataus epäonnistui.', copied: ' Kopioitu.', manual: ' Kopioi käsin:', bridgeChecking: 'Tarkistetaan siltaa...', bridgeMissing: 'Siltaa ei ole yhdistetty.', bridgeNoApp: 'Silta yhdistetty. LBK-protokolla puuttuu.', bridgeOk: 'Silta ja LBK-luettelo käytettävissä.', bridgeUnknown: 'Silta yhdistetty, tila tuntematon.', bridgeNoCatalog: 'Silta yhdistetty, LBK-luettelo ei saatavilla.' },
+  no: { saved: 'Lagret. Last inn Steam-siden på nytt for å bruke.', saveError: 'Kunne ikke lagre.', loadError: 'Kunne ikke laste inn.', copied: ' Kopiert.', manual: ' Kopier manuelt:', bridgeChecking: 'Sjekker bro...', bridgeMissing: 'Bro ikke tilkoblet.', bridgeNoApp: 'Bro tilkoblet. LBK-protokoll mangler.', bridgeOk: 'Bro og LBK-katalog tilgjengelig.', bridgeUnknown: 'Bro tilkoblet, ukjent status.', bridgeNoCatalog: 'Bro tilkoblet, LBK-katalog utilgjengelig.' },
+  hu: { saved: 'Mentve. Frissítsd a Steam oldalt az alkalmazáshoz.', saveError: 'Mentés sikertelen.', loadError: 'Betöltés sikertelen.', copied: ' Másolva.', manual: ' Másold kézzel:', bridgeChecking: 'Híd ellenőrzése...', bridgeMissing: 'Híd nincs csatlakoztatva.', bridgeNoApp: 'Híd csatlakoztatva. LBK protokoll hiányzik.', bridgeOk: 'Híd és LBK katalógus elérhető.', bridgeUnknown: 'Híd csatlakoztatva, állapot ismeretlen.', bridgeNoCatalog: 'Híd csatlakoztatva, LBK katalógus nem elérhető.' },
+  ro: { saved: 'Salvat. Reîncarcă pagina Steam pentru aplicare.', saveError: 'Nu s-a putut salva.', loadError: 'Nu s-a putut încărca.', copied: ' Copiat.', manual: ' Copiază manual:', bridgeChecking: 'Se verifică puntea...', bridgeMissing: 'Puntea nu este conectată.', bridgeNoApp: 'Punte conectată. Lipsește protocolul LBK.', bridgeOk: 'Puntea și catalogul LBK sunt disponibile.', bridgeUnknown: 'Punte conectată, stare necunoscută.', bridgeNoCatalog: 'Punte conectată, catalog LBK indisponibil.' },
+  bg: { saved: 'Запазено. Презаредете страницата в Steam.', saveError: 'Неуспешен запис.', loadError: 'Неуспешно зареждане.', copied: ' Копирано.', manual: ' Копирайте ръчно:', bridgeChecking: 'Проверка на моста...', bridgeMissing: 'Мостът не е свързан.', bridgeNoApp: 'Мостът е свързан. Липсва LBK протокол.', bridgeOk: 'Мостът и LBK каталогът са налични.', bridgeUnknown: 'Мостът е свързан, статусът е неизвестен.', bridgeNoCatalog: 'Мостът е свързан, LBK каталогът не е наличен.' },
+  el: { saved: 'Αποθηκεύτηκε. Ανανεώστε τη σελίδα Steam.', saveError: 'Αποτυχία αποθήκευσης.', loadError: 'Αποτυχία φόρτωσης.', copied: ' Αντιγράφηκε.', manual: ' Αντιγράψτε χειροκίνητα:', bridgeChecking: 'Έλεγχος γέφυρας...', bridgeMissing: 'Η γέφυρα δεν είναι συνδεδεμένη.', bridgeNoApp: 'Γέφυρα συνδεδεμένη. Λείπει το πρωτόκολλο LBK.', bridgeOk: 'Γέφυρα και κατάλογος LBK διαθέσιμα.', bridgeUnknown: 'Γέφυρα συνδεδεμένη, άγνωστη κατάσταση.', bridgeNoCatalog: 'Γέφυρα συνδεδεμένη, κατάλογος LBK μη διαθέσιμος.' },
+  ar: { saved: 'تم الحفظ. حدّث صفحة Steam لتطبيق التغييرات.', saveError: 'تعذّر الحفظ.', loadError: 'تعذّر التحميل.', copied: ' تم النسخ.', manual: ' انسخ يدوياً:', bridgeChecking: 'جارٍ فحص الجسر...', bridgeMissing: 'الجسر غير متصل.', bridgeNoApp: 'الجسر متصل، وبروتوكول LBK غير مسجل.', bridgeOk: 'الجسر وكتالوج LBK متاحان.', bridgeUnknown: 'الجسر متصل والحالة غير معروفة.', bridgeNoCatalog: 'الجسر متصل وكتالوج LBK غير متاح.' },
+  th: { saved: 'บันทึกแล้ว รีเฟรชหน้า Steam เพื่อใช้งาน', saveError: 'ไม่สามารถบันทึกการตั้งค่า', loadError: 'ไม่สามารถโหลดการตั้งค่า', copied: ' คัดลอกแล้ว', manual: ' คัดลอกด้วยตนเอง:', bridgeChecking: 'กำลังตรวจสอบบริดจ์...', bridgeMissing: 'ไม่ได้เชื่อมต่อบริดจ์', bridgeNoApp: 'เชื่อมต่อบริดจ์แล้ว ไม่พบโปรโตคอล LBK', bridgeOk: 'บริดจ์และแคตตาล็อก LBK พร้อมใช้งาน', bridgeUnknown: 'เชื่อมต่อบริดจ์แล้ว ไม่ทราบสถานะ', bridgeNoCatalog: 'เชื่อมต่อบริดจ์แล้ว ไม่พบแคตตาล็อก LBK' },
+  vi: { saved: 'Đã lưu. Tải lại trang Steam để áp dụng.', saveError: 'Không thể lưu cài đặt.', loadError: 'Không thể tải cài đặt.', copied: ' Đã sao chép.', manual: ' Sao chép thủ công:', bridgeChecking: 'Đang kiểm tra cầu nối...', bridgeMissing: 'Cầu nối chưa kết nối.', bridgeNoApp: 'Đã kết nối cầu nối. Thiếu giao thức LBK.', bridgeOk: 'Cầu nối và danh mục LBK khả dụng.', bridgeUnknown: 'Đã kết nối cầu nối, không rõ trạng thái.', bridgeNoCatalog: 'Đã kết nối cầu nối, danh mục LBK không khả dụng.' },
+  id: { saved: 'Tersimpan. Segarkan halaman Steam untuk menerapkan.', saveError: 'Gagal menyimpan.', loadError: 'Gagal memuat.', copied: ' Disalin.', manual: ' Salin manual:', bridgeChecking: 'Memeriksa jembatan...', bridgeMissing: 'Jembatan tidak terhubung.', bridgeNoApp: 'Jembatan terhubung. Protokol LBK belum terdaftar.', bridgeOk: 'Jembatan dan katalog LBK tersedia.', bridgeUnknown: 'Jembatan terhubung, status tidak diketahui.', bridgeNoCatalog: 'Jembatan terhubung, katalog LBK tidak tersedia.' },
 };
 let currentLang = 'uk';
 const msg = key => (messages[currentLang] || messages.en)[key];
@@ -1164,7 +1100,7 @@ document.addEventListener?.('keydown', event => {
   if (event.key === 'Escape') setLangPickerOpen(false);
 });
 
-function addLanguages(unlocked) {
+function addLanguages() {
   languageSelect.textContent = '';
   if (langPickerMenu) langPickerMenu.textContent = '';
 
@@ -1191,7 +1127,6 @@ function addLanguages(unlocked) {
   appendMenuOption('auto', cleanAutoLabel(auto.textContent));
 
   for (const [code, language] of Object.entries(SLB_LANGUAGES)) {
-    if (code === 'ru' && !unlocked) continue;
     const option = document.createElement('option');
     option.value = code;
     option.textContent = language.name;
@@ -1222,55 +1157,6 @@ document.getElementById('copySetup').addEventListener('click', async () => {
   catch { output.textContent = `${msg('manual')} ${id}`; }
 });
 
-function withTimeout(promise, delay = 10000) {
-  let timer;
-  return Promise.race([
-    promise,
-    new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('Timed out')), delay); }),
-  ]).finally(() => clearTimeout(timer));
-}
-
-async function redeemTrophy(code, claim) {
-  try {
-    const result = await withTimeout(chrome.runtime.sendMessage({ type: 'redeem-trophy', code, claim }));
-    if (result && typeof result.activated === 'boolean') return result;
-  } catch { /* Some extension hosts do not respond to background messages. */ }
-  const response = await withTimeout(fetch('https://decky-promo.hungryrabbitjam.workers.dev/redeem', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, claim }),
-  }));
-  return { activated: response.ok && (await withTimeout(response.json())).activated === true };
-}
-
-document.getElementById('promoForm').addEventListener('submit', async event => {
-  event.preventDefault();
-  const input = document.getElementById('promoCode');
-  const button = document.getElementById('promoSubmit');
-  const code = input.value.trim();
-  if (!/^[A-Za-z0-9_-]{32}$/.test(code)) { promoStatus.textContent = msg('invalid'); return; }
-  button.disabled = true;
-  promoStatus.textContent = msg('checking');
-  try {
-    let { trophyClaim } = await withTimeout(chrome.storage.local.get({ trophyClaim: '' }));
-    if (!trophyClaim) {
-      trophyClaim = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(24)))).replace(/\+/g, '-').replace(/\//g, '_');
-      await withTimeout(chrome.storage.local.set({ trophyClaim }));
-    }
-    const result = await redeemTrophy(code, trophyClaim);
-    if (!result?.activated) throw new Error('Activation failed');
-    await withTimeout(chrome.storage.local.set({ trophyUnlocked: true }));
-    const selected = languageSelect.value;
-    addLanguages(true);
-    languageSelect.value = selected;
-    syncLangPicker(selected);
-    input.value = '';
-    trophyUnlocked = true;
-    promoLocked.hidden = true;
-    promoActivated.hidden = false;
-    promoStatus.textContent = '';
-  } catch { promoStatus.textContent = msg('failure'); }
-  finally { button.disabled = false; }
-});
-
 (async () => {
   try {
     const settings = await chrome.storage.local.get(defaults);
@@ -1279,22 +1165,18 @@ document.getElementById('promoForm').addEventListener('submit', async event => {
       const targetEl = document.getElementById(location.hash.slice(1));
       if (targetEl) targetEl.open = true;
     }
-    trophyUnlocked = settings.trophyUnlocked;
-    promoLocked.hidden = trophyUnlocked;
-    promoActivated.hidden = !trophyUnlocked;
-    promoStatus.textContent = '';
-    addLanguages(trophyUnlocked);
-    translateOptions(settings.targetLanguage === 'ru' && !settings.trophyUnlocked ? 'uk' : settings.targetLanguage);
+    addLanguages();
+    translateOptions(settings.targetLanguage);
     const lbkSetupInfo = document.getElementById('lbkSetupInfo');
     const syncLbkSetupVisibility = () => {
       if (lbkSetupInfo) lbkSetupInfo.hidden = !document.getElementById('showLbk')?.checked;
     };
     for (const [key, value] of Object.entries(settings)) {
-      if (key === 'trophyUnlocked') continue;
       const input = document.getElementById(key);
+      if (!input) continue;
       if (input.type === 'checkbox') input.checked = value;
       else {
-        input.value = key === 'targetLanguage' && value === 'ru' && !settings.trophyUnlocked ? 'uk' : value;
+        input.value = value;
         if (key === 'targetLanguage') syncLangPicker(input.value);
       }
       input.addEventListener('change', async () => {

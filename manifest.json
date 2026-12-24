@@ -50,7 +50,6 @@
   "host_permissions": [
     "https://kuli.com.ua/*",
     "https://store.steampowered.com/*",
-    "https://decky-promo.hungryrabbitjam.workers.dev/*",
     "https://www.zoneofgames.ru/*"
   ],
   "background": {

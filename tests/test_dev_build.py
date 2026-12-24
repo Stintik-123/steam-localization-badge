@@ -2,7 +2,6 @@ import json
 import tempfile
 import struct
 import zipfile
-from html.parser import HTMLParser
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -33,35 +32,6 @@ class DevBuildTests(unittest.TestCase):
                     watch.build()
             self.assertEqual((output / 'manifest.json').read_text(), 'previous')
 
-    def test_activated_message_is_outside_hidden_promo_form(self):
-        class PromoParser(HTMLParser):
-            def __init__(self):
-                super().__init__()
-                self.stack = []
-                self.activated_parent = None
-                self.activated_text = ''
-
-            def handle_starttag(self, tag, attrs):
-                attrs = dict(attrs)
-                if tag not in {'input', 'link', 'meta', 'br', 'img'}:
-                    self.stack.append((tag, attrs.get('id')))
-                if attrs.get('id') == 'promoActivated':
-                    self.activated_parent = [item[1] for item in self.stack[:-1]]
-
-            def handle_endtag(self, tag):
-                if self.stack and self.stack[-1][0] == tag:
-                    self.stack.pop()
-
-            def handle_data(self, data):
-                if any(item[1] == 'promoActivated' for item in self.stack):
-                    self.activated_text += data
-
-        parser = PromoParser()
-        parser.feed((watch.ROOT / 'options.html').read_text(encoding='utf-8'))
-        self.assertIsNotNone(parser.activated_parent)
-        self.assertNotIn('promoLocked', parser.activated_parent)
-        self.assertIn('розблоковано', parser.activated_text)
-
     def test_native_archive_is_generated_from_sources_and_updates(self):
         from io import BytesIO
 
@@ -86,7 +56,7 @@ class DevBuildTests(unittest.TestCase):
         self.assertEqual(manifest['default_locale'], 'en')
         self.assertEqual(manifest['name'], '__MSG_extensionName__')
         self.assertEqual(manifest['description'], '__MSG_extensionDescription__')
-        for language in ('en', 'uk'):
+        for language in ('en', 'uk', 'ru'):
             name = f'_locales/{language}/messages.json'
             self.assertIn(name, watch.FILES)
             messages = json.loads((watch.ROOT / name).read_text(encoding='utf-8'))

@@ -171,7 +171,7 @@ test('visible cards show pending while lookup is in flight', async () => {
   assert.match(tile.badge.title, /Перевірка/);
 });
 
-test('trophy tiles send the game name to the source lookup', async () => {
+test('Russian tiles send the game name to the Zone of Games lookup', async () => {
   let observer;
   const calls = [];
   const tile = {
@@ -182,7 +182,7 @@ test('trophy tiles send the game name to the source lookup', async () => {
   };
   vm.runInNewContext(source, {
     URL, AbortSignal, Date, location: { href: 'https://store.steampowered.com/' },
-    chrome: { storage: { local: { get: async defaults => ({ ...defaults, targetLanguage: 'ru', trophyUnlocked: true }) } }, runtime: { sendMessage: async message => {
+    chrome: { storage: { local: { get: async defaults => ({ ...defaults, targetLanguage: 'ru' }) } }, runtime: { sendMessage: async message => {
       calls.push(message);
       if (message.type === 'steam-languages') return { official: false, name: 'The Precinct' };
       if (message.type === 'trophy-lookup') return { url: 'https://example.test/game' };

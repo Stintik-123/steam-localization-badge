@@ -39,7 +39,7 @@ let PluginEntryPointMain = function () {
     { code: "vi", flagAsset: "vn", name: "Tiếng Việt", store: s => s.includes("vietnamese") },
     { code: "id", flagAsset: "id", name: "Bahasa Indonesia", store: s => s.includes("indonesian") },
     { code: "en", flagAsset: "gb", name: "English", store: s => s.includes("english") },
-    { code: "ru", flagAsset: "ua", name: "Трофейный", store: s => s.includes("russian"), trophy: true },
+    { code: "ru", flagAsset: "ru", name: "Русский", store: s => s.includes("russian"), zogCommunity: true },
   ];
 
     const UI_STRINGS = {
@@ -83,7 +83,6 @@ let PluginEntryPointMain = function () {
     coverPosition: "top-right",
     enableKuli: true,
     enableLbk: true,
-    trophyUnlocked: false,
   };
   let flagDataUris = {};
   let lbkGames = {};
@@ -106,12 +105,11 @@ let PluginEntryPointMain = function () {
     if (loc.startsWith("zh-tw") || loc.startsWith("zh-hk") || loc.includes("hant")) return "zh-TW";
     if (loc.startsWith("zh")) return "zh-CN";
     const base = loc.split("-")[0];
-    return LANGUAGES.find(l => l.code === base && !l.trophy)?.code || "en";
+    return LANGUAGES.find(l => l.code === base)?.code || "en";
   }
 
   function resolveTargetLang() {
     let code = settings.targetLanguage;
-    if (code === "ru" && !settings.trophyUnlocked) code = "auto";
     if (!code || code === "auto") code = detectLocale();
     return LANGUAGES.find(l => l.code === code) || LANGUAGES.find(l => l.code === "en");
   }
@@ -153,7 +151,7 @@ let PluginEntryPointMain = function () {
       const res = await callServer("CheckKuli", { name });
       if (res?.error) return { error: true };
       if (res?.result) result = { status: res.result.status === "official" ? "OFFICIAL" : "COMMUNITY", url: res.result.url };
-    } else if (targetLang.trophy && name) {
+    } else if (targetLang.zogCommunity && name) {
       const res = await callServer("CheckZog", { name });
       if (res?.error) return { error: true };
       if (res?.url) result = { status: "COMMUNITY", url: res.url };

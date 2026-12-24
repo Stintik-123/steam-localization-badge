@@ -3,10 +3,10 @@
   if (typeof window !== 'undefined' && (window.PLUGIN_LIST?.['steam-localization-badge'] || (typeof document !== 'undefined' && document.documentElement?.dataset?.slbMillennium))) return;
   const appId = location.pathname.match(/^\/app\/(\d+)(?:\/|$)/)?.[1];
   if (!appId) return;
-  const settings = await chrome.storage.local.get({ showPages: true, enableKuli: true, showLbk: true, badgeType: 'full', targetLanguage: 'uk', trophyUnlocked: false });
+  const settings = await chrome.storage.local.get({ showPages: true, enableKuli: true, showLbk: true, badgeType: 'full', targetLanguage: 'uk' });
   if (!settings.showPages) return;
 
-  const languageCode = resolveLanguage(settings.targetLanguage === 'ru' && !settings.trophyUnlocked ? 'uk' : settings.targetLanguage, typeof navigator === 'undefined' ? '' : navigator.language);
+  const languageCode = resolveLanguage(settings.targetLanguage, typeof navigator === 'undefined' ? '' : navigator.language);
   const language = SLB_LANGUAGES[languageCode];
   const container = document.querySelector('.apphub_AppName');
   if (!container) return;
@@ -302,8 +302,11 @@
     let comm = { result: null };
     if (languageCode === 'ru' && latestGameName.trim()) {
       const trophy = await chrome.runtime.sendMessage({ type: 'trophy-lookup', id: appId, name: latestGameName });
-      if (!trophy || trophy.error) throw new Error('Trophy lookup unavailable');
-      comm = { result: trophy.url ? { status: 'community', url: trophy.url } : null };
+      if (!trophy || trophy.error) {
+        if (!steam?.official && !translations.length) throw new Error('Trophy lookup unavailable');
+      } else {
+        comm = { result: trophy.url ? { status: 'community', url: trophy.url } : null };
+      }
     } else if (languageCode === 'uk' && settings.enableKuli && (!steam?.official || translations.length > 0) && latestGameName.trim()) {
       const kuli = await chrome.runtime.sendMessage({ type: 'find-kuli', name: latestGameName });
       if (!kuli || kuli.error) {

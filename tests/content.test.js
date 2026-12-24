@@ -222,17 +222,25 @@ test('non-Ukrainian language does not query Kuli or show LBK', async () => {
   assert.equal(result.badge.dataset.flag, 'pl');
 });
 
-test('locked trophy language falls back to Ukrainian', async () => {
-  const result = await run(data('English, Ukrainian'), { result: null }, '/app/123/game/', { targetLanguage: 'ru', trophyUnlocked: false });
-  assert.equal(result.badge.dataset.flag, 'ua');
+test('Russian is a free target language and queries the Zone of Games lookup without any unlock', async () => {
+  const result = await run(data('English, Russian'), { result: null }, '/app/123/game/', { targetLanguage: 'ru' });
+  assert.equal(result.badge.dataset.flag, 'ru');
+  assert.equal(result.messages, 1);
+  assert.equal(result.badge.dataset.status, 'none');
+  assert.match(result.badge.title, /Русский/);
+});
+
+test('a failed Zone of Games lookup does not hide official Russian support', async () => {
+  const result = await run(data('English, Ukrainian'), { error: true }, '/app/123/game/', { targetLanguage: 'ru' });
+  assert.equal(result.badge.dataset.flag, 'ru');
   assert.equal(result.badge.dataset.status, 'official');
 });
 
-test('trophy badge describes text support without claiming full audio', async () => {
+test('Russian badge describes text support without claiming full audio', async () => {
   let badge;
   vm.runInNewContext(script, {
     location: { pathname: '/app/1643320/game/' }, navigator: { language: 'uk' },
-    chrome: { storage: { local: { get: async defaults => ({ ...defaults, targetLanguage: 'ru', trophyUnlocked: true, showLbk: false }) } }, runtime: { sendMessage: async () => ({ official: true, fullAudio: false, name: 'STALKER 2' }) } },
+    chrome: { storage: { local: { get: async defaults => ({ ...defaults, targetLanguage: 'ru', showLbk: false }) } }, runtime: { sendMessage: async () => ({ official: true, fullAudio: false, name: 'STALKER 2' }) } },
     document: { querySelector: () => ({ appendChild: element => { badge = element; } }), createElement: () => ({ dataset: {}, setAttribute() {} }) },
   });
   await new Promise(resolve => setImmediate(resolve));

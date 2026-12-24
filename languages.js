@@ -144,9 +144,12 @@ var SLB_LANGUAGES = {
     "name": "English",
     "steam": "english",
     "flag": "gb"
+  },
+  "ru": {
+    "name": "Русский",
+    "steam": "russian",
+    "flag": "ru"
   }
-,
-  "ru": { "name": "Трофейный", "steam": "russian", "flag": "ua" }
 };
 
 
@@ -179,6 +182,7 @@ var SLB_COMMUNITY_LINKS = {
   th: [['Steam Workshop (TH)', 'https://steamcommunity.com/sharedfiles/browse/?searchtext=thai+translation']],
   vi: [['Việt Hóa Game', 'https://viethoagame.com/']],
   id: [['LOKA GAME', 'https://lokagame.id/']],
+  ru: [['Zone of Games', 'https://www.zoneofgames.ru/']],
 };
 
 function resolveLanguage(setting, locale) {
@@ -190,6 +194,6 @@ function resolveLanguage(setting, locale) {
   if (/^es-(419|mx|ar|co|cl|pe|ve|ec|gt|cu|bo|do|hn|py|sv|ni|cr|pa|uy|pr)/.test(value)) return 'es-419';
   const base = value.split('-')[0];
   if (base === 'nb' || base === 'nn') return 'no';
-  if (base === 'en' || base === 'ru') return 'uk';
+  if (base === 'en') return 'uk';
   return Object.hasOwn(SLB_LANGUAGES, base) ? base : 'uk';
 }
