@@ -1,43 +1,41 @@
 # 🌐 Steam Localization Badge
 
-![Localization Badge promotional illustration](docs/media/preview.png)
+![Иллюстрация Localization Badge](docs/media/preview.png)
 
-[![GitHub stars](https://img.shields.io/github/stars/yataktyni/steam-localization-badge?style=flat&logo=github)](https://github.com/yataktyni/steam-localization-badge/stargazers)
-[![Latest Release](https://img.shields.io/github/v/release/yataktyni/steam-localization-badge?color=brightgreen&label=latest%20release)](https://github.com/yataktyni/steam-localization-badge/releases/latest)
+[![Звёзды GitHub](https://img.shields.io/github/stars/yataktyni/steam-localization-badge?style=flat&logo=github)](https://github.com/yataktyni/steam-localization-badge/stargazers)
+[![Последний релиз](https://img.shields.io/github/v/release/yataktyni/steam-localization-badge?color=brightgreen&label=latest%20release)](https://github.com/yataktyni/steam-localization-badge/releases/latest)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
 [🇬🇧 English](README.en.md) • [🇺🇦 Українська](README.md) • [🇷🇺 Русский](README.ru.md)
 
 ---
 
-## 📷 Screenshots / Скриншоти
+## 📷 Скриншоты
 
-**Steam Store in a Chromium browser / Магазин Steam у браузері**
+**Магазин Steam в браузере Chromium**
 
-![Steam Store home with localization badges](docs/media/screenshots/browser-store.png)
+![Главная страница Магазина Steam со значками локализации](docs/media/screenshots/browser-store.png)
 
 <details>
-<summary>More screenshots / Більше скриншотів</summary>
+<summary>Больше скриншотов</summary>
 
-**Game page in a browser / Сторінка гри в браузері**
+**Страница игры в браузере**
 
-![Steam Store game page with an official language badge](docs/media/screenshots/browser-game.png)
+![Страница игры в Магазине Steam с официальным значком языка](docs/media/screenshots/browser-game.png)
 
-**Steam client / Клієнт Steam**
+**Клиент Steam**
 
-![Steam client search suggestions with localization badges](docs/media/screenshots/extendium-search.png)
+![Подсказки поиска Steam со значками локализации](docs/media/screenshots/extendium-search.png)
 
-![Steam client game page with an official language badge](docs/media/screenshots/extendium-game.png)
+![Страница игры в клиенте Steam с официальным значком языка](docs/media/screenshots/extendium-game.png)
 
-**Extension settings and LBK bridge / Налаштування розширення та міст LBK**
+**Настройки расширения и мост LBK**
 
-![Extension settings with the LBK bridge connected](docs/media/screenshots/extendium-settings.png)
+![Настройки расширения с подключённым мостом LBK](docs/media/screenshots/extendium-settings.png)
 
-![Extension settings in English](docs/media/screenshots/settings-english.png)
+![Настройки расширения на английском](docs/media/screenshots/settings-english.png)
 
 </details>
-
-## 🇷🇺 Русский
 
 Расширение для Chromium и плагин «всё в одном» для [**Millennium**](https://steambrew.app/) от [**Yataktyni**](https://x.com/yataktyni). Он показывает значки локализации в **магазине Steam**, **корзине и бандлах**, **списке желаемого**, **сообществе Steam**, а через Millennium также на **обложках библиотеки, страницах игр и в достижениях**. Поддерживает **30 языков Steam** с полным переводом интерфейса и тесной интеграцией с украинским сообществом локализаторов (**Kuli.com.ua** и **LBK Launcher**). Создан вместе с плагином [Decky Localization Badge](https://github.com/yataktyni/decky-lang-badge) для Steam Deck.
 
@@ -171,18 +169,18 @@ python3 dev/package.py
 - **[LBK Launcher](https://lbklauncher.com/)** создан [Vadko](https://github.com/Vadko/lbk-launcher) и украинским сообществом локализаторов под лицензией **GNU GPL v3.0**. `Steam Localization Badge` создан Yataktyni и не аффилирован с Valve, Steam, Kuli или LBK Launcher.
 - Иконки флагов взяты из [flag-icons](https://github.com/lipis/flag-icons) под [лицензией MIT](flags/LICENSE). Сторонняя лицензия: [Ultimate Steam Enhancer](LICENSE-ultimate-steam-enhancer). Общая логика значков и перевода достижений происходит из [decky-lang-badge](https://github.com/yataktyni/decky-lang-badge) под лицензией GPL-3.0.
 
-## 📊 Project statistics / Статистика проєкту
+## 📊 Статистика проекта
 
-[![Release downloads / Завантаження релізів](https://img.shields.io/github/downloads/yataktyni/steam-localization-badge/total)](https://github.com/yataktyni/steam-localization-badge/releases)
+[![Загрузки релизов](https://img.shields.io/github/downloads/yataktyni/steam-localization-badge/total)](https://github.com/yataktyni/steam-localization-badge/releases)
 
-[![Release download history / Історія завантажень](https://release-monitor.com/chart/yataktyni/steam-localization-badge.svg?range=month&theme=dark)](https://release-monitor.com/#/yataktyni/steam-localization-badge)
+[![История загрузок релизов](https://release-monitor.com/chart/yataktyni/steam-localization-badge.svg?range=month&theme=dark)](https://release-monitor.com/#/yataktyni/steam-localization-badge)
 
-[⭐ Star history](https://repostars.dev/?repos=yataktyni/steam-localization-badge&theme=dark)
+[⭐ История звёзд](https://repostars.dev/?repos=yataktyni/steam-localization-badge&theme=dark)
 
 ---
 
-## 📄 License
+## 📄 Лицензия
 
-Copyright © 2025-2026 Yataktyni.
+Авторские права © 2025-2026 Yataktyni.
 
-This project is licensed under the [GNU General Public License v3.0 (GPL-3.0)](LICENSE). Any forks or derivative works must preserve copyright notices and remain open source under GPL-3.0.
+Проект распространяется по [GNU General Public License v3.0 (GPL-3.0)](LICENSE). Любые форки и производные работы должны сохранять уведомления об авторских правах и оставаться открытыми под GPL-3.0.
