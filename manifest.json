@@ -73,7 +73,7 @@
   "web_accessible_resources": [
     {
       "resources": [
-        "flag-ukraine.png",
+        "docs/media/flag-ukraine.png",
         "flags/*.svg"
       ],
       "matches": [

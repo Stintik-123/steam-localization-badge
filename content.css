@@ -24,7 +24,7 @@
   width: 20px;
   height: 13px;
   vertical-align: middle;
-  background: url("chrome-extension://__MSG_@@extension_id__/flag-ukraine.png") center / cover no-repeat;
+  background: url("chrome-extension://__MSG_@@extension_id__/docs/media/flag-ukraine.png") center / cover no-repeat;
   border-radius: 2px;
 }
 .apphub_AppName .steam-localization-badge[data-status="official"] {

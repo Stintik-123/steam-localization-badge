@@ -167,7 +167,7 @@ python3 dev/package.py
 ### ⚖️ Подяки та відмова від відповідальності
 
 - **[LBK Launcher](https://lbklauncher.com/)** створений [Vadko](https://github.com/Vadko/lbk-launcher) та українською спільнотою локалізаторів за ліцензією **GNU GPL v3.0**. `Steam Localization Badge` створений Yataktyni та не афілійований із Valve, Steam, Kuli або LBK Launcher.
-- Іконки прапорів узято з [flag-icons](https://github.com/lipis/flag-icons) за [ліцензією MIT](flags/LICENSE). Стороння ліцензія: [Ultimate Steam Enhancer](LICENSE-ultimate-steam-enhancer). Спільна логіка бейджів і перекладу досягнень походить із [decky-lang-badge](https://github.com/yataktyni/decky-lang-badge) за ліцензією GPL-3.0.
+- Іконки прапорів узято з [flag-icons](https://github.com/lipis/flag-icons) за [ліцензією MIT](flags/LICENSE). Стороння ліцензія: [Ultimate Steam Enhancer](docs/LICENSE-ultimate-steam-enhancer). Спільна логіка бейджів і перекладу досягнень походить із [decky-lang-badge](https://github.com/yataktyni/decky-lang-badge) за ліцензією GPL-3.0.
 
 ## 📊 Статистика проєкту
 
