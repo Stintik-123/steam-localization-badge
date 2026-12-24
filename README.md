@@ -177,7 +177,7 @@ python3 dev/package.py
 
 [![Release download history / Історія завантажень](https://release-monitor.com/chart/yataktyni/steam-localization-badge.svg?range=month&theme=dark)](https://release-monitor.com/#/yataktyni/steam-localization-badge)
 
-[![Star history / Історія зірок](https://repostars.dev/api/embed?repo=yataktyni/steam-localization-badge&theme=dark)](https://repostars.dev/?repos=yataktyni/steam-localization-badge&theme=dark)
+[⭐ Star history](https://repostars.dev/?repos=yataktyni/steam-localization-badge&theme=dark)
 
 ---
 
