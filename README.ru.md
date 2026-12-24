@@ -1,6 +1,41 @@
-[🇬🇧 English](README.md#-english) • [🇺🇦 Українська](README.md#-українська) • [🇷🇺 Русский](README.ru.md)
+# 🌐 Steam Localization Badge
+
+![Localization Badge promotional illustration](docs/media/preview.png)
+
+[![GitHub stars](https://img.shields.io/github/stars/yataktyni/steam-localization-badge?style=flat&logo=github)](https://github.com/yataktyni/steam-localization-badge/stargazers)
+[![Latest Release](https://img.shields.io/github/v/release/yataktyni/steam-localization-badge?color=brightgreen&label=latest%20release)](https://github.com/yataktyni/steam-localization-badge/releases/latest)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+
+[🇬🇧 English](README.en.md) • [🇺🇦 Українська](README.md) • [🇷🇺 Русский](README.ru.md)
 
 ---
+
+## 📷 Screenshots / Скриншоти
+
+**Steam Store in a Chromium browser / Магазин Steam у браузері**
+
+![Steam Store home with localization badges](docs/media/screenshots/browser-store.png)
+
+<details>
+<summary>More screenshots / Більше скриншотів</summary>
+
+**Game page in a browser / Сторінка гри в браузері**
+
+![Steam Store game page with an official language badge](docs/media/screenshots/browser-game.png)
+
+**Steam client / Клієнт Steam**
+
+![Steam client search suggestions with localization badges](docs/media/screenshots/extendium-search.png)
+
+![Steam client game page with an official language badge](docs/media/screenshots/extendium-game.png)
+
+**Extension settings and LBK bridge / Налаштування розширення та міст LBK**
+
+![Extension settings with the LBK bridge connected](docs/media/screenshots/extendium-settings.png)
+
+![Extension settings in English](docs/media/screenshots/settings-english.png)
+
+</details>
 
 ## 🇷🇺 Русский
 
@@ -29,6 +64,18 @@
 
 ---
 
+## 📊 Project statistics / Статистика проєкту
+
+[![Release downloads / Завантаження релізів](https://img.shields.io/github/downloads/yataktyni/steam-localization-badge/total)](https://github.com/yataktyni/steam-localization-badge/releases)
+
+[![Release download history / Історія завантажень](https://release-monitor.com/chart/yataktyni/steam-localization-badge.svg?range=month&theme=dark)](https://release-monitor.com/#/yataktyni/steam-localization-badge)
+
+[![Star history / Історія зірок](https://repostars.dev/api/embed?repo=yataktyni/steam-localization-badge&theme=dark)](https://repostars.dev/?repos=yataktyni/steam-localization-badge&theme=dark)
+
 ---
 
-[⬆ Back to top / Наверх](#-steam-localization-badge)
+## 📄 License
+
+Copyright © 2025-2026 Yataktyni.
+
+This project is licensed under the [GNU General Public License v3.0 (GPL-3.0)](LICENSE). Any forks or derivative works must preserve copyright notices and remain open source under GPL-3.0.
