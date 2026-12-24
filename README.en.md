@@ -10,34 +10,32 @@
 
 ---
 
-## 📷 Screenshots / Скриншоти
+## 📷 Screenshots
 
-**Steam Store in a Chromium browser / Магазин Steam у браузері**
+**Steam Store in a Chromium browser**
 
 ![Steam Store home with localization badges](docs/media/screenshots/browser-store.png)
 
 <details>
-<summary>More screenshots / Більше скриншотів</summary>
+<summary>More screenshots</summary>
 
-**Game page in a browser / Сторінка гри в браузері**
+**Game page in a browser**
 
 ![Steam Store game page with an official language badge](docs/media/screenshots/browser-game.png)
 
-**Steam client / Клієнт Steam**
+**Steam client**
 
 ![Steam client search suggestions with localization badges](docs/media/screenshots/extendium-search.png)
 
 ![Steam client game page with an official language badge](docs/media/screenshots/extendium-game.png)
 
-**Extension settings and LBK bridge / Налаштування розширення та міст LBK**
+**Extension settings and LBK bridge**
 
 ![Extension settings with the LBK bridge connected](docs/media/screenshots/extendium-settings.png)
 
 ![Extension settings in English](docs/media/screenshots/settings-english.png)
 
 </details>
-
-## 🇬🇧 English
 
 A Chromium extension and all-in-one [**Millennium**](https://steambrew.app/) plugin by [**Yataktyni**](https://x.com/yataktyni) that displays game localization badges across **Steam Store**, **Cart & Bundles**, **Wishlist**, **Steam Community**, and *(via Millennium)* **Steam Library covers, game detail pages, and achievements**. Supports **30 Steam languages** with full UI localization and deep Ukrainian community integration (**Kuli.com.ua** & **LBK Launcher**). Built with shared concepts from [Decky Localization Badge](https://github.com/yataktyni/decky-lang-badge).
 
@@ -174,11 +172,11 @@ python3 dev/package.py
 
 ---
 
-## 📊 Project statistics / Статистика проєкту
+## 📊 Project statistics
 
-[![Release downloads / Завантаження релізів](https://img.shields.io/github/downloads/yataktyni/steam-localization-badge/total)](https://github.com/yataktyni/steam-localization-badge/releases)
+[![Release downloads](https://img.shields.io/github/downloads/yataktyni/steam-localization-badge/total)](https://github.com/yataktyni/steam-localization-badge/releases)
 
-[![Release download history / Історія завантажень](https://release-monitor.com/chart/yataktyni/steam-localization-badge.svg?range=month&theme=dark)](https://release-monitor.com/#/yataktyni/steam-localization-badge)
+[![Release download history](https://release-monitor.com/chart/yataktyni/steam-localization-badge.svg?range=month&theme=dark)](https://release-monitor.com/#/yataktyni/steam-localization-badge)
 
 [⭐ Star history](https://repostars.dev/?repos=yataktyni/steam-localization-badge&theme=dark)
 
