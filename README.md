@@ -6,7 +6,7 @@
 [![Latest Release](https://img.shields.io/github/v/release/yataktyni/steam-localization-badge?color=brightgreen&label=latest%20release)](https://github.com/yataktyni/steam-localization-badge/releases/latest)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
-[🇬🇧 English](#-english) • [🇺🇦 Українська](#-українська)
+[![🇬🇧 English](https://img.shields.io/badge/English-1f6feb?style=for-the-badge)](#-english) [![🇺🇦 Українська](https://img.shields.io/badge/Ukrainian-0057b7?style=for-the-badge)](#-українська) [![🇷🇺 Русский](https://img.shields.io/badge/Russian-cc0000?style=for-the-badge)](#-русский)
 
 ---
 
