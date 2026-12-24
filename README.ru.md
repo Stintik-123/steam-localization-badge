@@ -131,6 +131,8 @@
 Переводы создают независимые авторы, поэтому способ установки зависит от конкретной игры. Всегда проверяйте совместимость с вашей версией игры и делайте резервные копии сохранений.
 
 - Для украинских игр из каталога **LBK Launcher** нажмите на жёлтый или зелёный значок **LBK**, чтобы посмотреть команду, прогресс перевода, наличие озвучки и открыть игру в **LBK Launcher** в 1 клик.
+- Для русской озвучки используйте официальный каталог студии [GamesVoice](https://gamesvoice.ru/library) (фильтр «Озвучка»): у каждой игры есть страница с описанием и ссылкой на установку. Озвучки GamesVoice бывают и официально интегрированы в Steam, например для Enclave.
+- Для русских переводов сообщества также есть лаунчер [UTranslator](https://github.com/GooDDarK/UTranslator): указываете папку с игрой, он ставит перевод из своей базы (поддерживает обновление перевода после патчей).
 - Для других языков используйте порталы во вкладке «Инфо» или сайты [Kuli.com.ua](https://kuli.com.ua/) (украинский), [Graj Po Polsku](https://grajpopolsku.pl/) (польский), [Lokalizace.net](https://lokalizace.net/) и [PřekladyHer.eu](https://prekladyher.eu/) (чешский), [Sirius Çeviri](https://siriusceviri.com/) (турецкий), [TraduSquare](https://tradusquare.es/) (испанский), [Tribo Gamer](https://tribogamer.com/) (бразильский португальский), [schote.biz](https://www.schote.biz/) (немецкий), [TraductionJeux.com](https://traductionjeux.com/) (французский), [RPG Italia](https://www.rpgitalia.net/) (итальянский), [Magyarítások Portál](https://magyaritasok.hu/) (венгерский) и [Việt Hóa Game](https://viethoagame.com/) (вьетнамский).
 
 ### 🔒 Данные и приватность
